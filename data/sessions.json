@@ -1,19 +1,9 @@
 {
- "updated": "2026-12-05T07:16:04+01:00",
+ "updated": "2026-12-06T07:11:45+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 42,
+ "count": 41,
  "events": [
-  {
-   "title": "Email Messaging with Braze",
-   "start": "2026-11-26T03:00:00+01:00",
-   "end": "2026-11-26T05:00:00+01:00",
-   "url": "/email-messaging-with-braze/1839452",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
   {
    "title": "Advanced Liquid",
    "start": "2026-11-30T10:00:00+01:00",
