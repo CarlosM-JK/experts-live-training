@@ -1,37 +1,9 @@
 {
- "updated": "2026-12-08T07:18:07+01:00",
+ "updated": "2026-12-09T07:57:26+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 32,
+ "count": 30,
  "events": [
-  {
-   "title": "Turning AI Agents into Marketing Teammates",
-   "description": "See how new Marketing Cloud skills let the AI agent of your choice build segments and launch campaigns in plain language. Spend less time operating software and more time deciding what happens next.",
-   "start": "2026-12-08T18:00:00+01:00",
-   "end": "2026-12-08T19:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/turning-ai-agents-into-marketing-teammates/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Marketing Cloud"
-   ],
-   "industries": []
-  },
-  {
-   "title": "Your Data Lake isn’t a Decision Engine (Yet): How Tableau Closes the Gap Between",
-   "description": "Cloud data lakes store everything but don’t put answers in business teams’ hands. See how pairing Tableau with your lake creates a unified analytics layer to cut bottlenecks, control costs, and deliver self-service visibility.",
-   "start": "2026-12-08T20:00:00+01:00",
-   "end": "2026-12-08T21:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/data-lake-decision-engine-tableau/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Tableau"
-   ],
-   "industries": []
-  },
   {
    "title": "From HQ to the frontline: Slack for wherever work happens",
    "description": "See how Slack Frontline connects everyone who doesn’t work behind a desk to head office and the applications your business runs on. Live, 9 December, 11:00 CET",
