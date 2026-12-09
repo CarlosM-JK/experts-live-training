@@ -1,7 +1,26 @@
 {
  "_ayuda": "Actualidad Braze. Lo prepara Claude cada semana. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…).",
- "updated": "2026-12-05",
+ "updated": "2026-12-09",
  "noticias": [
+  {
+   "date": "2026-12-08",
+   "cat": "corporativo",
+   "source": "Business Wire",
+   "url": "https://www.businesswire.com/news/home/20261208313556/en/",
+   "image": "",
+   "title": {
+    "es": "Braze crece un 24 % en su tercer trimestre fiscal y suma 2.852 clientes",
+    "en": "Braze grows 24% in fiscal Q3 and reaches 2,852 customers",
+    "fr": "Braze progresse de 24 % au T3 de son exercice et atteint 2 852 clients",
+    "it": "Braze cresce del 24% nel terzo trimestre fiscale e arriva a 2.852 clienti"
+   },
+   "why": {
+    "es": "Confirma en GA Decisioning Studio Go y Agentic Standards (Operator Connect sigue en EA) y cita a Wizz Air, Wise y Joe & The Juice: referencias europeas para propuestas.",
+    "en": "Confirms Decisioning Studio Go and Agentic Standards as GA (Operator Connect still EA) and names Wizz Air, Wise and Joe & The Juice: European references for proposals.",
+    "fr": "Confirme Decisioning Studio Go et Agentic Standards en GA (Operator Connect toujours en EA) et cite Wizz Air, Wise et Joe & The Juice : références européennes pour nos propositions.",
+    "it": "Conferma Decisioning Studio Go e Agentic Standards in GA (Operator Connect ancora in EA) e cita Wizz Air, Wise e Joe & The Juice: referenze europee per le proposte."
+   }
+  },
   {
    "date": "2026-11-30",
    "cat": "casos",
