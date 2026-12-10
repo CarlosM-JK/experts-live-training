@@ -1,52 +1,9 @@
 {
- "updated": "2026-12-09T07:57:26+01:00",
+ "updated": "2026-12-10T08:02:18+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 30,
+ "count": 27,
  "events": [
-  {
-   "title": "From HQ to the frontline: Slack for wherever work happens",
-   "description": "See how Slack Frontline connects everyone who doesn’t work behind a desk to head office and the applications your business runs on. Live, 9 December, 11:00 CET",
-   "start": "2026-12-09T11:00:00+01:00",
-   "end": "2026-12-09T11:45:00+01:00",
-   "duration": 45,
-   "url": "https://www.salesforce.com/eu/events/webinars/from-hq-to-the-front-line-slack/",
-   "lang": "en",
-   "edition": "europa",
-   "products": [
-    "Slack"
-   ],
-   "industries": []
-  },
-  {
-   "title": "Salesforce Help's AI Agent: Live in 3 Weeks, with Seamless Handoffs to Humans",
-   "description": "See how Salesforce launched an AI agent on Salesforce Help in three weeks. Learn how it resolves complex cases on its own, hands off to human reps with full context in Service Cloud, and what team and skills you need to do the same.",
-   "start": "2026-12-09T20:00:00+01:00",
-   "end": "2026-12-09T21:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/ai-agents-and-humans-solve-complex-cases/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Service Cloud"
-   ],
-   "industries": []
-  },
-  {
-   "title": "Comunicaciones Proactivas para transformar el día a día del Ciudadano",
-   "description": "IA + Nuevas formas y canales de Interacción - Comunicaciones Proactivas para transformar el día a día del Ciudadano",
-   "start": "2026-12-10T10:00:00+01:00",
-   "end": "2026-12-10T11:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/es/events/webinars/ia-nuevas-formas-interaccion-comunicaciones-proactivas/",
-   "lang": "es",
-   "edition": "espana",
-   "products": [
-    "Agentforce",
-    "Marketing Cloud"
-   ],
-   "industries": []
-  },
   {
    "title": "The Data 360 Fast-Start Playbook",
    "description": "Learn from Datablazers how to fix messy data, power AI, and drive ROI fast without a massive cleanup project.",
