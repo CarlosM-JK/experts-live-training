@@ -1,7 +1,45 @@
 {
  "_ayuda": "Actualidad Braze. Lo prepara Claude cada semana. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…).",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "noticias": [
+  {
+   "date": "2026-12-09",
+   "cat": "mercado",
+   "source": "Braze Blog",
+   "url": "https://www.braze.com/resources/articles/black-friday-cyber-monday-trends-2026",
+   "image": "",
+   "title": {
+    "es": "Black Friday 2026: Braze registra envíos récord en un «Cyber Month» cada vez más sofisticado",
+    "en": "Black Friday 2026: Braze handles record sends in an increasingly sophisticated 'Cyber Month'",
+    "fr": "Black Friday 2026 : Braze enregistre des envois records sur un « Cyber Month » de plus en plus sophistiqué",
+    "it": "Black Friday 2026: Braze registra invii record in un «Cyber Month» sempre più sofisticato"
+   },
+   "why": {
+    "es": "Datos de referencia de la campaña de picos para clientes de retail y e-commerce (incluido Shopify): útiles para planificar la temporada y argumentar escalabilidad en propuestas.",
+    "en": "Peak-season benchmarks for retail and e-commerce clients (Shopify included): useful for planning the season and backing scalability claims in proposals.",
+    "fr": "Repères de la haute saison pour les clients retail et e-commerce (Shopify inclus) : utiles pour planifier la saison et appuyer la scalabilité dans nos propositions.",
+    "it": "Benchmark della stagione di picco per clienti retail ed e-commerce (Shopify incluso): utili per pianificare la stagione e sostenere la scalabilità nelle proposte."
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "cat": "producto",
+   "source": "Braze Blog",
+   "url": "https://www.braze.com/resources/articles/2026-braze-composability-launch",
+   "image": "",
+   "title": {
+    "es": "Braze amplía su enfoque componible a los datos, las herramientas y la IA del cliente",
+    "en": "Braze extends composability across customers' data, tools and AI",
+    "fr": "Braze étend son approche composable aux données, aux outils et à l'IA des clients",
+    "it": "Braze estende la componibilità a dati, strumenti e IA dei clienti"
+   },
+   "why": {
+    "es": "Clave para proyectos con data warehouse (Braze EU) e IA conectada: revisar qué piezas están en GA antes de incluirlas en propuestas o demos.",
+    "en": "Key for warehouse-based projects (Braze EU) and connected AI: check which pieces are GA before including them in proposals or demos.",
+    "fr": "Clé pour les projets avec data warehouse (Braze EU) et IA connectée : vérifier ce qui est en GA avant de l'intégrer aux propositions ou démos.",
+    "it": "Chiave per progetti con data warehouse (Braze EU) e IA connessa: verificare cosa è in GA prima di inserirlo in proposte o demo."
+   }
+  },
   {
    "date": "2026-12-08",
    "cat": "corporativo",
@@ -153,45 +191,6 @@
     "fr": "Premiers résultats depuis l'annonce du rachat : à suivre pour la feuille de route.",
     "it": "Primi risultati dopo l'annuncio dell'acquisizione: attenzione ai messaggi sulla roadmap."
    }
-  },
-  {
-   "date": "2026-11-02",
-   "cat": "producto",
-   "source": "Braze Blog",
-   "url": "https://www.braze.com/resources/articles/operator-connect-product-spotlight",
-   "image": "https://cdn.sanity.io/images/b7pblshe/marketing-prod/e5b4e50c827a52d300668bd68ad60f52578227e8-2400x1256.png",
-   "title": {
-    "es": "Operator Connect lleva la inteligencia de Braze a las herramientas que ya usas",
-    "en": "Operator Connect brings Braze intelligence into the tools you already use",
-    "fr": "Operator Connect apporte l'intelligence de Braze dans vos outils habituels",
-    "it": "Operator Connect porta l'intelligenza di Braze negli strumenti che usi già"
-   },
-   "why": {
-    "es": "Acerca la IA de Braze al día a día del cliente; buena candidata para nuestras demos de IA.",
-    "en": "Brings Braze AI into clients' everyday tools; a good candidate for our AI demos.",
-    "fr": "Rapproche l'IA de Braze du quotidien du client ; bonne candidate pour nos démos IA.",
-    "it": "Porta l'IA di Braze nel lavoro quotidiano del cliente; buona candidata per le nostre demo IA."
-   }
-  },
-  {
-   "date": "2026-09-29",
-   "cat": "producto",
-   "source": "Braze",
-   "url": "https://www.braze.com/press-releases/braze-accelerates-ai-innovation-empowering-marketers-to-treat-every-customer-like-their-only-customer",
-   "image": "",
-   "title": {
-    "es": "Braze presenta Decisioning Studio Go, Agentic Standards y Operator Connect",
-    "en": "Braze unveils Decisioning Studio Go, Agentic Standards and Operator Connect",
-    "fr": "Braze présente Decisioning Studio Go, Agentic Standards et Operator Connect",
-    "it": "Braze presenta Decisioning Studio Go, Agentic Standards e Operator Connect"
-   },
-   "why": {
-    "es": "Nuevas piezas de IA anunciadas en beta, con Decisioning Studio Go previsto en GA el 14 de octubre; candidatas a casos de uso.",
-    "en": "New AI pieces announced in beta, with Decisioning Studio Go expected in GA on 14 October; use-case candidates.",
-    "fr": "Nouvelles briques IA annoncées en bêta, Decisioning Studio Go prévu en GA le 14 octobre ; candidates pour des cas d'usage.",
-    "it": "Nuovi elementi IA annunciati in beta, con Decisioning Studio Go previsto in GA il 14 ottobre; candidati per casi d'uso."
-   },
-   "sin_imagen": true
   }
  ],
  "salesforce": {
