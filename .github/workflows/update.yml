@@ -81,6 +81,8 @@ jobs:
           # 2) Transcripción (Whisper) de los pódcast que aún no la tienen
           pending=$(python -c "import json,pathlib; d=json.load(open('data/podcasts.json'))['podcasts']; print(' '.join(k for k in d if not pathlib.Path(f'data/podcasts/transcripcion-{k}.json').exists()))")
           if [ -n "$pending" ]; then
+            # Whisper decodifica el audio con ffmpeg, que no viene en el runner de Ubuntu
+            command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; } || rc=1
             pip install --quiet faster-whisper requests numpy
             for d in $pending; do python scripts/transcribe_podcast.py "$d" || rc=1; done
           fi
