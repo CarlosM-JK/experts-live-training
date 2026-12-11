@@ -1,7 +1,221 @@
 {
- "updated": "2026-11-25T06:15:16+00:00",
+ "updated": "2026-12-11T06:54:24+00:00",
  "source": "https://www.braze.com/docs/releases/history",
  "releases": [
+  {
+   "date": "2026-12-10",
+   "url": "https://www.braze.com/docs/releases/2026/12_10_26/",
+   "items": [
+    {
+     "id": "ecommerce-recommended-events-basic-and-nested-properties",
+     "title": "eCommerce recommended events (basic and nested properties)",
+     "section": "Data & Reporting",
+     "label": "ga",
+     "summary": "Filter eCommerce recommended events by their event properties, both basic (for example, order total) and nested (for example, products[0].metadata.category), in triggers, action paths, conversion events, exit criteria, and more.",
+     "doc": "https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events#triggering"
+    },
+    {
+     "id": "recently-viewed-products",
+     "title": "Recently viewed products",
+     "section": "Data & Reporting",
+     "label": "ga",
+     "summary": "Recently Viewed Products stores the last 10 product variants from ecommerce.product_viewed events on the user profile (when the workspace has a catalog). Use them in messaging with the recently_viewed_products Liquid tag or a dynamic product block set to Recently viewed.",
+     "doc": "https://www.braze.com/docs/user_guide/data/activation/events/recommended_events/ecommerce_events#recently-viewed-products"
+    },
+    {
+     "id": "email-notifications-for-scheduled-merges",
+     "title": "Email notifications for scheduled merges",
+     "section": "Data & Reporting",
+     "label": "ga",
+     "summary": "Scheduled merges no longer email admins when they find no duplicate users. Admins now get an email only when a scheduled merge merges profiles, and every run, including runs with no profiles merged, still appears in the Merge users table on the Manage Audience page. Merges and previews you start from the dashboard still email you, even when no duplicates are found. Merge emails now also include the workspace name…",
+     "doc": "https://www.braze.com/docs/user_guide/audience/manage_audience/merge_duplicate_users#scheduled-merging"
+    },
+    {
+     "id": "import-status-for-data-objects-bulk-imports",
+     "title": "Import status for Data Objects bulk imports",
+     "section": "Data & Reporting",
+     "label": "ga",
+     "summary": "The Import status tab on the Accounts page shows how Braze processed each record sent through the Data Objects bulk endpoints or Cloud Data Ingestion. Each row shows the record's import ID, chunk ID, object ID, record type, operation, status, and any error message, and you can select View to see and copy the original payload. Filter by status to find records that succeeded, failed with an error (such as attributes…",
+     "doc": "https://www.braze.com/docs/user_guide/data/activation/accounts"
+    },
+    {
+     "id": "cloud-data-ingestion-iam-role-authentication-for-amazon-redshift",
+     "title": "Cloud Data Ingestion: IAM role authentication for Amazon Redshift",
+     "section": "Data & Reporting",
+     "label": "ga",
+     "summary": "Cloud Data Ingestion supports authenticating with an AWS Identity and Access Management (IAM) role for Amazon Redshift sources. Braze assumes the role in your AWS account and requests short-lived database credentials, so there's no password to rotate or share with Braze. When you create a Redshift source, select IAM role as the authentication method and enter its configuration. This requires a one-time trust policy…",
+     "doc": "https://www.braze.com/docs/user_guide/data/unification/cloud_ingestion/sources/amazon_redshift#set-up-authentication"
+    },
+    {
+     "id": "cloud-data-ingestion-alerts-for-cdi-segment-extensions",
+     "title": "Cloud Data Ingestion: Alerts for CDI Segment Extensions",
+     "section": "Data & Reporting",
+     "label": "ga",
+     "summary": "CDI Segment Extensions now require at least one contact email. If a scheduled refresh fails because of a configuration error, such as SQL that's no longer valid or an expired credential, Braze emails the contacts with the error details and stops refreshing the extension, which shows a Refresh Disabled status. You can use group aliases or Slack channel email addresses. Existing CDI Segment Extensions use the…",
+     "doc": "https://www.braze.com/docs/user_guide/audience/segments/segment_extension/cdi_segments"
+    },
+    {
+     "id": "agent-console-enhancements",
+     "title": "Agent Console enhancements",
+     "section": "BrazeAI",
+     "label": "ga",
+     "summary": "You can do the following in the Agent Console: Track free invocations with the Free invocation allotment meter on the Agents page. Your contract shares the allotment across all companies and workspaces. When it runs out, invocations use credits until it resets. Get more reliable outputs from Canvas Step Agents. If a response is missing a field, has the wrong type, or isn't valid JSON, Braze treats it as an error and…",
+     "doc": "https://www.braze.com/docs/user_guide/brazeai/agents"
+    },
+    {
+     "id": "agentic-standards-for-more-canvas-steps",
+     "title": "Agentic Standards for more Canvas steps",
+     "section": "BrazeAI",
+     "label": "ga",
+     "summary": "Canvas Standards can now check Decision Split, User Update, Experiment Paths, and Context steps, each with a built-in ruleset. Add a ruleset to a Canvas Standard to catch issues such as blank profile updates, paths set to 0%, and variables used before they're defined. Existing Standards don't change until you add a ruleset.",
+     "doc": "https://www.braze.com/docs/user_guide/brazeai/agents/agentic_standards"
+    },
+    {
+     "id": "decisioning-studio-go-email-stats-split-by-customer-group",
+     "title": "Decisioning Studio Go email stats split by customer group",
+     "section": "BrazeAI",
+     "label": "ga",
+     "summary": "On the Performance report for a Decisioning Studio Go agent, set Split by to Customer group to compare AI-Driven and Random control email stats side by side. The Email Performance table shows AI-Driven, Random, and Total rows, and the Audience % column shows each group's share of recipients. You no longer need Currents to compare the two groups.",
+     "doc": "https://www.braze.com/docs/user_guide/brazeai/decisioning_studio_go/measuring"
+    },
+    {
+     "id": "scim-provisioning-for-idp-groups",
+     "title": "SCIM provisioning for IdP groups",
+     "section": "Orchestration",
+     "label": "ga",
+     "summary": "SCIM group role mapping syncs groups from Okta and Microsoft Entra ID to Braze custom roles, so dashboard permissions stay aligned with identity provider group membership.",
+     "doc": "https://www.braze.com/docs/user_guide/administer/global/user_management/scim_group_role_mapping"
+    },
+    {
+     "id": "entry-and-exit-rules-in-export-canvas-details",
+     "title": "Entry and exit rules in Export Canvas details",
+     "section": "Orchestration",
+     "label": "ga",
+     "summary": "The Export Canvas details endpoint now returns a Canvas's entry and exit rules in entry_rules and exit_rules. Each includes an audience field for segments and filters and an events field for triggers, using the connected audience object format. The response also includes the dashboard url for the Canvas and the email of the last user who edited it in last_edited_by.",
+     "doc": "https://www.braze.com/docs/api/endpoints/export/canvas/get_canvas_details"
+    },
+    {
+     "id": "whatsapp-carousel-messagesapi-sending",
+     "title": "WhatsApp carousel messages—API sending",
+     "section": "Channels & Touchpoints",
+     "label": "ga",
+     "summary": "Send WhatsApp carousel messages through the Braze API using the carousel card object for templates and carousel response messages.",
+     "doc": "https://www.braze.com/docs/api/objects_filters/messaging/whats_app_object#carousel-card-object"
+    },
+    {
+     "id": "liquid-tags-for-subscription-group-unsubscribes-and-whatsapp-username",
+     "title": "Liquid tags for subscription group unsubscribes and WhatsApp username",
+     "section": "Channels & Touchpoints",
+     "label": "ga",
+     "summary": "Use the {% subscription_group_unsubscribe_url %} Liquid tag for one-click email subscription group unsubscribes without changing global subscription state. You can also use {{whats_app.${inbound_username}}} to retrieve a contact's username from inbound WhatsApp messages.",
+     "doc": "https://www.braze.com/docs/user_guide/channels/email/subscriptions#subscription-group-unsubscribe-links"
+    },
+    {
+     "id": "shopify-banners",
+     "title": "Shopify Banners",
+     "section": "Channels & Touchpoints",
+     "label": "early",
+     "summary": "Banners for Shopify standard integrations show personalized content on your Shopify storefront, such as promotions, announcements, and targeted offers.",
+     "doc": "https://www.braze.com/docs/partners/ecommerce/shopify/shopify_standard_integration#banners"
+    },
+    {
+     "id": "shopify-sms-double-opt-in",
+     "title": "Shopify SMS double opt-in",
+     "section": "Channels & Touchpoints",
+     "label": "ga",
+     "summary": "Use SMS double opt-in to send a branded confirmation text through Braze instead of Shopify's confirmation email.",
+     "doc": "https://www.braze.com/docs/partners/ecommerce/shopify/shopify_overview#sms-double-opt-in"
+    },
+    {
+     "id": "shopify-segments",
+     "title": "Shopify segments",
+     "section": "Channels & Touchpoints",
+     "label": "ga",
+     "summary": "Manage Shopify segment syncs from the Shopify integration page, including bulk syncs, status tracking, and pause or resume controls.",
+     "doc": "https://www.braze.com/docs/partners/ecommerce/shopify/shopify_segments_sync"
+    },
+    {
+     "id": "multi-channel-preference-management-on-landing-pages",
+     "title": "Multi-channel preference management on landing pages",
+     "section": "Channels & Touchpoints",
+     "label": "ga",
+     "summary": "The Manage Subscriptions block on landing pages now supports email, SMS, and WhatsApp subscription groups, so users can manage preferences across channels from one branded page.",
+     "doc": "https://www.braze.com/docs/user_guide/messaging/landing_pages/manage_subscriptions"
+    },
+    {
+     "id": "custom-domain-migration-for-sms-and-rcs",
+     "title": "Custom domain migration for SMS and RCS",
+     "section": "Channels & Touchpoints",
+     "label": "ga",
+     "summary": "If an SMS or RCS link-shortening custom domain still uses a CNAME record, migrate it to A and AAAA records with the dashboard wizard so short links no longer depend on a shared Braze origin domain. Existing CNAME domains keep working until you migrate.",
+     "doc": "https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/custom_domains/migrate_cname"
+    },
+    {
+     "id": "sms-intelligent-opt-out",
+     "title": "SMS intelligent opt-out",
+     "section": "Channels & Touchpoints",
+     "label": "ga",
+     "summary": "Opt-out detection on SMS and RCS subscription groups now includes Intelligent opt-out, which uses AI to detect opt-out intent in inbound replies that don't match a keyword (for example, \"please take me off your list\").",
+     "doc": "https://www.braze.com/docs/user_guide/channels/sms_mms_and_rcs/message_features_and_optimization/keyword_processing/fuzzy_opt_out"
+    },
+    {
+     "id": "edgekit---message-orchestration---templates",
+     "title": "EdgeKit - Message Orchestration - Templates",
+     "section": "Partnerships",
+     "label": "",
+     "summary": "EdgeKit is a platform for news and media organizations. With EdgeKit Email & Push Editions, editors build each edition of a newsletter from their CMS content in EdgeKit, and Braze delivers it by email and push. EdgeKit writes each user's profile fields to Braze and keeps newsletter sign-ups in sync with Braze subscription groups.",
+     "doc": "https://www.braze.com/docs/partners/message_orchestration/templates/edgekit"
+    },
+    {
+     "id": "litecard---additional-channels---mobile-wallet",
+     "title": "Litecard - Additional Channels - Mobile Wallet",
+     "section": "Partnerships",
+     "label": "",
+     "summary": "Litecard helps you create and manage Apple Wallet, Google Wallet, and Samsung Wallet passes—such as loyalty cards, membership cards, and coupons. The Braze and Litecard integration writes pass links and status to Braze profiles, sends pass lifecycle events to Braze, and lets you create or update passes from Canvas webhook steps, including wallet push notifications.",
+     "doc": "https://www.braze.com/docs/partners/additional_channels_and_extensions/additional_channels/mobile_wallet/litecard"
+    },
+    {
+     "id": "referral-factory---message-personalization---referrals",
+     "title": "Referral Factory - Message Personalization - Referrals",
+     "section": "Partnerships",
+     "label": "",
+     "summary": "Referral Factory is a referral marketing platform that syncs referrers, referred friends, referral links, and referral events to Braze so you can trigger messaging and qualify rewards from Canvas.",
+     "doc": "https://www.braze.com/docs/partners/message_personalization/referrals/referral_factory"
+    },
+    {
+     "id": "snowflake-cortex-ai---ai-model-provider",
+     "title": "Snowflake Cortex AI - AI Model Provider",
+     "section": "Partnerships",
+     "label": "early",
+     "summary": "Snowflake Cortex AI provides serverless access to large language models (LLMs), including Claude and GPT, inside your Snowflake account. The Braze and Snowflake Cortex AI integration lets you connect Cortex-hosted models to Braze for use with custom AI agents.",
+     "doc": "https://www.braze.com/docs/partners/ai_model_providers/snowflake_cortex"
+    },
+    {
+     "id": "storyblok---message-orchestration",
+     "title": "Storyblok - Message Orchestration",
+     "section": "Partnerships",
+     "label": "",
+     "summary": "Storyblok is a headless content management system with a visual editor. It models, manages, and delivers structured content through a REST Content Delivery API that returns JSON, so the same content can power any front end or downstream tool. This guide covers two ways to bring Storyblok content into Braze: Connected Content (pull at send time) and Content Blocks sync (push at publish time). The two approaches can…",
+     "doc": ""
+    },
+    {
+     "id": "sdk-breaking-updates",
+     "title": "SDK breaking updates",
+     "section": "SDK",
+     "label": "",
+     "summary": "The following major SDK releases include breaking changes: Swift SDK 20.0.0 removes the deprecated BrazeKitCompat and BrazeUICompat libraries (use BrazeKit and BrazeUI), stops publishing new releases to CocoaPods, and no longer includes SDWebImage—add a GIF library yourself and provide a GIFViewProvider to keep GIF support in BrazeUI. changeUser(userId:) rejects user IDs longer than 987 bytes, the SDK always uses a…",
+     "doc": ""
+    },
+    {
+     "id": "summary-of-recent-sdk-features-and-fixes",
+     "title": "Summary of recent SDK features and fixes",
+     "section": "SDK",
+     "label": "",
+     "summary": "Swift SDK 20.0.0 adds tvOS support for modal and modal image in-app messages in BrazeUI, and uses one OSLog category per feature for SDK logs. subscribeToEvents for Content Cards, Banners, and Feature Flags waits for the saved server configuration before reporting whether the feature is disabled. Android SDK 45.1.0 fixes delayed push notifications after a failed image download, Full in-app message image layout after…",
+     "doc": "https://www.braze.com/docs/developer_guide/banners/web_targeting"
+    }
+   ]
+  },
   {
    "date": "2026-11-12",
    "url": "https://www.braze.com/docs/releases/2026/11_12_26/",
@@ -1714,7 +1928,7 @@
      "section": "Orchestration",
      "label": "ga",
      "summary": "When setting a delivery speed rate limit for a multi-channel campaign or Canvas, you can choose to set either a shared rate limit or a channel-based limit. When a multichannel campaign or Canvas uses channel-based rate limiting, the rate limit applies to each of the selected channels. For example, you can set your campaign or Canvas to send a maximum of 5,000 webhooks and 2,500 SMS messages per minute across the…",
-     "doc": "https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping/#multichannel-campaigns-and-canvases"
+     "doc": "https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting#multichannel-campaigns-and-canvases"
     },
     {
      "id": "canvas-context-step",
@@ -2053,8 +2267,8 @@
      "title": "Channel-based rate limits",
      "section": "Channels & Touchpoints",
      "label": "",
-     "summary": "As an alternative to a rate limit that gets shared across an entire multi-channel campaign or Canvas, you can select a specific rate limit per channel. In this case, the rate limit will apply to each of your selected channels. For example, you can set your campaign or Canvas to send a maximum of 5,000 webhooks and 2,500 SMS messages per minute across the campaign or Canvas. For more details, see Rate limiting and…",
-     "doc": "https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping/"
+     "summary": "As an alternative to a rate limit that gets shared across an entire multi-channel campaign or Canvas, you can select a specific rate limit per channel. In this case, the rate limit will apply to each of your selected channels. For example, you can set your campaign or Canvas to send a maximum of 5,000 webhooks and 2,500 SMS messages per minute across the campaign or Canvas. For more details, see Rate limiting.",
+     "doc": "https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/rate_limiting"
     },
     {
      "id": "lilt---localization",

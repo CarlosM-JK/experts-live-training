@@ -1,56 +1,9 @@
 {
- "updated": "2026-12-10T08:02:18+01:00",
+ "updated": "2026-12-11T07:54:05+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 40,
+ "count": 35,
  "events": [
-  {
-   "title": "Agentic Marketing Workshop",
-   "start": "2026-12-01T03:00:00+01:00",
-   "end": "2026-12-01T04:30:00+01:00",
-   "url": "/agentic-marketing-workshop/2516886",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
-  {
-   "title": "Connected Content",
-   "start": "2026-12-01T04:00:00+01:00",
-   "end": "2026-12-01T05:30:00+01:00",
-   "url": "/connected-content/1544284",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
-  {
-   "title": "Brazeを始めよう：成果を生み出す施策設定の基礎：ライブトレーニング",
-   "start": "2026-12-01T07:30:00+01:00",
-   "end": "2026-12-01T09:30:00+01:00",
-   "url": "/braze90-course/2317453",
-   "tags": []
-  },
-  {
-   "title": "Experience Orchestration with Canvas",
-   "start": "2026-12-01T16:00:00+01:00",
-   "end": "2026-12-01T17:30:00+01:00",
-   "url": "/canvas-101/516007",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
-  {
-   "title": "Connected Content",
-   "start": "2026-12-01T21:00:00+01:00",
-   "end": "2026-12-01T22:30:00+01:00",
-   "url": "/connected-content/1544284",
-   "tags": [
-    "english",
-    "amer-timezones"
-   ]
-  },
   {
    "title": "Experience Orchestration with Canvas",
    "start": "2026-12-02T03:00:00+01:00",

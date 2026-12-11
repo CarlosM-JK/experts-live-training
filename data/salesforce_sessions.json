@@ -1,53 +1,9 @@
 {
- "updated": "2026-12-10T08:02:18+01:00",
+ "updated": "2026-12-11T07:54:05+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
  "count": 27,
  "events": [
-  {
-   "title": "The Data 360 Fast-Start Playbook",
-   "description": "Learn from Datablazers how to fix messy data, power AI, and drive ROI fast without a massive cleanup project.",
-   "start": "2026-12-10T11:00:00+01:00",
-   "end": "2026-12-10T11:45:00+01:00",
-   "duration": 45,
-   "url": "https://www.salesforce.com/eu/events/webinars/data-360-fast-start-playbook/",
-   "lang": "en",
-   "edition": "europa",
-   "products": [
-    "Data 360"
-   ],
-   "industries": []
-  },
-  {
-   "title": "Scale Insurance Productivity with Agentforce",
-   "description": "Discover how leading insurers use trusted AI and core systems to boost producer capacity, streamline workflows, and drive policyholder retention.",
-   "start": "2026-12-10T18:00:00+01:00",
-   "end": "2026-12-10T19:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/insurance-firms-scale-producer-productivity/",
-   "lang": "en",
-   "edition": "global",
-   "products": [],
-   "industries": [
-    "Financial Services"
-   ]
-  },
-  {
-   "title": "Giving Tuesday Recap: What Worked and What's Next in Nonprofit Fundraising (74)",
-   "description": "Get a first look at Giving Tuesday trends: revenue is up, but second gifts are falling. Learn how to beat the capacity trap and avoid burnout, and see how Nonprofit agents help fundraisers follow up with trust built in",
-   "start": "2026-12-10T20:00:00+01:00",
-   "end": "2026-12-10T21:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/ngo-webinar/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Nonprofit Cloud"
-   ],
-   "industries": [
-    "Nonprofit"
-   ]
-  },
   {
    "title": "Salesforce Help's AI Agent: Live in 3 Weeks, with Seamless Handoffs to Humans",
    "description": "See how Salesforce launched an AI agent on Salesforce Help in three weeks. Learn how it resolves complex cases on its own, hands off to human reps with full context in Service Cloud, and what team and skills you need to do the same.",
@@ -334,6 +290,20 @@
    "industries": []
   },
   {
+   "title": "Better Together: Align Sales and Service to Grow Loyalty and Long-Term Revenue",
+   "description": "See how North Mill Equipment Finance and VEV Romerike use a shared customer view across sales and service to build loyalty and unlock growth. Learn how AI helps spot at-risk customers early, and how to turn service insights into new revenue opportunities.",
+   "start": "2027-01-20T11:00:00+01:00",
+   "end": "2027-01-20T12:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/eu/events/webinars/align-sales-and-service-teams-emea/",
+   "lang": "en",
+   "edition": "europa",
+   "products": [
+    "Service Cloud"
+   ],
+   "industries": []
+  },
+  {
    "title": "Vibe code analytics with any agent — host and scale on Tableau",
    "description": "Beyond vibe coding: Learn how to create conversationally built AI data apps using Claude or ChatGPT, ground them in governed data for guaranteed accuracy, and publish securely at scale with Tableau Data Apps.",
    "start": "2027-01-20T15:00:00+01:00",
@@ -344,6 +314,21 @@
    "edition": "europa",
    "products": [
     "Tableau"
+   ],
+   "industries": []
+  },
+  {
+   "title": "Staff to Demand with AI Forecasting and Scheduling for Shift Workers",
+   "description": "Learn how to staff to demand, move from reactive to proactive, and give shift workers self-service scheduling in mobile and Slack. See a live demo of AI-powered forecasting and scheduling with Frontline Workforce Management.",
+   "start": "2027-01-20T18:00:00+01:00",
+   "end": "2027-01-20T19:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/proactive-frontline-operations-field-service/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Field Service Cloud",
+    "Slack"
    ],
    "industries": []
   },
@@ -388,6 +373,21 @@
    "industries": [
     "Public Sector"
    ]
+  },
+  {
+   "title": "Better Together: Align Sales and Service to Grow Loyalty and Long-Term Revenue",
+   "description": "See how North Mill Equipment Finance and VEV Romerike use a shared customer view across sales and service to build loyalty and unlock growth. Learn how AI helps spot at-risk customers early, and how to turn service insights into new revenue opportunities.",
+   "start": "2027-01-28T18:00:00+01:00",
+   "end": "2027-01-28T19:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/align-sales-and-service-teams/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Sales Cloud",
+    "Service Cloud"
+   ],
+   "industries": []
   }
  ]
 }
