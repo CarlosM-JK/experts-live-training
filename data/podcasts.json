@@ -169,7 +169,45 @@
    "audio": "assets/podcasts/release-2026-12-10.m4a",
    "ficha": "data/podcasts/ficha-2026-12-10.md",
    "generado": "2026-12-11",
-   "notebook": "0623b8e0-9852-4271-825c-1b5889bf2980"
+   "notebook": "0623b8e0-9852-4271-825c-1b5889bf2980",
+   "chapters": [
+    {
+     "t": 0,
+     "key": "intro"
+    },
+    {
+     "t": 112,
+     "key": "datos"
+    },
+    {
+     "t": 504,
+     "key": "ia"
+    },
+    {
+     "t": 715,
+     "key": "shopify"
+    },
+    {
+     "t": 878,
+     "key": "canales"
+    },
+    {
+     "t": 1069,
+     "key": "partners"
+    },
+    {
+     "t": 1232,
+     "key": "orquestacion"
+    },
+    {
+     "t": 1340,
+     "key": "sdk"
+    },
+    {
+     "t": 1404,
+     "key": "cierre"
+    }
+   ]
   }
  }
 }
