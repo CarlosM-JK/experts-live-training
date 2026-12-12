@@ -1,29 +1,9 @@
 {
- "updated": "2026-12-11T07:54:05+01:00",
+ "updated": "2026-12-12T07:43:14+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 35,
+ "count": 52,
  "events": [
-  {
-   "title": "Experience Orchestration with Canvas",
-   "start": "2026-12-02T03:00:00+01:00",
-   "end": "2026-12-02T04:30:00+01:00",
-   "url": "/canvas-101/516007",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
-  {
-   "title": "Get Started with Braze: Driving First Transactions",
-   "start": "2026-12-02T04:00:00+01:00",
-   "end": "2026-12-02T05:00:00+01:00",
-   "url": "/getting-started-with-braze-driving-first-transactions/2154168",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
   {
    "title": "Email Messaging with Braze",
    "start": "2026-12-03T04:00:00+01:00",
@@ -289,6 +269,26 @@
    "tags": []
   },
   {
+   "title": "Introduction to Liquid",
+   "start": "2027-01-05T03:00:00+01:00",
+   "end": "2027-01-05T04:30:00+01:00",
+   "url": "/introduction-to-liquid/1823536",
+   "tags": [
+    "english",
+    "apac-timezones"
+   ]
+  },
+  {
+   "title": "Get Started with Braze: Foundations for Effective Campaigns",
+   "start": "2027-01-05T16:00:00+01:00",
+   "end": "2027-01-05T18:00:00+01:00",
+   "url": "/getting-started-with-braze-foundations-for-effective-campaigns/2152914",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
+  },
+  {
    "title": "Brazeを始めよう：成果を生み出す施策設定の基礎：ライブトレーニング",
    "start": "2027-01-06T07:30:00+01:00",
    "end": "2027-01-06T09:30:00+01:00",
@@ -303,11 +303,61 @@
    "tags": []
   },
   {
+   "title": "Experience Orchestration with Canvas",
+   "start": "2027-01-06T21:00:00+01:00",
+   "end": "2027-01-06T22:30:00+01:00",
+   "url": "/canvas-101/516007",
+   "tags": [
+    "english",
+    "amer-timezones"
+   ]
+  },
+  {
+   "title": "Introduction to Liquid",
+   "start": "2027-01-07T16:00:00+01:00",
+   "end": "2027-01-07T17:30:00+01:00",
+   "url": "/introduction-to-liquid/1823536",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
+  },
+  {
    "title": "How Bilt Personalizes Offers for Every Member",
    "start": "2027-01-07T17:00:00+01:00",
    "end": "2027-01-07T18:00:00+01:00",
    "url": "/webinar-how-bilt-personalizes-offers-for-every-member/2596441",
    "tags": []
+  },
+  {
+   "title": "Get Started with Braze: Seamless Reengagement with Targeted Reminders",
+   "start": "2027-01-07T21:00:00+01:00",
+   "end": "2027-01-07T22:00:00+01:00",
+   "url": "/seamless-reengagement-with-targeted-reminders/2163695",
+   "tags": [
+    "english",
+    "amer-timezones"
+   ]
+  },
+  {
+   "title": "Experience Orchestration with Canvas",
+   "start": "2027-01-08T03:00:00+01:00",
+   "end": "2027-01-08T04:30:00+01:00",
+   "url": "/canvas-101/516007",
+   "tags": [
+    "english",
+    "apac-timezones"
+   ]
+  },
+  {
+   "title": "Marketing Specialist Bootcamp",
+   "start": "2027-01-12T03:00:00+01:00",
+   "end": "2027-01-12T06:00:00+01:00",
+   "url": "/braze-certified-marketer-bootcamp-and-certification/2178931",
+   "tags": [
+    "english",
+    "apac-timezones"
+   ]
   },
   {
    "title": "Canvas Flow を活用したエクスペリエンス オーケストレーション",
@@ -320,6 +370,46 @@
    ]
   },
   {
+   "title": "AI Liquid Essentials",
+   "start": "2027-01-13T03:00:00+01:00",
+   "end": "2027-01-13T05:00:00+01:00",
+   "url": "/ai-liquid-essentials/2549871",
+   "tags": [
+    "english",
+    "apac-timezones"
+   ]
+  },
+  {
+   "title": "Practitioner Bootcamp",
+   "start": "2027-01-13T17:00:00+01:00",
+   "end": "2027-01-13T19:00:00+01:00",
+   "url": "/braze-certified-practitioner-bootcamp-and-certification/2101366",
+   "tags": [
+    "english",
+    "amer-timezones"
+   ]
+  },
+  {
+   "title": "Agentic Marketing Workshop",
+   "start": "2027-01-14T16:00:00+01:00",
+   "end": "2027-01-14T17:30:00+01:00",
+   "url": "/agentic-marketing-workshop/2516886",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
+  },
+  {
+   "title": "Email Messaging with Braze",
+   "start": "2027-01-14T21:00:00+01:00",
+   "end": "2027-01-14T23:00:00+01:00",
+   "url": "/email-messaging-with-braze/1839452",
+   "tags": [
+    "english",
+    "amer-timezones"
+   ]
+  },
+  {
    "title": "Brazeを始めよう：初回取引の促進（F1転換）",
    "start": "2027-01-19T07:30:00+01:00",
    "end": "2027-01-19T08:30:00+01:00",
@@ -327,11 +417,91 @@
    "tags": []
   },
   {
+   "title": "Agentic Marketing Workshop",
+   "start": "2027-01-21T16:00:00+01:00",
+   "end": "2027-01-21T17:30:00+01:00",
+   "url": "/agentic-marketing-workshop/2516886",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
+  },
+  {
+   "title": "AI Liquid Essentials",
+   "start": "2027-01-21T16:00:00+01:00",
+   "end": "2027-01-21T18:00:00+01:00",
+   "url": "/ai-liquid-essentials/2549871",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
+  },
+  {
+   "title": "SMS Messaging with Braze",
+   "start": "2027-01-22T16:00:00+01:00",
+   "end": "2027-01-22T18:00:00+01:00",
+   "url": "/sms-messaging-with-braze/1542011",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
+  },
+  {
    "title": "Brazeを始めよう：離脱気味なユーザーを自然に呼び戻す",
    "start": "2027-01-26T07:30:00+01:00",
    "end": "2027-01-26T08:30:00+01:00",
    "url": "/reengage-churning-users-ja/2488446",
    "tags": []
+  },
+  {
+   "title": "Get Started with Braze: Foundations for Effective Campaigns",
+   "start": "2027-01-26T21:00:00+01:00",
+   "end": "2027-01-26T23:00:00+01:00",
+   "url": "/getting-started-with-braze-foundations-for-effective-campaigns/2152914",
+   "tags": [
+    "english",
+    "amer-timezones"
+   ]
+  },
+  {
+   "title": "Marketing Specialist Bootcamp",
+   "start": "2027-01-27T15:00:00+01:00",
+   "end": "2027-01-27T18:00:00+01:00",
+   "url": "/braze-certified-marketer-bootcamp-and-certification/2178931",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
+  },
+  {
+   "title": "Advanced Liquid",
+   "start": "2027-01-27T16:00:00+01:00",
+   "end": "2027-01-27T18:00:00+01:00",
+   "url": "/advanced-liquid/464032",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
+  },
+  {
+   "title": "Advanced Liquid",
+   "start": "2027-01-28T03:00:00+01:00",
+   "end": "2027-01-28T05:00:00+01:00",
+   "url": "/advanced-liquid/464032",
+   "tags": [
+    "english",
+    "apac-timezones"
+   ]
+  },
+  {
+   "title": "Connected Content",
+   "start": "2027-01-29T16:00:00+01:00",
+   "end": "2027-01-29T17:30:00+01:00",
+   "url": "/connected-content/1544284",
+   "tags": [
+    "english",
+    "emea-timezones"
+   ]
   }
  ]
 }

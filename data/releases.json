@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:54:24+00:00",
+ "updated": "2026-12-12T06:43:34+00:00",
  "source": "https://www.braze.com/docs/releases/history",
  "releases": [
   {
@@ -109,6 +109,14 @@
      "label": "ga",
      "summary": "Use the {% subscription_group_unsubscribe_url %} Liquid tag for one-click email subscription group unsubscribes without changing global subscription state. You can also use {{whats_app.${inbound_username}}} to retrieve a contact's username from inbound WhatsApp messages.",
      "doc": "https://www.braze.com/docs/user_guide/channels/email/subscriptions#subscription-group-unsubscribe-links"
+    },
+    {
+     "id": "preview-a-banner-placement-as-a-user",
+     "title": "Preview a Banner placement as a user",
+     "section": "Channels & Touchpoints",
+     "label": "ga",
+     "summary": "Preview a placement as a user shows which Banner a specific user receives on a placement right now, including their variant and why the other Banners on that placement didn't win. Search by external user ID, or by email or phone number with the \"View PII\" permission, then select the Requesting app. The preview is read-only.",
+     "doc": "https://www.braze.com/docs/user_guide/channels/banners/create_a_banner#preview-a-placement-as-a-user"
     },
     {
      "id": "shopify-banners",

@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-11T07:54:05+01:00",
+ "updated": "2026-12-12T07:43:15+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 27,
+ "count": 29,
  "events": [
   {
    "title": "Salesforce Help's AI Agent: Live in 3 Weeks, with Seamless Handoffs to Humans",
@@ -333,6 +333,20 @@
    "industries": []
   },
   {
+   "title": "See how CPQ teams move to Revenue Cloud in weeks",
+   "description": "See Migration Assistant in action and learn how to move from CPQ to Revenue Cloud in weeks.",
+   "start": "2027-01-20T20:00:00+01:00",
+   "end": "2027-01-20T21:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/move-from-salesforce-cpq-to-revenue-cloud/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Revenue Cloud"
+   ],
+   "industries": []
+  },
+  {
    "title": "Crea análisis con vibe coding y agentes: aloja y escala en Tableau",
    "description": "Más allá del vibe coding: crea apps de datos con IA conversacional usando Claude o ChatGPT, básalas en datos gobernados para garantizar la precisión y publícalas de forma segura y a escala con Tableau Data Apps.",
    "start": "2027-01-21T11:00:00+01:00",
@@ -343,6 +357,20 @@
    "edition": "espana",
    "products": [
     "Tableau"
+   ],
+   "industries": []
+  },
+  {
+   "title": "How AI Is Reshaping the Banker Experience",
+   "description": "Learn how Fulton Bank uses embedded AI to eliminate admin work and elevate the banker experience. See how automating meeting prep, insights, and next actions directly in daily workflows empowers relationship managers to focus on growing revenue.",
+   "start": "2027-01-21T11:00:00+01:00",
+   "end": "2027-01-21T12:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/eu/events/webinars/ai-banker-experience/",
+   "lang": "en",
+   "edition": "europa",
+   "products": [
+    "Financial Services Cloud"
    ],
    "industries": []
   },
