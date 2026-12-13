@@ -1,39 +1,9 @@
 {
- "updated": "2026-12-12T07:43:14+01:00",
+ "updated": "2026-12-13T08:18:44+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 52,
+ "count": 49,
  "events": [
-  {
-   "title": "Email Messaging with Braze",
-   "start": "2026-12-03T04:00:00+01:00",
-   "end": "2026-12-03T06:00:00+01:00",
-   "url": "/email-messaging-with-braze/1839452",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
-  {
-   "title": "Agentic Marketing Workshop",
-   "start": "2026-12-03T16:00:00+01:00",
-   "end": "2026-12-03T17:30:00+01:00",
-   "url": "/agentic-marketing-workshop/2516886",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
-  {
-   "title": "AI Liquid Essentials",
-   "start": "2026-12-03T16:00:00+01:00",
-   "end": "2026-12-03T18:00:00+01:00",
-   "url": "/ai-liquid-essentials/2549871",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
   {
    "title": "Introduction to Liquid",
    "start": "2026-12-04T21:00:00+01:00",
