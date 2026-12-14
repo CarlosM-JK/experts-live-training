@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-12T07:43:15+01:00",
+ "updated": "2026-12-14T23:48:26+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 29,
+ "count": 30,
  "events": [
   {
    "title": "Salesforce Help's AI Agent: Live in 3 Weeks, with Seamless Handoffs to Humans",
@@ -220,6 +220,22 @@
     "Sales and Service Cloud"
    ],
    "industries": []
+  },
+  {
+   "title": "2027 Manufacturing Predictions: Building the Agentic Enterprise",
+   "description": "Hear our top manufacturing predictions for 2027 and see how Salesforce helps you build an Agentic Manufacturing Enterprise that drives demand, modernizes sales, simplifies channel work, improves service and runs leaner operations.",
+   "start": "2027-01-13T18:00:00+01:00",
+   "end": "2027-01-13T19:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/2027-manufacturing-predictions/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Manufacturing Cloud"
+   ],
+   "industries": [
+    "Manufacturing and Automotive"
+   ]
   },
   {
    "title": "SMB Trends for 2027: The Next Competitive Advantage Isn't Size",
