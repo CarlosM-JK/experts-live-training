@@ -29,8 +29,8 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `scripts/fetch_sessions_salesforce.py` | Descarga los próximos webinars de Salesforce (global, /eu/ y /es/) a `data/salesforce_sessions.json`. |
 | `scripts/transcribe_podcast.py` | Transcribe cada pódcast nuevo con Whisper (`data/podcasts/transcripcion-AAAA-MM-DD.json`); con esa transcripción, `scripts/podcast_chapters.py` pide a NotebookLM los capítulos y los guarda en `data/podcasts.json`. Todo dentro del paso del pódcast del robot. |
 | `scripts/fetch_releases.py` | Lee braze.com/docs/releases/history y cada release de 2026 en adelante. |
-| `scripts/build_site.py` | Monta la web e inserta las sesiones dentro de las páginas. |
-| `scripts/staticrypt_template.html` | Pantalla de contraseña con la imagen de Jakala. |
+| `scripts/build_site.py` | Monta la web, inserta las sesiones dentro de las páginas y les añade el contador de visitas. |
+| `scripts/staticrypt_template.html` | Pantalla de contraseña con la imagen de Jakala. También avisa a la analítica cuando se muestra la pantalla o se falla la contraseña. |
 | `.github/workflows/update.yml` | El robot: descarga, monta, cifra y publica. |
 
 El robot se ejecuta cada día y cada vez que se sube un cambio a `main`:
@@ -50,6 +50,25 @@ El robot se ejecuta cada día y cada vez que se sube un cambio a `main`:
 - **Este repositorio es público.** Las páginas publicadas están cifradas, pero los archivos del repositorio se pueden leer. No subas aquí información interna, de clientes ni contraseñas: eso va en SharePoint.
 - El calendario de Braze no tiene una API documentada; si Braze cambia su web, el robot avisará con un error en Actions.
 - GitHub desactiva las tareas programadas tras 60 días sin actividad: se reactivan en Actions → Enable workflow.
+
+## Analítica de visitas
+
+La web cuenta las visitas con [GoatCounter](https://www.goatcounter.com), en la cuenta `jakala-braze`. El panel está en <https://jakala-braze.goatcounter.com> (hay que entrar con la cuenta).
+
+- **Sin cookies ni datos personales.** No se guarda quién entra: solo la página, el país y la región (calculados a partir de la IP, que no se almacena), el navegador, el tamaño de pantalla y de dónde llega la visita. No hace falta banner de consentimiento.
+- **Qué se registra:**
+
+| En el panel | Qué significa |
+|---|---|
+| `/experts-live-training/…` | Visita a una página, contada solo después de entrar con la contraseña. |
+| `acceso-pantalla` (evento) | Se ha mostrado la pantalla de contraseña. |
+| `acceso-fallido` (evento) | Alguien ha escrito una contraseña incorrecta. |
+| `entrada-contrasena` (evento) | Primera entrada en una pestaña, escribiendo la contraseña. |
+| `entrada-recordada` (evento) | Primera entrada en una pestaña, sin escribirla gracias a "Recordarme". |
+
+- `entrada-contrasena` + `entrada-recordada` ≈ sesiones de uso. `acceso-pantalla` sin entrada después ≈ gente que llegó al enlace y no pasó de la contraseña.
+- **Limitaciones:** los bloqueadores de anuncios (Brave, uBlock…) impiden el recuento, así que las cifras son un mínimo. Con la VPN o el proxy de Jakala, muchas visitas aparecen en la ubicación de salida de la red y no donde está la persona. Solo cuenta en `*.github.io`, no en pruebas locales.
+- **Dónde está el código:** el contador de las páginas está en `scripts/build_site.py` (`GOATCOUNTER`, `ANALITICA`) y los eventos de acceso, en `scripts/staticrypt_template.html` (`gcEvento`). Para cambiar de cuenta, cambia la dirección en los dos sitios.
 
 ## Actualidad Braze
 

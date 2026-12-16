@@ -108,13 +108,30 @@
             // init the staticrypt engine
             const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
 
+            // Analítica (GoatCounter, sin cookies ni datos personales; ver README → "Analítica de visitas").
+            // Aquí solo se envían eventos de la pantalla de acceso; la visita a cada página la cuenta la propia página
+            // una vez descifrada. gc_via le dice a esa página cómo se ha entrado (contraseña o "Recordarme").
+            function gcEvento(nombre, titulo) {
+                try {
+                    if (!/\.github\.io$/.test(location.hostname)) return;
+                    new Image().src = "https://jakala-braze.goatcounter.com/count?e=true&p=" + encodeURIComponent(nombre) +
+                        "&t=" + encodeURIComponent(titulo) + "&rnd=" + Math.random().toString(36).slice(2);
+                } catch (e) {}
+            }
+            function gcVia(valor) {
+                try { valor ? sessionStorage.setItem("gc_via", valor) : sessionStorage.removeItem("gc_via"); } catch (e) {}
+            }
+
             // try to automatically decrypt on load if there is a saved password
             window.onload = async function () {
+                gcVia("recordada");
                 const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
 
                 // if we didn't decrypt anything on load, show the password prompt. Otherwise the content has already been
                 // replaced, no need to do anything
                 if (!isSuccessful) {
+                    gcVia(null);
+                    gcEvento("acceso-pantalla", "Pantalla de contraseña mostrada");
                     // hide loading screen
                     document.getElementById("staticrypt_loading").classList.add("hidden");
                     document.getElementById("staticrypt_content").classList.remove("hidden");
@@ -156,9 +173,12 @@
                 const password = document.getElementById("staticrypt-password").value,
                     isRememberChecked = document.getElementById("staticrypt-remember").checked;
 
+                gcVia("contrasena");
                 const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
 
                 if (!isSuccessful) {
+                    gcVia(null);
+                    gcEvento("acceso-fallido", "Contraseña incorrecta");
                     document.getElementById("staticrypt-error").classList.remove("hidden");
                 }
             });
