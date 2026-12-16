@@ -1,35 +1,9 @@
 {
- "updated": "2026-12-14T23:48:26+01:00",
+ "updated": "2026-12-16T02:17:19+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 30,
+ "count": 28,
  "events": [
-  {
-   "title": "Salesforce Help's AI Agent: Live in 3 Weeks, with Seamless Handoffs to Humans",
-   "description": "See how Salesforce launched an AI agent on Salesforce Help in three weeks. Learn how it resolves complex cases on its own, hands off to human reps with full context in Service Cloud, and what team and skills you need to do the same.",
-   "start": "2026-12-15T11:00:00+01:00",
-   "end": "2026-12-15T12:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/eu/events/webinars/en-ai-agents-and-humans-solve-complex-cases/",
-   "lang": "en",
-   "edition": "europa",
-   "products": [],
-   "industries": []
-  },
-  {
-   "title": "Build Your Agentic Service Portal in 45 Minutes: A Hands-On Workshop",
-   "description": "Build an agentic self-service portal in under 45 minutes. No code required. With a Salesforce expert guiding you live, you'll launch a portal that resolves customer issues on its own, cuts case volume, and lifts CSAT.",
-   "start": "2026-12-15T18:00:00+01:00",
-   "end": "2026-12-15T19:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/build-your-service-portal-hands-on-workshop/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Service Cloud"
-   ],
-   "industries": []
-  },
   {
    "title": "Enroll the Right Students Faster with AI Agents and Education Cloud",
    "description": "See how Education Cloud and Agentforce help recruitment and admissions teams engage prospects 24/7, streamline applications and reviews, and track the full funnel on one unified platform.",
@@ -118,22 +92,6 @@
    "industries": []
   },
   {
-   "title": "Connect Your Frontline to HQ and Manage Every Shift in One Place",
-   "description": "Most frontline teams run on group texts and paper schedules, disconnected from HQ. See how Slack Frontline gives them one simple, secure place to manage the shift, stay connected and share what's happening on the floor.",
-   "start": "2027-01-05T20:00:00+01:00",
-   "end": "2027-01-05T21:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/slack-frontline-cbs-connect-every-shift/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Slack"
-   ],
-   "industries": [
-    "Travel, Transportation, and Hospitality"
-   ]
-  },
-  {
    "title": "Good Bots vs. Bad Bots: Navigating Retail’s Agentic Tipping Point",
    "description": "Learn how to manage good vs. bad bots and redefine retail success metrics in the new agentic era.",
    "start": "2027-01-06T18:00:00+01:00",
@@ -173,6 +131,18 @@
    "products": [
     "Sales Cloud"
    ],
+   "industries": []
+  },
+  {
+   "title": "Turn Customer Feedback into Action with Listen Labs",
+   "description": "Join us for an exclusive session exploring how Listen Labs helps teams capture, analyse, and act on deep customer insights at scale.",
+   "start": "2027-01-12T10:00:00+01:00",
+   "end": "2027-01-12T11:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/eu/events/webinars/turn-feedback-into-action-listenlabs/",
+   "lang": "en",
+   "edition": "europa",
+   "products": [],
    "industries": []
   },
   {
