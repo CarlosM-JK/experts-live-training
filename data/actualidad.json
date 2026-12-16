@@ -1,6 +1,6 @@
 {
  "_ayuda": "Actualidad Braze. Lo prepara Claude cada semana. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…).",
- "updated": "2026-12-10",
+ "updated": "2026-12-16",
  "noticias": [
   {
    "date": "2026-12-09",
@@ -243,10 +243,10 @@
      "it": "Approvazioni regolamentari"
     },
     "note": {
-     "es": "Notificación HSR (EE. UU.) presentada el 12 nov 2026 · resto pendiente",
-     "en": "US HSR filing made 12 Nov 2026 · others pending",
-     "fr": "Notification HSR (É.-U.) déposée le 12 nov. 2026 · autres en attente",
-     "it": "Notifica HSR (USA) depositata il 12 nov 2026 · altre in attesa"
+     "es": "HSR (EE. UU.) presentada el 12 nov 2026, retirada y vuelta a presentar ~16 dic (nuevo plazo de 30 días) · resto pendiente",
+     "en": "US HSR filed 12 Nov 2026, withdrawn and refiled ~16 Dec (new 30-day period) · others pending",
+     "fr": "HSR (É.-U.) déposée le 12 nov. 2026, retirée et redéposée vers le 16 déc. (nouveau délai de 30 jours) · autres en attente",
+     "it": "HSR (USA) depositata il 12 nov 2026, ritirata e ripresentata ~16 dic (nuovo periodo di 30 giorni) · altre in attesa"
     }
    },
    {
@@ -267,6 +267,25 @@
    }
   ],
   "items": [
+   {
+    "date": "2026-12-15",
+    "status": "anunciado",
+    "source": "SEC (Braze)",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001676238/000095010326019315/dp258665_8k.htm",
+    "image": "",
+    "title": {
+     "es": "Salesforce retira y vuelve a presentar la notificación antimonopolio (HSR) en EE. UU.",
+     "en": "Salesforce withdraws and refiles its US antitrust (HSR) notification",
+     "fr": "Salesforce retire et redépose sa notification antitrust (HSR) aux États-Unis",
+     "it": "Salesforce ritira e ripresenta la notifica antitrust (HSR) negli Stati Uniti"
+    },
+    "text": {
+     "es": "La nueva presentación (prevista el 16 dic) reinicia el plazo de espera de 30 días, que acabaría hacia mediados de enero, cerca de la votación del 12 ene.",
+     "en": "The refiling (expected 16 Dec) restarts the 30-day waiting period, which would end around mid-January, close to the 12 Jan shareholder vote.",
+     "fr": "Le nouveau dépôt (prévu le 16 déc.) relance le délai d'attente de 30 jours, qui s'achèverait vers la mi-janvier, près du vote du 12 janv.",
+     "it": "La nuova notifica (prevista il 16 dic) fa ripartire il periodo di attesa di 30 giorni, che terminerebbe verso metà gennaio, vicino al voto del 12 gen."
+    }
+   },
    {
     "date": "2026-12-04",
     "status": "analisis",
