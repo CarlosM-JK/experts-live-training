@@ -1,25 +1,9 @@
 {
- "updated": "2026-12-16T02:17:19+01:00",
+ "updated": "2026-12-16T17:01:48+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 28,
+ "count": 27,
  "events": [
-  {
-   "title": "Enroll the Right Students Faster with AI Agents and Education Cloud",
-   "description": "See how Education Cloud and Agentforce help recruitment and admissions teams engage prospects 24/7, streamline applications and reviews, and track the full funnel on one unified platform.",
-   "start": "2026-12-16T18:00:00+01:00",
-   "end": "2026-12-16T19:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/edu-webinar-student-enrollment-agents/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Education Cloud"
-   ],
-   "industries": [
-    "Education"
-   ]
-  },
   {
    "title": "Winter ’27 Live Demo: Stop Billing by Spreadsheet",
    "description": "See the Winter ’27 release in a live demo: automated invoicing, collections and payment matching for usage, milestone and hybrid contracts, plus the 6 areas shaping what’s next for Revenue Cloud Billing.",
@@ -162,20 +146,6 @@
    ]
   },
   {
-   "title": "Spring ’27 Platform Roadmap for Builders & Admins: Build Fast, Scale AI Securely",
-   "description": "Get a sneak preview of the Spring ’27 Salesforce Platform innovations, from AI-powered development and flexible UI frameworks to scalable compute, agent observability, and data security. Hear from experts and get ahead of your 2027 technical roadmap.",
-   "start": "2027-01-12T18:00:00+01:00",
-   "end": "2027-01-12T19:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/spring-platform-roadmap-for-builders-and-admins/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Einstein 1 Platform"
-   ],
-   "industries": []
-  },
-  {
    "title": "Nuevas ediciones de Sales & Service para la empresa agéntica",
    "description": "Descubra las ediciones Core, Advanced y Max de Salesforce para Sales y Service Cloud: IA nativa, gobernanza y datos fiables para actuar con total confianza.",
    "start": "2027-01-13T13:00:00+01:00",
@@ -307,8 +277,8 @@
    "title": "Staff to Demand with AI Forecasting and Scheduling for Shift Workers",
    "description": "Learn how to staff to demand, move from reactive to proactive, and give shift workers self-service scheduling in mobile and Slack. See a live demo of AI-powered forecasting and scheduling with Frontline Workforce Management.",
    "start": "2027-01-20T18:00:00+01:00",
-   "end": "2027-01-20T19:00:00+01:00",
-   "duration": 60,
+   "end": "2027-01-20T18:30:00+01:00",
+   "duration": 30,
    "url": "https://www.salesforce.com/events/webinars/proactive-frontline-operations-field-service/",
    "lang": "en",
    "edition": "global",
@@ -387,6 +357,20 @@
    "industries": [
     "Public Sector"
    ]
+  },
+  {
+   "title": "Microgenerations: Culture's Path to AI Readiness",
+   "description": "Boomers, Gen X, Millennials, and Gen Z all see AI differently. Futurist Armida Ascano shows how to turn those differences into stronger teamwork and better results for your growing business.",
+   "start": "2027-01-27T20:00:00+01:00",
+   "end": "2027-01-27T21:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/microgenerations-ai-readiness/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Agentforce"
+   ],
+   "industries": []
   },
   {
    "title": "Better Together: Align Sales and Service to Grow Loyalty and Long-Term Revenue",
