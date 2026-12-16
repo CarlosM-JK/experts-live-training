@@ -1,5 +1,9 @@
 {
- "_ayuda": "Valoración del grupo. 'items': clave = fecha de la release + '#' + id de la funcionalidad (el id aparece tras '#' en el enlace 'Ver en Braze Docs' de cada ficha); campos opcionales: casos_uso, en_instancia ('si', 'no' o 'por_confirmar'), pedir ('si', 'no' o 'por_confirmar'), responsable, comentario. 'destacados' (opcional): clave = fecha de la release, valor = lista de ids que se muestran en la portada; si no se indica, se eligen automáticamente.",
+ "_ayuda": "Valoración del grupo. 'items': clave = fecha de la release + '#' + id de la funcionalidad (el id aparece tras '#' en el enlace 'Ver en Braze Docs' de cada ficha); campos opcionales: casos_uso, en_instancia ('si', 'no' o 'por_confirmar'), pedir ('si', 'no' o 'por_confirmar'), responsable, comentario, guia (enlace al documento del grupo en SharePoint: muestra el botón «Guía del grupo» y la etiqueta «Guía» en la ficha, aunque no haya más campos). 'destacados' (opcional): clave = fecha de la release, valor = lista de ids que se muestran en la portada; si no se indica, se eligen automáticamente.",
  "destacados": {},
- "items": {}
+ "items": {
+  "2026-11-12#account-objects": {
+   "guia": "https://jakalacorp.sharepoint.com/:w:/s/MarketingAutomation-ESP/cQqrHBJ6FVjuQ5C0MXPKyZ4LEgUD64o58VywsancYmXRvlKI4Q"
+  }
+ }
 }

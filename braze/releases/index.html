@@ -53,6 +53,10 @@
 .item p{font-size:var(--fs-s);line-height:1.55;color:var(--text-2)}
 .item .links{display:flex;gap:var(--s4);flex-wrap:wrap;font-size:var(--fs-xs);font-weight:700}
 .item .links a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.item .links a.guide{text-decoration:none;background:var(--navy);color:#fff;padding:var(--s1) var(--s3);border-radius:2px}
+.item .links a.guide:hover,.item .links a.guide:focus-visible{background:#1941fa}
+.item .tags{display:flex;gap:var(--s1);flex-wrap:wrap;justify-content:flex-end}
+.pill.guide{background:var(--mist);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .eval{margin:var(--s1) 0 0;padding:var(--s3) var(--s4);background:var(--mist);border-left:3px solid var(--navy);font-size:var(--fs-xs);display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s3)}
 .eval dt{font-weight:700;color:var(--navy)}
 .eval dd{margin:0;color:var(--text-2)}
@@ -128,7 +132,7 @@ const I18N = {
   stR:"lanzamientos", stI:"funcionalidades", news:n=>`${n} novedades`, inGA:n=>`${n} en GA`, latest:"Último",
   labels:{ga:"GA",beta:"Beta",early:"Early access",none:"Sin etiqueta"},
   viewBraze:"Ver en Braze Docs ↗", doc:"Documentación ↗", inSection:(s,n)=>`${s}: ${n} ${n===1?"novedad":"novedades"}`,
-  pending:"Pendiente de valorar por el grupo", evUse:"Casos de uso", evInst:"¿La tenemos?", evAsk:"¿Pedirla?", evOwner:"Responsable", evNote:"Comentario",
+  pending:"Pendiente de valorar por el grupo", evUse:"Casos de uso", evInst:"¿La tenemos?", evAsk:"¿Pedirla?", evOwner:"Responsable", evNote:"Comentario", guide:"Guía del grupo · SharePoint ↗", guideTag:"Guía", guideTip:"Documento del grupo en SharePoint (requiere cuenta de Jakala)",
   yes:"Sí", no:"No", unknown:"Por confirmar", noData:"Todavía no hay datos de releases. Se cargarán en la próxima actualización automática.",
   src:d=>`Fuente: release notes oficiales de Braze · Actualizado el ${d}` },
  en:{ chapH:"Chapters", chap:{intro:"Introduction",datos:"Data & reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestration",canales:"Channels",partners:"Partners & integrations",sdk:"SDK",cierre:"Wrap-up"}, locale:"en-GB", home:"Home", skip:"Skip to content", pod:"Podcast", podT:"Audio summary of this release (generated with NotebookLM, in Spanish)", podTag:"Podcast", nav1:"Training", nav2:"Product", nav3:"News", indexLabel:"Release index",
@@ -136,7 +140,7 @@ const I18N = {
   stR:"releases", stI:"features", news:n=>`${n} updates`, inGA:n=>`${n} in GA`, latest:"Latest",
   labels:{ga:"GA",beta:"Beta",early:"Early access",none:"No label"},
   viewBraze:"View on Braze Docs ↗", doc:"Documentation ↗", inSection:(s,n)=>`${s}: ${n} ${n===1?"update":"updates"}`,
-  pending:"Pending group assessment", evUse:"Use cases", evInst:"Do we have it?", evAsk:"Request it?", evOwner:"Owner", evNote:"Comment",
+  pending:"Pending group assessment", evUse:"Use cases", evInst:"Do we have it?", evAsk:"Request it?", evOwner:"Owner", evNote:"Comment", guide:"Team guide · SharePoint ↗", guideTag:"Guide", guideTip:"Team document on SharePoint (Jakala account required)",
   yes:"Yes", no:"No", unknown:"To be confirmed", noData:"No release data yet. It will load on the next automatic update.",
   src:d=>`Source: official Braze release notes · Updated on ${d}` },
  fr:{ chapH:"Chapitres", chap:{intro:"Introduction",datos:"Données et reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestration",canales:"Canaux",partners:"Partenaires et intégrations",sdk:"SDK",cierre:"Conclusion"}, locale:"fr-FR", home:"Accueil", skip:"Aller au contenu", pod:"Podcast", podT:"Résumé audio de cette release (généré avec NotebookLM, en espagnol)", podTag:"Podcast", nav1:"Formation", nav2:"Produit", nav3:"Actualités", indexLabel:"Index des releases",
@@ -144,7 +148,7 @@ const I18N = {
   stR:"lancements", stI:"fonctionnalités", news:n=>`${n} nouveautés`, inGA:n=>`${n} en GA`, latest:"Dernier",
   labels:{ga:"GA",beta:"Bêta",early:"Early access",none:"Sans étiquette"},
   viewBraze:"Voir sur Braze Docs ↗", doc:"Documentation ↗", inSection:(s,n)=>`${s} : ${n} nouveauté${n===1?"":"s"}`,
-  pending:"Évaluation du groupe en attente", evUse:"Cas d'usage", evInst:"L'avons-nous ?", evAsk:"La demander ?", evOwner:"Responsable", evNote:"Commentaire",
+  pending:"Évaluation du groupe en attente", evUse:"Cas d'usage", evInst:"L'avons-nous ?", evAsk:"La demander ?", evOwner:"Responsable", evNote:"Commentaire", guide:"Guide du groupe · SharePoint ↗", guideTag:"Guide", guideTip:"Document du groupe sur SharePoint (compte Jakala requis)",
   yes:"Oui", no:"Non", unknown:"À confirmer", noData:"Pas encore de données. Elles arriveront à la prochaine mise à jour automatique.",
   src:d=>`Source : release notes officielles de Braze · Mis à jour le ${d}` },
  it:{ chapH:"Capitoli", chap:{intro:"Introduzione",datos:"Dati e reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestrazione",canales:"Canali",partners:"Partner e integrazioni",sdk:"SDK",cierre:"Chiusura"}, locale:"it-IT", home:"Home", skip:"Vai al contenuto", pod:"Podcast", podT:"Riepilogo audio di questa release (generato con NotebookLM, in spagnolo)", podTag:"Podcast", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", indexLabel:"Indice delle release",
@@ -152,7 +156,7 @@ const I18N = {
   stR:"release", stI:"funzionalità", news:n=>`${n} novità`, inGA:n=>`${n} in GA`, latest:"Ultima",
   labels:{ga:"GA",beta:"Beta",early:"Early access",none:"Senza etichetta"},
   viewBraze:"Vedi su Braze Docs ↗", doc:"Documentazione ↗", inSection:(s,n)=>`${s}: ${n} novità`,
-  pending:"In attesa di valutazione del gruppo", evUse:"Casi d'uso", evInst:"Ce l'abbiamo?", evAsk:"Richiederla?", evOwner:"Responsabile", evNote:"Commento",
+  pending:"In attesa di valutazione del gruppo", evUse:"Casi d'uso", evInst:"Ce l'abbiamo?", evAsk:"Richiederla?", evOwner:"Responsabile", evNote:"Commento", guide:"Guida del gruppo · SharePoint ↗", guideTag:"Guida", guideTip:"Documento del gruppo su SharePoint (serve l'account Jakala)",
   yes:"Sì", no:"No", unknown:"Da confermare", noData:"Ancora nessun dato. Arriverà con il prossimo aggiornamento automatico.",
   src:d=>`Fonte: release notes ufficiali di Braze · Aggiornato il ${d}` }
 };
@@ -192,6 +196,8 @@ document.addEventListener("timeupdate",ev=>{
   let cur=null; btns.forEach(b=>{ if(+b.dataset.seek<=a.currentTime+0.5) cur=b; });
   btns.forEach(b=>b.setAttribute("aria-current", b===cur ? "true" : "false"));
 },true);
+function noteOf(r,it){ return NOTES&&NOTES.items&&NOTES.items[r.date+"#"+it.id]; }
+function guideUrl(r,it){ const n=noteOf(r,it), u=n&&n.guia; return typeof u==="string"&&/^https:\/\//.test(u)?u:""; }
 function evalBlock(r,it){
   const n=NOTES&&NOTES.items&&NOTES.items[r.date+"#"+it.id];
   if(!n) return "";   /* sin valoración del grupo: no se muestra nada */
@@ -221,9 +227,9 @@ function panel(r){
     <div class="tabs" role="tablist">${secs.map(([s,n])=>`<button type="button" class="tab" role="tab" data-d="${r.date}" data-s="${esc(s)}" aria-selected="${s===cur}">${esc(s)}<span>${n}</span></button>`).join("")}</div>
     <div class="grid" role="tabpanel">${its.map(it=>`
       <article class="item" id="${esc(r.date+"-"+it.id)}">
-        <div class="t"><h3>${esc(it.title)}</h3><span class="pill ${lab(it)}">${T().labels[lab(it)]}</span></div>
+        <div class="t"><h3>${esc(it.title)}</h3><span class="tags">${guideUrl(r,it)?`<span class="pill guide">${T().guideTag}</span>`:""}<span class="pill ${lab(it)}">${T().labels[lab(it)]}</span></span></div>
         ${it.summary?`<p>${esc(it.summary)}</p>`:""}
-        <div class="links">${it.doc?`<a href="${esc(it.doc)}" target="_blank" rel="noopener">${T().doc}</a>`:""}<a href="${esc(r.url+"#"+it.id)}" target="_blank" rel="noopener">${T().viewBraze}</a></div>
+        <div class="links">${guideUrl(r,it)?`<a class="guide" href="${esc(guideUrl(r,it))}" target="_blank" rel="noopener" title="${esc(T().guideTip)}">${T().guide}</a>`:""}${it.doc?`<a href="${esc(it.doc)}" target="_blank" rel="noopener">${T().doc}</a>`:""}<a href="${esc(r.url+"#"+it.id)}" target="_blank" rel="noopener">${T().viewBraze}</a></div>
         ${evalBlock(r,it)}
       </article>`).join("")}</div>
     <p class="foot">${T().inSection(esc(cur),its.length)} · <a href="${esc(r.url)}" target="_blank" rel="noopener">${T().viewBraze}</a></p>
