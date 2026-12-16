@@ -3,6 +3,7 @@
 - Copia las páginas (home del hub, apartado braze/ (sesiones, releases y actualidad) y apartado salesforce/ (portada y sesiones)) y la carpeta assets/.
 - Inserta los datos (sesiones, releases, valoraciones del grupo y observatorio) dentro de
   cada página que los usa, para que queden cifrados junto con la página y no se publiquen sueltos.
+- Añade a cada página el contador de visitas de GoatCounter (ver README → "Analítica de visitas").
 Lo ejecuta GitHub Actions (.github/workflows/update.yml).
 """
 import json
@@ -29,6 +30,33 @@ DATA = {
         "/*__PODCASTS__*/null": "podcasts.json",
 }
 
+# Analítica de visitas con GoatCounter: sin cookies ni datos personales. Cuenta la visita a la página
+# (solo se ejecuta una vez descifrada, es decir, tras entrar con la contraseña) y, la primera vez en cada
+# pestaña, un evento con la forma de entrar que deja anotada la pantalla de contraseña (gc_via).
+GOATCOUNTER = "https://jakala-braze.goatcounter.com/count"
+ANALITICA = """<script>
+/* Analítica de visitas (GoatCounter): ver README */
+(function () {
+  if (!/\\.github\\.io$/.test(location.hostname)) return;
+  try {
+    var via = sessionStorage.getItem("gc_via");
+    sessionStorage.removeItem("gc_via");
+    if (via && !sessionStorage.getItem("gc_entrada")) {
+      sessionStorage.setItem("gc_entrada", "1");
+      new Image().src = "%(url)s?e=true&p=" + encodeURIComponent("entrada-" + via) +
+        "&t=" + encodeURIComponent(via === "contrasena" ? "Entrada con contraseña" : "Entrada recordada (Recordarme)") +
+        "&rnd=" + Math.random().toString(36).slice(2);
+    }
+  } catch (e) {}
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "%(url)s");
+  document.head.appendChild(s);
+})();
+</script>
+""" % {"url": GOATCOUNTER}
+
 
 def load(name: str) -> str:
     path = ROOT / "data" / name
@@ -48,6 +76,9 @@ def main() -> None:
         src = (ROOT / page).read_text(encoding="utf-8")
         for marker, value in inline.items():
             src = src.replace(marker, value, 1)
+        if src.count("</head>") != 1:
+            raise SystemExit(f"{page}: no encuentro un único </head> para añadir la analítica")
+        src = src.replace("</head>", ANALITICA + "</head>", 1)
         out = SITE / page
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(src, encoding="utf-8")
