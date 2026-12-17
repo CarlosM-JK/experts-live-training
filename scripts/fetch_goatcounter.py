@@ -33,6 +33,11 @@ PAGINAS_DETALLE = {  # apartado de la API -> clave en el archivo
     "toprefs": "procedencias",
     "campaigns": "campanas",
 }
+FORMATO = 2  # si cambia la forma de los archivos, se vuelven a pedir los días guardados con un formato anterior
+TAMANOS = {  # GoatCounter da los tamaños de pantalla como códigos
+    "phone": "Móvil", "largephone": "Móvil grande", "tablet": "Tableta",
+    "desktop": "Ordenador", "desktophd": "Ordenador HD", "unknown": "Desconocido",
+}
 EVENTOS = ["acceso-pantalla", "acceso-fallido", "entrada-contrasena", "entrada-recordada"]
 
 
@@ -64,6 +69,21 @@ def pedir(ruta: str, params: dict, opcional: bool = True):
                 continue
             raise SystemExit(f"GoatCounter respondió {e.code} en {ruta}: {e.read()[:300]!r}")
     raise SystemExit(f"GoatCounter no respondió bien en {ruta} tras varios intentos")
+
+
+def etiqueta(apartado: str, fila: dict) -> str:
+    """Nombre legible: GoatCounter deja vacío el nombre en algunos apartados (tamaños, entradas directas)."""
+    nombre = (fila.get("name") or "").strip()
+    codigo = str(fila.get("id") or "").strip()
+    if apartado == "sizes":
+        return TAMANOS.get(codigo, nombre or codigo or "Desconocido")
+    if nombre:
+        return nombre
+    if apartado == "toprefs":
+        return "Directo (sin web de procedencia)"
+    if apartado == "locations":
+        return "Sin región identificada"
+    return codigo or "Desconocido"
 
 
 def rango_utc(dia: dt.date) -> dict:
@@ -103,6 +123,7 @@ def dia_de_estadisticas(dia: dt.date) -> dict:
     total = pedir("/stats/total", rango) or pedir("/stats/totals", rango) or {}
     hits = visitas_por_ruta(rango)
     datos = {
+        "formato": FORMATO,
         "fecha": dia.isoformat(),
         "zona_horaria": "Europe/Madrid",
         "rango_utc": rango,
@@ -119,11 +140,11 @@ def dia_de_estadisticas(dia: dt.date) -> dict:
         filas = lista_completa(f"/stats/{apartado}", rango)
         salida = []
         for f in filas:
-            fila = {"nombre": f.get("name"), "visitantes": f.get("count")}
+            fila = {"nombre": etiqueta(apartado, f), "visitantes": f.get("count")}
             if apartado == "locations" and f.get("id"):
                 regiones = lista_completa(f"/stats/locations/{urllib.parse.quote(str(f['id']))}", rango)
                 fila["codigo"] = f.get("id")
-                fila["regiones"] = [{"nombre": g.get("name"), "visitantes": g.get("count")} for g in regiones]
+                fila["regiones"] = [{"nombre": etiqueta("locations", g), "visitantes": g.get("count")} for g in regiones]
             salida.append(fila)
         datos[clave] = salida
     return datos
@@ -156,6 +177,13 @@ def comprobar_acceso() -> None:
     print(f"Conectado a GoatCounter: sitio '{sitio.get('code') or sitio.get('cname') or '?'}' (API {API})")
 
 
+def al_dia(archivo: pathlib.Path) -> bool:
+    try:
+        return json.loads(archivo.read_text(encoding="utf-8")).get("formato", 1) >= FORMATO
+    except (FileNotFoundError, ValueError):
+        return False
+
+
 def main() -> None:
     args = sys.argv[1:]
     if not args:
@@ -169,7 +197,7 @@ def main() -> None:
     else:
         dias, d = [], INICIO
         while d <= ayer and len(dias) < MAX_DIAS_POR_EJECUCION:
-            if not (raiz / "dias" / str(d.year) / f"{d}.json").exists():
+            if not al_dia(raiz / "dias" / str(d.year) / f"{d}.json"):
                 dias.append(d)
             d += dt.timedelta(days=1)
     comprobar_acceso()
