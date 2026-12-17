@@ -1,6 +1,6 @@
 {
  "_ayuda": "Actualidad Braze. Lo prepara Claude cada semana. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…).",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "noticias": [
   {
    "date": "2026-12-09",
@@ -267,6 +267,25 @@
    }
   ],
   "items": [
+   {
+    "date": "2026-12-16",
+    "status": "analisis",
+    "source": "TechTarget",
+    "url": "https://techtarget.com/news/salesforce-puts-its-ai-acquisitions-to-work-in-marketing-cloud/886074",
+    "image": "",
+    "title": {
+     "es": "Salesforce integra sus compras de IA en Marketing Cloud; Braze sería la capa de personalización",
+     "en": "Salesforce folds its AI acquisitions into Marketing Cloud; Braze seen as the personalization layer",
+     "fr": "Salesforce intègre ses rachats IA dans Marketing Cloud ; Braze vu comme la couche de personnalisation",
+     "it": "Salesforce integra le acquisizioni IA in Marketing Cloud; Braze visto come livello di personalizzazione"
+    },
+    "text": {
+     "es": "Marketing Cloud suma agentes de Contentful, Cimulate, Qualified y Listen Labs. Constellation ve a Braze como capa de IA y personalización; aún no hay hoja de ruta anunciada.",
+     "en": "Marketing Cloud adds agents from Contentful, Cimulate, Qualified and Listen Labs. Constellation sees Braze as the AI and personalization layer; no combined roadmap announced yet.",
+     "fr": "Marketing Cloud ajoute des agents issus de Contentful, Cimulate, Qualified et Listen Labs. Constellation voit Braze comme couche IA et personnalisation ; aucune feuille de route commune annoncée.",
+     "it": "Marketing Cloud aggiunge agenti da Contentful, Cimulate, Qualified e Listen Labs. Constellation vede Braze come livello IA e personalizzazione; nessuna roadmap comune ancora annunciata."
+    }
+   },
    {
     "date": "2026-12-15",
     "status": "anunciado",
