@@ -1,24 +1,9 @@
 {
- "updated": "2026-12-17T12:44:01+01:00",
+ "updated": "2026-12-17T16:15:39+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 29,
+ "count": 28,
  "events": [
-  {
-   "title": "AI-First Operations: How Salesforce Is Running a Faster, More Efficient Business",
-   "description": "See how Salesforce is using Regrello to reduce manual work, eliminate bottlenecks, and run a more efficient business. Explore real-world use cases, see a live demo, and learn how we're scaling AI-first operations.",
-   "start": "2026-12-17T18:00:00+01:00",
-   "end": "2026-12-17T19:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/ai-first-operations/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Agentforce",
-    "Regrello"
-   ],
-   "industries": []
-  },
   {
    "title": "3 Steps to Run Sales Cloud Inside Microsoft Teams",
    "description": "Learn 3 steps to bring Sales Cloud into Microsoft Teams. Act on deal insights, update records, and track pipeline without switching tabs.",
