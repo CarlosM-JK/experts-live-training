@@ -33,7 +33,7 @@ DATA = {
 # Analítica de visitas con GoatCounter: sin cookies ni datos personales. Cuenta la visita a la página
 # (solo se ejecuta una vez descifrada, es decir, tras entrar con la contraseña) y, la primera vez en cada
 # pestaña, un evento con la forma de entrar que deja anotada la pantalla de contraseña (gc_via).
-GOATCOUNTER = "https://jakala-braze.goatcounter.com/count"
+GOATCOUNTER = "https://jakala-experts.goatcounter.com/count"
 ANALITICA = """<script>
 /* Analítica de visitas (GoatCounter): ver README */
 (function () {
