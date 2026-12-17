@@ -1,23 +1,9 @@
 {
- "updated": "2026-12-16T17:01:48+01:00",
+ "updated": "2026-12-17T12:44:01+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 27,
+ "count": 29,
  "events": [
-  {
-   "title": "Winter ’27 Live Demo: Stop Billing by Spreadsheet",
-   "description": "See the Winter ’27 release in a live demo: automated invoicing, collections and payment matching for usage, milestone and hybrid contracts, plus the 6 areas shaping what’s next for Revenue Cloud Billing.",
-   "start": "2026-12-16T20:00:00+01:00",
-   "end": "2026-12-16T20:30:00+01:00",
-   "duration": 30,
-   "url": "https://www.salesforce.com/events/webinars/revenue-cloud-billing-winter-release-27/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Revenue Cloud"
-   ],
-   "industries": []
-  },
   {
    "title": "AI-First Operations: How Salesforce Is Running a Faster, More Efficient Business",
    "description": "See how Salesforce is using Regrello to reduce manual work, eliminate bottlenecks, and run a more efficient business. Explore real-world use cases, see a live demo, and learn how we're scaling AI-first operations.",
@@ -120,8 +106,8 @@
   {
    "title": "Turn Customer Feedback into Action with Listen Labs",
    "description": "Join us for an exclusive session exploring how Listen Labs helps teams capture, analyse, and act on deep customer insights at scale.",
-   "start": "2027-01-12T10:00:00+01:00",
-   "end": "2027-01-12T11:00:00+01:00",
+   "start": "2027-01-12T11:00:00+01:00",
+   "end": "2027-01-12T12:00:00+01:00",
    "duration": 60,
    "url": "https://www.salesforce.com/eu/events/webinars/turn-feedback-into-action-listenlabs/",
    "lang": "en",
@@ -144,6 +130,34 @@
    "industries": [
     "Healthcare and Life Sciences"
    ]
+  },
+  {
+   "title": "Spring ’27 Platform Roadmap for Builders & Admins: Build Fast, Scale AI Securely",
+   "description": "Get a sneak preview of the Spring ’27 Salesforce Platform innovations, from AI-powered development and flexible UI frameworks to scalable compute, agent observability, and data security. Hear from experts and get ahead of your 2027 technical roadmap.",
+   "start": "2027-01-12T18:00:00+01:00",
+   "end": "2027-01-12T19:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/spring-platform-roadmap-for-builders-and-admins/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Einstein 1 Platform"
+   ],
+   "industries": []
+  },
+  {
+   "title": "Get more from your Salesforce CRM with Tableau Next",
+   "description": "Your Salesforce CRM is full of critical insights about your business. But do these insights ever reach your teams? Join us to see four ways to deliver insights with Tableau Next.",
+   "start": "2027-01-12T20:00:00+01:00",
+   "end": "2027-01-12T21:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/four-ways-to-deliver-crm-insights-with-tableau-next/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Tableau"
+   ],
+   "industries": []
   },
   {
    "title": "Nuevas ediciones de Sales & Service para la empresa agéntica",
@@ -386,6 +400,23 @@
     "Service Cloud"
    ],
    "industries": []
+  },
+  {
+   "title": "2026 Holiday Shopping Wrapped Up",
+   "description": "Get the full 2026 holiday breakdown from 1.5 billion global shoppers. See how shopper agents changed discovery, loyalty and checkout, why in-store matters, and what to prioritize in 2027, with Salesforce and SharkNinja.",
+   "start": "2027-01-28T20:00:00+01:00",
+   "end": "2027-01-28T21:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/2026-holiday-wrap-up/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Retail",
+    "Retail Cloud"
+   ],
+   "industries": [
+    "Retail and Consumer Goods"
+   ]
   }
  ]
 }
