@@ -36,8 +36,12 @@ PAGINAS_DETALLE = {  # apartado de la API -> clave en el archivo
 EVENTOS = ["acceso-pantalla", "acceso-fallido", "entrada-contrasena", "entrada-recordada"]
 
 
-def pedir(ruta: str, params: dict) -> dict:
-    """GET a la API con la clave; respeta el límite de 4 peticiones por segundo y reintenta si hace falta."""
+NO_DISPONIBLES = set()  # consultas que esta versión de GoatCounter no tiene (404): se avisan una vez y se siguen las demás
+
+
+def pedir(ruta: str, params: dict, opcional: bool = True):
+    """GET a la API con la clave; respeta el límite de 4 peticiones por segundo y reintenta si hace falta.
+    Si la consulta no existe (404) y es opcional, devuelve None en lugar de parar."""
     query = urllib.parse.urlencode(params, doseq=True)
     req = urllib.request.Request(
         f"{API}{ruta}?{query}",
@@ -49,6 +53,12 @@ def pedir(ruta: str, params: dict) -> dict:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
+            if e.code == 404 and opcional:
+                base = ruta.split("/stats/locations/")[0] if "/stats/locations/" in ruta else ruta
+                if base not in NO_DISPONIBLES:
+                    NO_DISPONIBLES.add(base)
+                    print(f"Aviso: GoatCounter no tiene {ruta} (404); se guarda el resto.")
+                return None
             if e.code == 429 or e.code >= 500:
                 time.sleep(2 + 3 * intento)
                 continue
@@ -68,6 +78,8 @@ def lista_completa(ruta: str, rango: dict) -> list:
     todo, offset = [], 0
     while True:
         r = pedir(ruta, {**rango, "limit": 100, "offset": offset})
+        if r is None:
+            return todo
         todo += r.get("stats") or []
         if not r.get("more"):
             return todo
@@ -78,7 +90,7 @@ def visitas_por_ruta(rango: dict) -> list:
     """/stats/hits trae como mucho 100 rutas; para las siguientes se excluyen las ya recibidas."""
     todo, vistos = [], []
     while True:
-        r = pedir("/stats/hits", {**rango, "limit": 100, "exclude_paths": vistos})
+        r = pedir("/stats/hits", {**rango, "limit": 100, "exclude_paths": vistos}, opcional=False)
         lote = r.get("hits") or []
         todo += lote
         vistos += [str(h["path_id"]) for h in lote if "path_id" in h]
@@ -88,7 +100,7 @@ def visitas_por_ruta(rango: dict) -> list:
 
 def dia_de_estadisticas(dia: dt.date) -> dict:
     rango = rango_utc(dia)
-    total = pedir("/stats/total", rango)
+    total = pedir("/stats/total", rango) or pedir("/stats/totals", rango) or {}
     hits = visitas_por_ruta(rango)
     datos = {
         "fecha": dia.isoformat(),
@@ -137,6 +149,13 @@ def rehacer_resumen(raiz: pathlib.Path) -> None:
         w.writerows(filas)
 
 
+def comprobar_acceso() -> None:
+    """Primera llamada: confirma que la clave funciona y a qué sitio pertenece (sin mostrar la clave)."""
+    yo = pedir("/me", {}, opcional=False)
+    sitio = (yo or {}).get("site") or {}
+    print(f"Conectado a GoatCounter: sitio '{sitio.get('code') or sitio.get('cname') or '?'}' (API {API})")
+
+
 def main() -> None:
     args = sys.argv[1:]
     if not args:
@@ -153,6 +172,7 @@ def main() -> None:
             if not (raiz / "dias" / str(d.year) / f"{d}.json").exists():
                 dias.append(d)
             d += dt.timedelta(days=1)
+    comprobar_acceso()
     for d in dias:
         destino = raiz / "dias" / str(d.year) / f"{d}.json"
         destino.parent.mkdir(parents=True, exist_ok=True)
@@ -161,6 +181,8 @@ def main() -> None:
         print(f"{d}: {datos['total']['visitantes']} visitantes")
     rehacer_resumen(raiz)
     print(f"Días guardados: {len(dias)}")
+    if NO_DISPONIBLES:
+        print("Consultas no disponibles en GoatCounter: " + ", ".join(sorted(NO_DISPONIBLES)))
 
 
 if __name__ == "__main__":
