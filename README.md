@@ -53,7 +53,7 @@ El robot se ejecuta cada día y cada vez que se sube un cambio a `main`:
 
 ## Analítica de visitas
 
-La web cuenta las visitas con [GoatCounter](https://www.goatcounter.com), en la cuenta `jakala-braze`. El panel está en <https://jakala-braze.goatcounter.com> (hay que entrar con la cuenta).
+La web cuenta las visitas con [GoatCounter](https://www.goatcounter.com), en la cuenta `jakala-experts`. El panel está en <https://jakala-experts.goatcounter.com> (hay que entrar con la cuenta).
 
 - **Sin cookies ni datos personales.** No se guarda quién entra: solo la página, el país y la región (calculados a partir de la IP, que no se almacena), el navegador, el tamaño de pantalla y de dónde llega la visita. No hace falta banner de consentimiento.
 - **Qué se registra:**
