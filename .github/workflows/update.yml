@@ -90,6 +90,31 @@ jobs:
           python scripts/podcast_chapters.py || rc=1
           exit $rc
 
+      - name: Guardar estadísticas de visitas (GoatCounter) en el repositorio privado
+        id: stats
+        if: github.event_name != 'push'
+        continue-on-error: true   # si falla, la web se publica igual y se reintenta al día siguiente
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          STATS_REPO_TOKEN: ${{ secrets.STATS_REPO_TOKEN }}
+        run: |
+          if [ -z "$GOATCOUNTER_TOKEN" ] || [ -z "$STATS_REPO_TOKEN" ]; then
+            echo "Faltan los secretos GOATCOUNTER_TOKEN o STATS_REPO_TOKEN: se salta este paso."
+            exit 0
+          fi
+          git clone --depth 1 "https://x-access-token:${STATS_REPO_TOKEN}@github.com/CarlosM-JK/experts-live-stats.git" "$RUNNER_TEMP/stats"
+          python scripts/fetch_goatcounter.py "$RUNNER_TEMP/stats"
+          cd "$RUNNER_TEMP/stats"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin días nuevos que guardar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Estadísticas de visitas hasta $(TZ=Europe/Madrid date -d yesterday +%F)"
+          git push
+
       - name: Guardar datos nuevos en el repositorio
         if: github.event_name != 'push'
         run: |
@@ -158,7 +183,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Avisar si falló alguna descarga
-        if: steps.fetch.outcome == 'failure' || steps.fetch_sf.outcome == 'failure' || steps.releases.outcome == 'failure' || steps.podcast.outcome == 'failure'
+        if: steps.fetch.outcome == 'failure' || steps.fetch_sf.outcome == 'failure' || steps.releases.outcome == 'failure' || steps.podcast.outcome == 'failure' || steps.stats.outcome == 'failure'
         run: |
-          echo "La web se ha publicado, pero falló la descarga de sesiones (Braze o Salesforce) o de releases de Braze, o la generación del pódcast (audio, transcripción o capítulos). Revisa los pasos 'Descargar ...' de esta ejecución." >&2
+          echo "La web se ha publicado, pero falló la descarga de sesiones (Braze o Salesforce) o de releases de Braze, o la generación del pódcast (audio, transcripción o capítulos), o el guardado de las estadísticas de visitas. Revisa los pasos 'Descargar ...' de esta ejecución." >&2
           exit 1

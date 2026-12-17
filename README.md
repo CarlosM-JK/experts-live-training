@@ -29,6 +29,7 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `scripts/fetch_sessions_salesforce.py` | Descarga los próximos webinars de Salesforce (global, /eu/ y /es/) a `data/salesforce_sessions.json`. |
 | `scripts/transcribe_podcast.py` | Transcribe cada pódcast nuevo con Whisper (`data/podcasts/transcripcion-AAAA-MM-DD.json`); con esa transcripción, `scripts/podcast_chapters.py` pide a NotebookLM los capítulos y los guarda en `data/podcasts.json`. Todo dentro del paso del pódcast del robot. |
 | `scripts/fetch_releases.py` | Lee braze.com/docs/releases/history y cada release de 2026 en adelante. |
+| `scripts/fetch_goatcounter.py` | Cada día guarda las estadísticas de visitas del día anterior en el repositorio privado `experts-live-stats`. |
 | `scripts/build_site.py` | Monta la web, inserta las sesiones dentro de las páginas y les añade el contador de visitas. |
 | `scripts/staticrypt_template.html` | Pantalla de contraseña con la imagen de Jakala. También avisa a la analítica cuando se muestra la pantalla o se falla la contraseña. |
 | `.github/workflows/update.yml` | El robot: descarga, monta, cifra y publica. |
@@ -68,6 +69,8 @@ La web cuenta las visitas con [GoatCounter](https://www.goatcounter.com), en la 
 
 - `entrada-contrasena` + `entrada-recordada` ≈ sesiones de uso. `acceso-pantalla` sin entrada después ≈ gente que llegó al enlace y no pasó de la contraseña.
 - **Limitaciones:** los bloqueadores de anuncios (Brave, uBlock…) impiden el recuento, así que las cifras son un mínimo. Con la VPN o el proxy de Jakala, muchas visitas aparecen en la ubicación de salida de la red y no donde está la persona. Solo cuenta en `*.github.io`, no en pruebas locales.
+- **Histórico diario (privado):** cada mañana el robot pide a la API de GoatCounter las cifras del día anterior (hora de Madrid) y las guarda en el repositorio privado [`CarlosM-JK/experts-live-stats`](https://github.com/CarlosM-JK/experts-live-stats): un archivo por día en `dias/AAAA/AAAA-MM-DD.json` (páginas, eventos de acceso, países y regiones, navegadores, sistemas, pantallas y procedencia) y `resumen-diario.csv` con una línea por día. Si un día falla, lo recupera en la siguiente ejecución. No se guardan aquí, porque este repositorio es público.
+- **Secretos que necesita** (Settings → Secrets and variables → Actions): `GOATCOUNTER_TOKEN` (clave de API de GoatCounter, solo *Read statistics* y solo el sitio `jakala-experts`) y `STATS_REPO_TOKEN` (token *fine-grained* de GitHub con *Contents: Read and write* solo en `experts-live-stats`, creado sin caducidad). Si falta alguno, el paso se salta sin romper la publicación. Si se revoca o cambia alguno, basta con actualizar el secreto.
 - **Dónde está el código:** el contador de las páginas está en `scripts/build_site.py` (`GOATCOUNTER`, `ANALITICA`) y los eventos de acceso, en `scripts/staticrypt_template.html` (`gcEvento`). Para cambiar de cuenta, cambia la dirección en los dos sitios.
 
 ## Actualidad Braze
