@@ -1,23 +1,9 @@
 {
- "updated": "2026-12-17T16:15:39+01:00",
+ "updated": "2026-12-18T12:24:44+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 28,
+ "count": 27,
  "events": [
-  {
-   "title": "3 Steps to Run Sales Cloud Inside Microsoft Teams",
-   "description": "Learn 3 steps to bring Sales Cloud into Microsoft Teams. Act on deal insights, update records, and track pipeline without switching tabs.",
-   "start": "2026-12-17T20:00:00+01:00",
-   "end": "2026-12-17T21:00:00+01:00",
-   "duration": 60,
-   "url": "https://www.salesforce.com/events/webinars/3-steps-teams-sales-webinar/",
-   "lang": "en",
-   "edition": "global",
-   "products": [
-    "Sales Cloud"
-   ],
-   "industries": []
-  },
   {
    "title": "Put Agentforce to Work Faster with Job-Ready Agents",
    "description": "Put Agentforce to work faster. Discover a growing family of pre-built, job-ready agents, watch them handle a customer journey across teams, and learn how to pick your first use case",
