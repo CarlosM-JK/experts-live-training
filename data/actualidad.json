@@ -1,7 +1,26 @@
 {
  "_ayuda": "Actualidad Braze. Lo prepara Claude cada semana. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…).",
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "noticias": [
+  {
+   "date": "2026-12-18",
+   "cat": "mercado",
+   "source": "Braze Blog",
+   "url": "https://www.braze.com/resources/articles/braze-2026-year-in-review",
+   "image": "",
+   "title": {
+    "es": "Braze resume su 2026 en cifras de customer engagement",
+    "en": "Braze sums up its 2026 in customer engagement figures",
+    "fr": "Braze résume son année 2026 en chiffres d'engagement client",
+    "it": "Braze riassume il suo 2026 in numeri di customer engagement"
+   },
+   "why": {
+    "es": "Cifras anuales oficiales de la plataforma: material para cerrar el año con clientes y respaldar con datos de escala las propuestas y demos de 2027.",
+    "en": "Official full-year platform figures: material for year-end client reviews and to back 2027 proposals and demos with scale data.",
+    "fr": "Chiffres annuels officiels de la plateforme : matière pour les bilans de fin d'année avec les clients et pour étayer nos propositions et démos 2027.",
+    "it": "Dati annuali ufficiali della piattaforma: materiale per i bilanci di fine anno con i clienti e per supportare con dati di scala proposte e demo 2027."
+   }
+  },
   {
    "date": "2026-12-09",
    "cat": "mercado",
@@ -171,25 +190,6 @@
     "en": "A round-up of cases and trends from the event; useful for preparing demos with the international team.",
     "fr": "Synthèse des cas et tendances de l'événement ; utile pour préparer les démos internationales.",
     "it": "Sintesi di casi e tendenze dell'evento; utile per preparare le demo con il team internazionale."
-   }
-  },
-  {
-   "date": "2026-11-03",
-   "cat": "corporativo",
-   "source": "Business Wire",
-   "url": "https://www.businesswire.com/news/home/20261103322524/en/",
-   "image": "",
-   "title": {
-    "es": "Braze presentará sus resultados del tercer trimestre el 8 de diciembre",
-    "en": "Braze will report its third-quarter results on 8 December",
-    "fr": "Braze publiera ses résultats du troisième trimestre le 8 décembre",
-    "it": "Braze presenterà i risultati del terzo trimestre l'8 dicembre"
-   },
-   "why": {
-    "es": "Primeros resultados tras el anuncio de compra: atentos a cualquier mensaje sobre la hoja de ruta.",
-    "en": "First results since the acquisition announcement: watch for any roadmap messages.",
-    "fr": "Premiers résultats depuis l'annonce du rachat : à suivre pour la feuille de route.",
-    "it": "Primi risultati dopo l'annuncio dell'acquisizione: attenzione ai messaggi sulla roadmap."
    }
   }
  ],
