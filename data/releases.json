@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T06:43:34+00:00",
+ "updated": "2026-12-19T10:50:04+00:00",
  "source": "https://www.braze.com/docs/releases/history",
  "releases": [
   {
@@ -498,7 +498,7 @@
      "section": "Orchestration",
      "label": "early",
      "summary": "Workspace Canvas alerts set default alerts for every Canvas in a workspace. Braze provisions alerts for user entries, message sends, and archived Canvases. Each alert starts off. When you turn one on, it covers active Canvases and new Canvases unless a Canvas opts out. Notify recipients by email, webhook, or a Slack incoming webhook. Contact your Braze account manager to participate in the early access.",
-     "doc": "https://www.braze.com/docs/user_guide/messaging/canvas/managing_canvases/workspace_canvas_alerts#notifications"
+     "doc": "https://www.braze.com/docs/user_guide/administer/global/workspace_settings/logs_and_alerts/workspace_alerts#notifications"
     },
     {
      "id": "slack-notifications-for-canvas-alerts",
