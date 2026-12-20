@@ -62,6 +62,13 @@ def pedir(ruta: str, params: dict, opcional: bool = True):
             if e.code == 429 or e.code >= 500:
                 time.sleep(2 + 3 * intento)
                 continue
+            if ruta == "/me" and e.code in (401, 403, 404):
+                raise SystemExit(
+                    f"GoatCounter no acepta la clave GOATCOUNTER_TOKEN (respuesta {e.code}). La clave se ha borrado, "
+                    "o el usuario o el sitio al que pertenece han cambiado. Crea una clave nueva en GoatCounter "
+                    "(User → API, solo 'Read statistics', solo el sitio jakala-experts) y sustituye el secreto "
+                    "GOATCOUNTER_TOKEN en GitHub. Los días que falten se recuperarán en la siguiente ejecución."
+                )
             raise SystemExit(f"GoatCounter respondió {e.code} en {ruta}: {e.read()[:300]!r}")
     raise SystemExit(f"GoatCounter no respondió bien en {ruta} tras varios intentos")
 
