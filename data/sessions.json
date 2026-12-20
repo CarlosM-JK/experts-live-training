@@ -1,39 +1,9 @@
 {
- "updated": "2026-12-19T11:49:43+01:00",
+ "updated": "2026-12-20T11:53:34+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 49,
+ "count": 46,
  "events": [
-  {
-   "title": "Advanced Liquid",
-   "start": "2026-12-10T03:00:00+01:00",
-   "end": "2026-12-10T05:00:00+01:00",
-   "url": "/advanced-liquid/464032",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
-  {
-   "title": "Agentic Marketing Workshop",
-   "start": "2026-12-10T16:00:00+01:00",
-   "end": "2026-12-10T17:30:00+01:00",
-   "url": "/agentic-marketing-workshop/2516886",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
-  {
-   "title": "Connected Content",
-   "start": "2026-12-10T21:00:00+01:00",
-   "end": "2026-12-10T22:30:00+01:00",
-   "url": "/connected-content/1544284",
-   "tags": [
-    "english",
-    "amer-timezones"
-   ]
-  },
   {
    "title": "Email Messaging with Braze",
    "start": "2026-12-11T21:00:00+01:00",
