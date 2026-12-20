@@ -67,7 +67,7 @@ def pedir(ruta: str, params: dict, opcional: bool = True):
             if e.code == 429 or e.code >= 500:
                 time.sleep(2 + 3 * intento)
                 continue
-            if ruta == "/me" and e.code in (401, 403, 404):
+            if e.code in (401, 403) or (e.code == 404 and ruta == "/stats/hits"):
                 raise SystemExit(
                     f"GoatCounter no acepta la clave GOATCOUNTER_TOKEN (respuesta {e.code}). La clave se ha borrado, "
                     "o el usuario o el sitio al que pertenece han cambiado. Crea una clave nueva en GoatCounter "
@@ -179,9 +179,15 @@ def rehacer_resumen(raiz: pathlib.Path) -> None:
 
 def comprobar_acceso() -> None:
     """Primera llamada: confirma que la clave funciona y a qué sitio pertenece (sin mostrar la clave)."""
-    yo = pedir("/me", {}, opcional=False)
-    sitio = (yo or {}).get("site") or {}
-    print(f"Conectado a GoatCounter: sitio '{sitio.get('code') or sitio.get('cname') or '?'}' (API {API})")
+    try:
+        yo = pedir("/me", {}, opcional=True)
+    except SystemExit as e:  # /me solo es una comprobación: si falla, se intentan igualmente las estadísticas
+        print(f"Aviso: falló la comprobación inicial (/me): {e}. Se intentan igualmente las estadísticas.")
+        return
+    if yo is None:
+        print("Aviso: GoatCounter no responde a /me; se intentan igualmente las estadísticas.")
+        return
+    print(f"Conectado a GoatCounter (API {API})")
 
 
 def al_dia(archivo: pathlib.Path) -> bool:
