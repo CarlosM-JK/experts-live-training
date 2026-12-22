@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T14:05:56+01:00",
+ "updated": "2026-12-22T11:00:09+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 45,
+ "count": 54,
  "events": [
   {
    "title": "AI Liquid Essentials",
@@ -109,6 +109,13 @@
    "tags": []
   },
   {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2026-12-29T20:00:00+01:00",
+   "end": "2026-12-29T21:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
+   "tags": []
+  },
+  {
    "title": "Introduction to Liquid",
    "start": "2027-01-05T03:00:00+01:00",
    "end": "2027-01-05T04:30:00+01:00",
@@ -127,6 +134,13 @@
     "english",
     "emea-timezones"
    ]
+  },
+  {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2027-01-05T20:00:00+01:00",
+   "end": "2027-01-05T21:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
+   "tags": []
   },
   {
    "title": "Practitioner Bootcamp",
@@ -171,6 +185,13 @@
     "english",
     "apac-timezones"
    ]
+  },
+  {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2027-01-07T16:00:00+01:00",
+   "end": "2027-01-07T17:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
+   "tags": []
   },
   {
    "title": "Introduction to Liquid",
@@ -250,6 +271,13 @@
    ]
   },
   {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2027-01-12T20:00:00+01:00",
+   "end": "2027-01-12T21:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
+   "tags": []
+  },
+  {
    "title": "AI Liquid Essentials",
    "start": "2027-01-13T03:00:00+01:00",
    "end": "2027-01-13T05:00:00+01:00",
@@ -268,6 +296,13 @@
     "english",
     "amer-timezones"
    ]
+  },
+  {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2027-01-14T16:00:00+01:00",
+   "end": "2027-01-14T17:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
+   "tags": []
   },
   {
    "title": "Agentic Marketing Workshop",
@@ -307,6 +342,13 @@
    "tags": []
   },
   {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2027-01-19T20:00:00+01:00",
+   "end": "2027-01-19T21:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
+   "tags": []
+  },
+  {
    "title": "Agentic Marketing Workshop",
    "start": "2027-01-20T04:00:00+01:00",
    "end": "2027-01-20T05:30:00+01:00",
@@ -325,6 +367,13 @@
     "english",
     "apac-timezones"
    ]
+  },
+  {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2027-01-21T16:00:00+01:00",
+   "end": "2027-01-21T17:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
+   "tags": []
   },
   {
    "title": "Agentic Marketing Workshop",
@@ -361,6 +410,13 @@
    "start": "2027-01-26T07:30:00+01:00",
    "end": "2027-01-26T08:30:00+01:00",
    "url": "/reengage-churning-users-ja/2488446",
+   "tags": []
+  },
+  {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2027-01-26T20:00:00+01:00",
+   "end": "2027-01-26T21:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
    "tags": []
   },
   {
@@ -422,6 +478,13 @@
     "english",
     "apac-timezones"
    ]
+  },
+  {
+   "title": "BrazeAI - Agentic Marketing Office Hours",
+   "start": "2027-01-28T16:00:00+01:00",
+   "end": "2027-01-28T17:00:00+01:00",
+   "url": "/brazeai-agentic-marketing-office-hours/2628029",
+   "tags": []
   },
   {
    "title": "Connected Content",
