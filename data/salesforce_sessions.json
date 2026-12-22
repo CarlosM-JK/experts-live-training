@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-22T11:00:09+01:00",
+ "updated": "2026-12-22T13:45:56+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 29,
+ "count": 30,
  "events": [
   {
    "title": "Put Agentforce to Work Faster with Job-Ready Agents",
@@ -344,6 +344,21 @@
    "industries": [
     "Financial Services"
    ]
+  },
+  {
+   "title": "Maximise Your AI Investment: Agentforce Coworker Best Practices",
+   "description": "Get more from your Salesforce investment. Learn best practices for the latest Agentforce Coworker capabilities and hear how your peers drive value for their businesses.",
+   "start": "2027-01-26T11:00:00+01:00",
+   "end": "2027-01-26T11:45:00+01:00",
+   "duration": 45,
+   "url": "https://www.salesforce.com/eu/events/webinars/maximise-your-ai-investment-coworker/",
+   "lang": "en",
+   "edition": "europa",
+   "products": [
+    "Agentforce",
+    "Data 360"
+   ],
+   "industries": []
   },
   {
    "title": "Missionforce Community of Practice: Making Service Simple at Scale",
