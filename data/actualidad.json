@@ -1,6 +1,6 @@
 {
  "_ayuda": "Actualidad Braze. Lo prepara Claude cada semana. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…).",
- "updated": "2026-12-19",
+ "updated": "2026-12-23",
  "noticias": [
   {
    "date": "2026-12-18",
@@ -19,6 +19,25 @@
     "en": "Official full-year platform figures: material for year-end client reviews and to back 2027 proposals and demos with scale data.",
     "fr": "Chiffres annuels officiels de la plateforme : matière pour les bilans de fin d'année avec les clients et pour étayer nos propositions et démos 2027.",
     "it": "Dati annuali ufficiali della piattaforma: materiale per i bilanci di fine anno con i clienti e per supportare con dati di scala proposte e demo 2027."
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "cat": "casos",
+   "source": "Braze",
+   "url": "https://www.braze.com/ja/press-releases/amer-sports-customer-engagement",
+   "image": "",
+   "title": {
+    "es": "Amer Sports Japón adopta Braze para Arc'teryx y Salomon",
+    "en": "Amer Sports Japan adopts Braze for Arc'teryx and Salomon",
+    "fr": "Amer Sports Japon adopte Braze pour Arc'teryx et Salomon",
+    "it": "Amer Sports Japan adotta Braze per Arc'teryx e Salomon"
+   },
+   "why": {
+    "es": "Retail deportivo y outdoor: unifica e-commerce, app, email, LINE y tienda física con recomendaciones y A/B testing con IA; caso omnicanal replicable para marcas de moda y deporte.",
+    "en": "Sports and outdoor retail: unifies e-commerce, app, email, LINE and stores with AI recommendations and A/B testing; a reusable omnichannel case for fashion and sports brands.",
+    "fr": "Retail sport et outdoor : unifie e-commerce, app, email, LINE et magasins avec recommandations et A/B tests par IA ; cas omnicanal reproductible pour marques de mode et de sport.",
+    "it": "Retail sportivo e outdoor: unifica e-commerce, app, email, LINE e negozi con raccomandazioni e A/B test basati su IA; caso omnicanale replicabile per brand moda e sport."
    }
   },
   {
@@ -171,25 +190,6 @@
     "en": "A strong argument in proposals for clients comparing Braze with traditional email tools.",
     "fr": "Un argument de poids face aux clients qui comparent Braze aux outils d'email classiques.",
     "it": "Un argomento forte nelle proposte a clienti che confrontano Braze con strumenti email tradizionali."
-   }
-  },
-  {
-   "date": "2026-11-05",
-   "cat": "eventos",
-   "source": "Braze Blog",
-   "url": "https://www.braze.com/resources/articles/key-insights-from-grow-with-braze-dubai-2026",
-   "image": "https://cdn.sanity.io/images/b7pblshe/marketing-prod/8df06b2daca4ab1b0957dacd1e2462fcc8ef3de2-2400x1256.png",
-   "title": {
-    "es": "Las claves de Grow with Braze Dubai 2026",
-    "en": "Key insights from Grow with Braze Dubai 2026",
-    "fr": "Les points clés de Grow with Braze Dubaï 2026",
-    "it": "I punti chiave di Grow with Braze Dubai 2026"
-   },
-   "why": {
-    "es": "Resumen de casos y tendencias del evento; útil para preparar demos con el equipo internacional.",
-    "en": "A round-up of cases and trends from the event; useful for preparing demos with the international team.",
-    "fr": "Synthèse des cas et tendances de l'événement ; utile pour préparer les démos internationales.",
-    "it": "Sintesi di casi e tendenze dell'evento; utile per preparare le demo con il team internazionale."
    }
   }
  ],
