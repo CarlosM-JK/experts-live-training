@@ -1,6 +1,6 @@
 {
  "_ayuda": "Actualidad Braze. Lo prepara Claude cada semana. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…).",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "noticias": [
   {
    "date": "2026-12-18",
@@ -243,10 +243,10 @@
      "it": "Approvazioni regolamentari"
     },
     "note": {
-     "es": "HSR (EE. UU.) presentada el 12 nov 2026, retirada y vuelta a presentar ~16 dic (nuevo plazo de 30 días) · resto pendiente",
-     "en": "US HSR filed 12 Nov 2026, withdrawn and refiled ~16 Dec (new 30-day period) · others pending",
-     "fr": "HSR (É.-U.) déposée le 12 nov. 2026, retirée et redéposée vers le 16 déc. (nouveau délai de 30 jours) · autres en attente",
-     "it": "HSR (USA) depositata il 12 nov 2026, ritirata e ripresentata ~16 dic (nuovo periodo di 30 giorni) · altre in attesa"
+     "es": "HSR (EE. UU.) presentada el 12 nov 2026, retirada y vuelta a presentar ~16 dic (nuevo plazo de 30 días) · ACCC (Australia): fase 1 abierta el 22 dic, fin previsto 22 feb 2027 · resto pendiente",
+     "en": "US HSR filed 12 Nov 2026, withdrawn and refiled ~16 Dec (new 30-day period) · ACCC (Australia): Phase 1 opened 22 Dec, scheduled to end 22 Feb 2027 · others pending",
+     "fr": "HSR (É.-U.) déposée le 12 nov. 2026, retirée et redéposée vers le 16 déc. (nouveau délai de 30 jours) · ACCC (Australie) : phase 1 ouverte le 22 déc., fin prévue le 22 févr. 2027 · autres en attente",
+     "it": "HSR (USA) depositata il 12 nov 2026, ritirata e ripresentata ~16 dic (nuovo periodo di 30 giorni) · ACCC (Australia): fase 1 aperta il 22 dic, fine prevista 22 feb 2027 · altre in attesa"
     }
    },
    {
@@ -267,6 +267,25 @@
    }
   ],
   "items": [
+   {
+    "date": "2026-12-22",
+    "status": "anunciado",
+    "source": "MLex",
+    "url": "https://www.mlex.com/mlex/mergers-acquisitions/articles/2570686",
+    "image": "",
+    "title": {
+     "es": "La autoridad de competencia australiana (ACCC) abre la revisión de la compra de Braze",
+     "en": "Australia's competition regulator (ACCC) opens its review of the Braze deal",
+     "fr": "L'autorité de la concurrence australienne (ACCC) ouvre l'examen du rachat de Braze",
+     "it": "L'autorità antitrust australiana (ACCC) avvia l'esame dell'acquisizione di Braze"
+    },
+    "text": {
+     "es": "Notificada el 22/12 (expediente MN-20066), fase 1 con alegaciones hasta el 19/01/2027 y fin previsto el 22/02/2027. No anticipa decisión; el cierre depende también de esta revisión.",
+     "en": "Notified on 22 Dec (case MN-20066): Phase 1, submissions due 19 Jan 2027, scheduled to end 22 Feb 2027. Not a decision; closing also depends on this review.",
+     "fr": "Notifiée le 22/12 (dossier MN-20066) : phase 1, contributions jusqu'au 19/01/2027, fin prévue le 22/02/2027. Pas de décision à ce stade ; la clôture dépend aussi de cet examen.",
+     "it": "Notificata il 22/12 (pratica MN-20066): fase 1, osservazioni entro il 19/01/2027, fine prevista il 22/02/2027. Nessuna decisione; la chiusura dipende anche da questo esame."
+    }
+   },
    {
     "date": "2026-12-16",
     "status": "analisis",
@@ -398,25 +417,6 @@
      "en": "Analyst interpretation, not confirmed by the companies.",
      "fr": "Interprétation d'analystes, non confirmée par les entreprises.",
      "it": "Interpretazione degli analisti, non confermata dalle aziende."
-    }
-   },
-   {
-    "date": "2026-10-20",
-    "status": "anunciado",
-    "source": "Salesforce",
-    "url": "https://salesforce.com/news/press-releases/2026/10/20/salesforce-signs-definitive-agreement-to-acquire-braze",
-    "image": "https://www.salesforce.com/news/wp-content/uploads/sites/3/2026/10/Braze-Salesforce_3-2.png",
-    "title": {
-     "es": "Salesforce firma el acuerdo para comprar Braze por unos 5.660 M$",
-     "en": "Salesforce signs an agreement to acquire Braze for about $5.66B",
-     "fr": "Salesforce signe l'accord de rachat de Braze pour environ 5,66 Md$",
-     "it": "Salesforce firma l'accordo per acquisire Braze per circa 5,66 mld $"
-    },
-    "text": {
-     "es": "47,50 $ por acción en efectivo. Cierre previsto en el año fiscal 2028 de Salesforce (desde febrero de 2027), pendiente de accionistas y reguladores.",
-     "en": "$47.50 per share in cash. Closing expected in Salesforce's fiscal 2028 (from February 2027), subject to shareholder and regulatory approval.",
-     "fr": "47,50 $ par action en numéraire. Clôture prévue sur l'exercice 2028 de Salesforce (dès février 2027), sous réserve des actionnaires et des régulateurs.",
-     "it": "47,50 $ per azione in contanti. Chiusura prevista nell'anno fiscale 2028 di Salesforce (da febbraio 2027), in attesa di azionisti e autorità."
     }
    }
   ]
