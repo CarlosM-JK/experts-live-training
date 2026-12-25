@@ -1,56 +1,9 @@
 {
- "updated": "2026-12-22T11:00:09+01:00",
+ "updated": "2026-12-25T13:18:46+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 54,
+ "count": 49,
  "events": [
-  {
-   "title": "AI Liquid Essentials",
-   "start": "2026-12-15T03:00:00+01:00",
-   "end": "2026-12-15T05:00:00+01:00",
-   "url": "/ai-liquid-essentials/2549871",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
-  {
-   "title": "Get Started with Braze: Foundations for Effective Campaigns",
-   "start": "2026-12-15T04:00:00+01:00",
-   "end": "2026-12-15T06:00:00+01:00",
-   "url": "/getting-started-with-braze-foundations-for-effective-campaigns/2152914",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
-  {
-   "title": "Brazeを始めよう：継続利用を促す",
-   "start": "2026-12-15T07:30:00+01:00",
-   "end": "2026-12-15T08:30:00+01:00",
-   "url": "/seamless-reengagement-with-targeted-reminders-ja/2450189",
-   "tags": []
-  },
-  {
-   "title": "Practitioner Bootcamp",
-   "start": "2026-12-15T15:00:00+01:00",
-   "end": "2026-12-15T17:00:00+01:00",
-   "url": "/braze-certified-practitioner-bootcamp-and-certification/2101366",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
-  {
-   "title": "Get Started with Braze: Foundations for Effective Campaigns",
-   "start": "2026-12-15T16:00:00+01:00",
-   "end": "2026-12-15T18:00:00+01:00",
-   "url": "/getting-started-with-braze-foundations-for-effective-campaigns/2152914",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
   {
    "title": "Get Started with Braze: Winback and Sunset Strategies for Lasting Engagement",
    "start": "2026-12-16T04:00:00+01:00",
