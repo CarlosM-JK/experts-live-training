@@ -1,39 +1,9 @@
 {
- "updated": "2026-12-25T13:18:46+01:00",
+ "updated": "2026-12-26T12:44:28+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 49,
+ "count": 46,
  "events": [
-  {
-   "title": "Get Started with Braze: Winback and Sunset Strategies for Lasting Engagement",
-   "start": "2026-12-16T04:00:00+01:00",
-   "end": "2026-12-16T05:00:00+01:00",
-   "url": "/get-started-use-cases-winback-sunset-strategies-for-lasting-engagement/2165828",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
-  {
-   "title": "Marketing Specialist Bootcamp",
-   "start": "2026-12-16T15:00:00+01:00",
-   "end": "2026-12-16T18:00:00+01:00",
-   "url": "/braze-certified-marketer-bootcamp-and-certification/2178931",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
-  {
-   "title": "Get Started with Braze: Seamless Reengagement with Targeted Reminders",
-   "start": "2026-12-16T23:30:00+01:00",
-   "end": "2026-12-17T00:30:00+01:00",
-   "url": "/seamless-reengagement-with-targeted-reminders/2163695",
-   "tags": [
-    "english",
-    "apac-timezones"
-   ]
-  },
   {
    "title": "Get Started with Braze: Winback and Sunset Strategies for Lasting Engagement",
    "start": "2026-12-17T10:00:00+01:00",
