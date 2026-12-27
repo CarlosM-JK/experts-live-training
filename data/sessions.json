@@ -1,29 +1,9 @@
 {
- "updated": "2026-12-26T12:44:28+01:00",
+ "updated": "2026-12-27T12:51:26+01:00",
  "source": "https://learning.braze.com/calendar",
  "timezone": "Europe/Madrid",
- "count": 46,
+ "count": 44,
  "events": [
-  {
-   "title": "Get Started with Braze: Winback and Sunset Strategies for Lasting Engagement",
-   "start": "2026-12-17T10:00:00+01:00",
-   "end": "2026-12-17T11:00:00+01:00",
-   "url": "/get-started-use-cases-winback-sunset-strategies-for-lasting-engagement/2165828",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
-  {
-   "title": "Get Started with Braze: Driving First Transactions",
-   "start": "2026-12-17T16:00:00+01:00",
-   "end": "2026-12-17T17:00:00+01:00",
-   "url": "/getting-started-with-braze-driving-first-transactions/2154168",
-   "tags": [
-    "english",
-    "emea-timezones"
-   ]
-  },
   {
    "title": "Brazeを始めよう：離脱したユーザーを呼び戻すか配信停止の判断",
    "start": "2026-12-22T07:30:00+01:00",
