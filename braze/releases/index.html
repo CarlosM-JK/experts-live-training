@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#040066">
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/hub.css">
+<link rel="stylesheet" href="../../assets/css/motion.css">
 <style>
 /* Releases: índice por meses + lanzamientos plegables con pestañas por sección.
    Datos de data/releases.json (robot diario) y valoraciones de data/releases_notas.json. */
@@ -26,10 +27,10 @@
 .tlw::before{content:"";position:absolute;left:9px;top:24px;bottom:24px;width:2px;background:var(--rail)}
 .rel{position:relative;scroll-margin-top:var(--s5)}
 .rel+.rel{margin-top:var(--s3)}
-.rel .node{position:absolute;left:-40px;top:24px;width:20px;height:23px;background:var(--rail)}
+.rel .node{position:absolute;left:-40px;top:24px;width:20px;height:23px;background:var(--rail);transition:background .3s}
 .rel.open .node{background:var(--signal)}
 .rel:first-child .node{background:var(--navy)}
-.rel .card{background:var(--paper);border-top:2px solid var(--rule)}
+.rel .card{background:var(--paper);border-top:2px solid var(--rule);transition:border-color .3s}
 .rel.open .card{border-top-color:var(--navy)}
 .rel-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding:var(--s5) 0;background:none;border:0;cursor:pointer;text-align:left;color:var(--text)}
 .rel-btn:hover b{color:var(--signal)}
@@ -38,8 +39,7 @@
 .rel-btn .when span{font-size:var(--fs-s);font-weight:500;color:var(--text-3)}
 .rel-btn .new{font-size:12px;font-weight:700;color:var(--red)!important}
 .rel-btn .pod-tag{font-size:12px;font-weight:700;color:var(--signal)!important}
-.rel-btn svg{flex:none;transition:transform .2s var(--ease)}
-.rel.open .rel-btn svg{transform:rotate(180deg)}
+.rel-btn svg{flex:none}
 .panel{padding:0 0 var(--s6)}
 .tabs{display:flex;gap:var(--s1);overflow-x:auto;border-bottom:1px solid var(--rule)}
 .tab{padding:var(--s3) var(--s4);font-size:var(--fs-s);font-weight:700;border:0;border-bottom:3px solid transparent;background:none;color:var(--text-3);white-space:nowrap;cursor:pointer;margin-bottom:-1px}
@@ -109,7 +109,7 @@
       <a href="./" aria-current="page" data-t="nav2"></a>
       <a href="../actualidad/" data-t="nav3"></a>
     </nav>
-    <div class="hub-langs" role="group" aria-label="Idioma / Language">
+    <div class="hub-langs" data-ind="pill" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="it">IT</button>
     </div>
   </div>
@@ -122,9 +122,8 @@
       <h1 data-t="title"></h1>
       <p data-t="lead"></p>
       <form class="find" id="find" role="search">
-        <button type="button" id="findBtn" aria-expanded="false" aria-controls="q"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button>
+        <button type="button" id="findBtn" aria-expanded="false" aria-controls="q"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path id="icoA" d="M7 2C9.76 2 12 4.24 12 7C12 9.76 9.76 12 7 12C4.24 12 2 9.76 2 7C2 4.24 4.24 2 7 2"/><path id="icoB" d="M11 11L15 15"/></svg></button>
         <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
-        <button type="button" id="findClear" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
       </form>
     </div>
     <div class="stats" id="stats"></div>
@@ -144,13 +143,14 @@
   </div>
 </footer>
 
+<script src="../../assets/js/motion.js"></script>
 <script>
 let DATA = /*__RELEASES__*/null;
 let NOTES = /*__RELNOTES__*/null;
 let PODS = /*__PODCASTS__*/null;
 
 const I18N = {
- es:{ find:"Buscar en las releases", findEx:"Ej.: WhatsApp, carrusel", findClear:"Borrar búsqueda", found:(n,m)=>`${n} ${n===1?"resultado":"resultados"} en ${m} ${m===1?"lanzamiento":"lanzamientos"}`, none:q=>`No hay novedades que coincidan con «${q}». Las fichas están en inglés: prueba con el término en ese idioma.`,
+ es:{ find:"Buscar en las releases", findEx:"Ej.: WhatsApp, carrusel", findClose:"Cerrar búsqueda", found:(n,m)=>`${n} ${n===1?"resultado":"resultados"} en ${m} ${m===1?"lanzamiento":"lanzamientos"}`, none:q=>`No hay novedades que coincidan con «${q}». Las fichas están en inglés: prueba con el término en ese idioma.`,
   chapH:"Capítulos", chap:{intro:"Introducción",datos:"Datos y reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orquestación",canales:"Canales",partners:"Partners e integraciones",sdk:"SDK",cierre:"Cierre y reflexión"}, locale:"es-ES", home:"Inicio", skip:"Ir al contenido", pod:"Pódcast", podT:"Resumen en audio de esta release (generado con NotebookLM)", podTag:"Pódcast", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", indexLabel:"Índice de lanzamientos",
   title:"Releases de Braze", lead:"Lanzamientos de producto publicados por Braze desde 2026. Despliega cada uno para ver sus novedades.",
   stR:"lanzamientos", stI:"funcionalidades", news:n=>`${n} ${n===1?"novedad":"novedades"}`, inGA:n=>`${n} en GA`, latest:"Último",
@@ -159,7 +159,7 @@ const I18N = {
   pending:"Pendiente de valorar por el grupo", evUse:"Casos de uso", evInst:"¿La tenemos?", evAsk:"¿Pedirla?", evOwner:"Responsable", evNote:"Comentario", guide:"Guía del grupo · SharePoint ↗", guideTag:"Guía", guideTip:"Documento del grupo en SharePoint (requiere cuenta de Jakala)",
   yes:"Sí", no:"No", unknown:"Por confirmar", noData:"Todavía no hay datos de releases. Se cargarán en la próxima actualización automática.",
   src:d=>`Fuente: release notes oficiales de Braze · Actualizado el ${d}` },
- en:{ find:"Search releases", findEx:"E.g. WhatsApp, carousel", findClear:"Clear search", found:(n,m)=>`${n} ${n===1?"result":"results"} in ${m} ${m===1?"release":"releases"}`, none:q=>`No updates match “${q}”. Try another term.`,
+ en:{ find:"Search releases", findEx:"E.g. WhatsApp, carousel", findClose:"Close search", found:(n,m)=>`${n} ${n===1?"result":"results"} in ${m} ${m===1?"release":"releases"}`, none:q=>`No updates match “${q}”. Try another term.`,
   chapH:"Chapters", chap:{intro:"Introduction",datos:"Data & reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestration",canales:"Channels",partners:"Partners & integrations",sdk:"SDK",cierre:"Wrap-up"}, locale:"en-GB", home:"Home", skip:"Skip to content", pod:"Podcast", podT:"Audio summary of this release (generated with NotebookLM, in Spanish)", podTag:"Podcast", nav1:"Training", nav2:"Product", nav3:"News", indexLabel:"Release index",
   title:"Braze releases", lead:"Product releases published by Braze since 2026. Expand each one to see what's new.",
   stR:"releases", stI:"features", news:n=>`${n} ${n===1?"update":"updates"}`, inGA:n=>`${n} in GA`, latest:"Latest",
@@ -168,7 +168,7 @@ const I18N = {
   pending:"Pending group assessment", evUse:"Use cases", evInst:"Do we have it?", evAsk:"Request it?", evOwner:"Owner", evNote:"Comment", guide:"Team guide · SharePoint ↗", guideTag:"Guide", guideTip:"Team document on SharePoint (Jakala account required)",
   yes:"Yes", no:"No", unknown:"To be confirmed", noData:"No release data yet. It will load on the next automatic update.",
   src:d=>`Source: official Braze release notes · Updated on ${d}` },
- fr:{ find:"Rechercher dans les releases", findEx:"Ex. : WhatsApp, carrousel", findClear:"Effacer la recherche", found:(n,m)=>`${n} ${n===1?"résultat":"résultats"} dans ${m} ${m===1?"lancement":"lancements"}`, none:q=>`Aucune nouveauté ne correspond à « ${q} ». Les fiches sont en anglais : essayez le terme dans cette langue.`,
+ fr:{ find:"Rechercher dans les releases", findEx:"Ex. : WhatsApp, carrousel", findClose:"Fermer la recherche", found:(n,m)=>`${n} ${n===1?"résultat":"résultats"} dans ${m} ${m===1?"lancement":"lancements"}`, none:q=>`Aucune nouveauté ne correspond à « ${q} ». Les fiches sont en anglais : essayez le terme dans cette langue.`,
   chapH:"Chapitres", chap:{intro:"Introduction",datos:"Données et reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestration",canales:"Canaux",partners:"Partenaires et intégrations",sdk:"SDK",cierre:"Conclusion"}, locale:"fr-FR", home:"Accueil", skip:"Aller au contenu", pod:"Podcast", podT:"Résumé audio de cette release (généré avec NotebookLM, en espagnol)", podTag:"Podcast", nav1:"Formation", nav2:"Produit", nav3:"Actualités", indexLabel:"Index des releases",
   title:"Releases Braze", lead:"Les lancements produit publiés par Braze depuis 2026. Dépliez-en un pour voir ses nouveautés.",
   stR:"lancements", stI:"fonctionnalités", news:n=>`${n} ${n===1?"nouveauté":"nouveautés"}`, inGA:n=>`${n} en GA`, latest:"Dernier",
@@ -177,7 +177,7 @@ const I18N = {
   pending:"Évaluation du groupe en attente", evUse:"Cas d'usage", evInst:"L'avons-nous ?", evAsk:"La demander ?", evOwner:"Responsable", evNote:"Commentaire", guide:"Guide du groupe · SharePoint ↗", guideTag:"Guide", guideTip:"Document du groupe sur SharePoint (compte Jakala requis)",
   yes:"Oui", no:"Non", unknown:"À confirmer", noData:"Pas encore de données. Elles arriveront à la prochaine mise à jour automatique.",
   src:d=>`Source : release notes officielles de Braze · Mis à jour le ${d}` },
- it:{ find:"Cerca nelle release", findEx:"Es.: WhatsApp, carosello", findClear:"Cancella ricerca", found:(n,m)=>`${n} ${n===1?"risultato":"risultati"} in ${m} release`, none:q=>`Nessuna novità corrisponde a «${q}». Le schede sono in inglese: prova il termine in quella lingua.`,
+ it:{ find:"Cerca nelle release", findEx:"Es.: WhatsApp, carosello", findClose:"Chiudi ricerca", found:(n,m)=>`${n} ${n===1?"risultato":"risultati"} in ${m} release`, none:q=>`Nessuna novità corrisponde a «${q}». Le schede sono in inglese: prova il termine in quella lingua.`,
   chapH:"Capitoli", chap:{intro:"Introduzione",datos:"Dati e reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestrazione",canales:"Canali",partners:"Partner e integrazioni",sdk:"SDK",cierre:"Chiusura"}, locale:"it-IT", home:"Home", skip:"Vai al contenuto", pod:"Podcast", podT:"Riepilogo audio di questa release (generato con NotebookLM, in spagnolo)", podTag:"Podcast", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", indexLabel:"Indice delle release",
   title:"Release di Braze", lead:"Le release di prodotto pubblicate da Braze dal 2026. Espandine una per vedere le novità.",
   stR:"release", stI:"funzionalità", news:n=>`${n} novità`, inGA:n=>`${n} in GA`, latest:"Ultima",
@@ -196,7 +196,8 @@ const fmt=(iso,opt)=>dt(iso).toLocaleDateString(T().locale,Object.assign({timeZo
 const monthName=iso=>dt(iso).toLocaleDateString(T().locale,{month:"long",timeZone:"UTC"});
 const REL=()=>(DATA&&DATA.releases)||[];
 const lab=it=>it.label||"none";
-const CHEV='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#040066" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const DOWN="M6 9L12 15L18 9", UP="M6 15L12 9L18 15";
+const chev=open=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#040066" stroke-width="2.2" aria-hidden="true"><path d="${open?UP:DOWN}"/></svg>`;
 
 const state={open:new Set(), tab:{}, q:""};
 
@@ -277,10 +278,13 @@ function renderIndex(){
   const el=document.getElementById("index"); el.innerHTML=h;
   el.querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault(); openRel(a.dataset.d,true);});
 }
+function markIndex(){
+  document.querySelectorAll("#index a").forEach(a=>a.setAttribute("aria-current",!searching()&&state.open.has(a.dataset.d)));
+}
 
 function card(r,it){
   return `
-      <article class="item" id="${esc(r.date+"-"+it.id)}">
+      <article class="item" data-k="${esc(r.date+"#"+it.id)}" id="${esc(r.date+"-"+it.id)}">
         <div class="t"><h3>${hl(it.title)}</h3><span class="tags">${guideUrl(r,it)?`<span class="pill guide">${T().guideTag}</span>`:""}<span class="pill ${lab(it)}">${T().labels[lab(it)]}</span></span></div>
         ${searching()?`<span class="sec">${hl(it.section)}</span>`:""}
         ${it.summary?`<p>${hl(it.summary)}</p>`:""}
@@ -289,16 +293,40 @@ function card(r,it){
       </article>`;
 }
 
+function curTab(r){ return state.tab[r.date]||sectionsOf(r)[0][0]; }
+function section(r){
+  const cur=curTab(r), its=r.items.filter(i=>i.section===cur);
+  return `<div class="grid" role="tabpanel">${its.map(it=>card(r,it)).join("")}</div>
+    <p class="foot">${T().inSection(esc(cur),its.length)} · <a href="${esc(r.url)}" target="_blank" rel="noopener">${T().viewBraze}</a></p>`;
+}
 function panel(r){
-  const secs=sectionsOf(r), cur=state.tab[r.date]||secs[0][0];
-  const its=r.items.filter(i=>i.section===cur);
-  const pod=PODS&&PODS.podcasts&&PODS.podcasts[r.date];
+  const cur=curTab(r), pod=PODS&&PODS.podcasts&&PODS.podcasts[r.date];
   return `<div class="panel">
     ${pod?`<div class="pod"><b>${T().pod}</b><span>${T().podT}</span><audio controls preload="none" src="../../${esc(pod.audio)}"></audio>${chaptersBlock(pod)}</div>`:""}
-    <div class="tabs" role="tablist">${secs.map(([s,n])=>`<button type="button" class="tab" role="tab" data-d="${r.date}" data-s="${esc(s)}" aria-selected="${s===cur}">${esc(s)}<span>${n}</span></button>`).join("")}</div>
-    <div class="grid" role="tabpanel">${its.map(it=>card(r,it)).join("")}</div>
-    <p class="foot">${T().inSection(esc(cur),its.length)} · <a href="${esc(r.url)}" target="_blank" rel="noopener">${T().viewBraze}</a></p>
+    <div class="tabs" data-ind="line" role="tablist">${sectionsOf(r).map(([s,n])=>`<button type="button" class="tab" role="tab" data-d="${r.date}" data-s="${esc(s)}" aria-selected="${s===cur}">${esc(s)}<span>${n}</span></button>`).join("")}</div>
+    <div class="sect">${section(r)}</div>
   </div>`;
+}
+/* Abrir, cerrar y cambiar de pestaña tocan solo su lanzamiento: el resto no se redibuja y el pódcast sigue sonando */
+function setOpen(d,open){
+  const el=document.getElementById(d), r=REL().find(x=>x.date===d); if(!el||!r) return;
+  open?state.open.add(d):state.open.delete(d);
+  const fold=el.querySelector(".fold"), box=fold.firstElementChild;
+  if(open&&!box.firstElementChild){ box.innerHTML=panel(r); wireTabs(box); }
+  if(!open){ const a=box.querySelector("audio"); if(a) a.pause(); }
+  void fold.offsetHeight;
+  fold.classList.toggle("open",open); el.classList.toggle("open",open);
+  el.querySelector(".rel-btn").setAttribute("aria-expanded",open);
+  Motion.morph(el.querySelector(".rel-btn path"),open?UP:DOWN);
+  markIndex();
+}
+function wireTabs(root){
+  root.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+    const r=REL().find(x=>x.date===b.dataset.d), tabs=[...b.parentElement.querySelectorAll(".tab")], was=tabs.findIndex(x=>x.dataset.s===curTab(r)), k=tabs.indexOf(b);
+    if(was===k) return;
+    state.tab[r.date]=b.dataset.s; tabs.forEach(x=>x.setAttribute("aria-selected",x===b));
+    const sect=b.closest(".panel").querySelector(".sect"); sect.innerHTML=section(r); Motion.slide(sect,k-was);
+  });
 }
 
 function renderTimeline(){
@@ -307,35 +335,35 @@ function renderTimeline(){
   const found=document.getElementById("found");
   if(searching()){
     const res=results(), n=res.reduce((a,x)=>a+x.its.length,0);
-    found.textContent=n?T().found(n,res.length):"";
+    Motion.count(found,n?T().found(n,res.length):"");
     el.innerHTML=n?res.map(({r,its})=>`<div class="rel open" id="${r.date}">
       <span class="node hex" aria-hidden="true"></span>
       <article class="card">
-        <div class="rel-btn static"><span class="when"><b>${monthName(r.date)} ${dt(r.date).getUTCDate()}</b><span>${T().news(its.length)}</span></span></div>
+        <div class="rel-btn static" data-k="h${r.date}"><span class="when"><b>${monthName(r.date)} ${dt(r.date).getUTCDate()}</b><span>${T().news(its.length)}</span></span></div>
         <div class="panel"><div class="grid">${its.map(it=>card(r,it)).join("")}</div></div>
       </article></div>`).join(""):`<div class="empty" role="status">${esc(T().none(state.q.trim()))}</div>`;
     return;
   }
-  found.textContent="";
+  Motion.count(found,"");
   el.innerHTML=REL().map((r,i)=>{
     const open=state.open.has(r.date), ga=r.items.filter(x=>x.label==="ga").length;
     return `<div class="rel${open?" open":""}" id="${r.date}">
       <span class="node hex" aria-hidden="true"></span>
       <article class="card">
-        <button type="button" class="rel-btn" data-d="${r.date}" aria-expanded="${open}">
-          <span class="when"><b>${monthName(r.date)} ${dt(r.date).getUTCDate()}</b><span>${T().news(r.items.length)} · ${T().inGA(ga)}</span>${i===0?`<span class="new">${T().latest}</span>`:""}${PODS&&PODS.podcasts&&PODS.podcasts[r.date]?`<span class="pod-tag">${T().podTag}</span>`:""}</span>${CHEV}
+        <button type="button" class="rel-btn" data-k="h${r.date}" data-d="${r.date}" aria-expanded="${open}">
+          <span class="when"><b>${monthName(r.date)} ${dt(r.date).getUTCDate()}</b><span>${T().news(r.items.length)} · ${T().inGA(ga)}</span>${i===0?`<span class="new">${T().latest}</span>`:""}${PODS&&PODS.podcasts&&PODS.podcasts[r.date]?`<span class="pod-tag">${T().podTag}</span>`:""}</span>${chev(open)}
         </button>
-        ${open?panel(r):""}
+        <div class="fold${open?" open":""}"><div class="fold-in">${open?panel(r):""}</div></div>
       </article></div>`;
   }).join("");
-  el.querySelectorAll(".rel-btn").forEach(b=>b.onclick=()=>{const d=b.dataset.d; state.open.has(d)?state.open.delete(d):state.open.add(d); renderIndex(); renderTimeline();});
-  el.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{state.tab[b.dataset.d]=b.dataset.s; renderTimeline();});
+  el.querySelectorAll(".rel-btn").forEach(b=>b.onclick=()=>setOpen(b.dataset.d,!state.open.has(b.dataset.d)));
+  wireTabs(el);
 }
 
 function openRel(d,scroll){
-  state.open.add(d); renderIndex(); renderTimeline();
+  if(!searching()) setOpen(d,true);
   try{ history.replaceState(null,"","#"+d); }catch(e){}
-  if(scroll){ const el=document.getElementById(d); if(el) el.scrollIntoView({block:"start"}); }
+  if(scroll){ const el=document.getElementById(d); if(el) el.scrollIntoView({block:"start",behavior:Motion.still()?"auto":"smooth"}); }
 }
 
 function renderAll(){
@@ -343,26 +371,37 @@ function renderAll(){
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=T()[el.dataset.t]);
   document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label",T()[el.dataset.tAria]));
   qEl.placeholder=T().findEx; qEl.setAttribute("aria-label",T().find);
-  findBtn.setAttribute("aria-label",T().find); findBtn.title=T().find; findClear.setAttribute("aria-label",T().findClear);
+  labelFind();
   document.querySelectorAll(".hub-langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   const rs=REL(), n=rs.reduce((a,r)=>a+r.items.length,0);
-  document.getElementById("stats").innerHTML=rs.length?`<div class="stat"><b>${rs.length}</b><span>${T().stR}</span></div><div class="stat"><b>${n}</b><span>${T().stI}</span></div>`:"";
+  if(n) Motion.stats(document.getElementById("stats"),[[rs.length,T().stR],[n,T().stI]]);
   document.getElementById("src").textContent=DATA&&DATA.updated?T().src(fmt(DATA.updated)):"";
   renderIndex(); renderTimeline();
 }
 document.querySelectorAll(".hub-langs button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem("blt-lang",LANG);}catch(e){}renderAll();});
 
-/* Abrir y cerrar el buscador: icono → campo; Esc o salir con el campo vacío lo recoge */
-const find=document.getElementById("find"), findBtn=document.getElementById("findBtn"), qEl=document.getElementById("q"), findClear=document.getElementById("findClear");
-function setFind(open){ find.classList.toggle("open",open); findBtn.setAttribute("aria-expanded",open); }
-function setQuery(v){ if(qEl.value!==v) qEl.value=v; state.q=v; findClear.hidden=!v; renderIndex(); renderTimeline(); }
+/* Abrir y cerrar el buscador: el campo se despliega y la lupa se convierte en cruz; Esc, la cruz o salir con el campo vacío lo recogen */
+const find=document.getElementById("find"), findBtn=document.getElementById("findBtn"), qEl=document.getElementById("q");
+const LUPA=["M7 2C9.76 2 12 4.24 12 7C12 9.76 9.76 12 7 12C4.24 12 2 9.76 2 7C2 4.24 4.24 2 7 2","M11 11L15 15"];
+const CRUZ=["M13 3C13 3 8 8 8 8C8 8 3 13 3 13C3 13 8 8 8 8C8 8 13 3 13 3","M3 3L13 13"];
+const isFind=()=>find.classList.contains("open");
+function labelFind(){ const t=isFind()?T().findClose:T().find; findBtn.setAttribute("aria-label",t); findBtn.title=t; }
+function setFind(open){
+  find.classList.toggle("open",open); findBtn.setAttribute("aria-expanded",open); labelFind();
+  ["icoA","icoB"].forEach((id,i)=>Motion.morph(document.getElementById(id),(open?CRUZ:LUPA)[i]));
+}
+function setQuery(v){
+  if(qEl.value!==v) qEl.value=v;
+  if(state.q===v) return;
+  state.q=v; renderIndex();
+  Motion.flip(document.getElementById("timeline"),".rel-btn,.item",renderTimeline);
+}
 find.addEventListener("submit",e=>e.preventDefault());
-find.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) e.preventDefault(); });  /* no perder el foco del campo al pulsar los botones */
-findBtn.onclick=()=>{ const open=find.classList.contains("open"); if(open&&!qEl.value){ setFind(false); qEl.blur(); } else { setFind(true); qEl.focus(); } };
-findClear.onclick=()=>{ setQuery(""); qEl.focus(); };
+find.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) e.preventDefault(); });  /* no perder el foco del campo al pulsar el botón */
+findBtn.onclick=()=>{ if(isFind()){ setQuery(""); setFind(false); qEl.blur(); } else { setFind(true); qEl.focus(); } };
 qEl.addEventListener("input",()=>setQuery(qEl.value));
 qEl.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); setQuery(""); setFind(false); findBtn.focus(); } });
-find.addEventListener("focusout",e=>{ if(!qEl.value.trim()&&!find.contains(e.relatedTarget)){ if(qEl.value) setQuery(""); setFind(false); } });
+find.addEventListener("focusout",e=>{ if(isFind()&&!qEl.value.trim()&&!find.contains(e.relatedTarget)){ setQuery(""); setFind(false); } });
 
 function init(){
   const h=decodeURIComponent(location.hash.slice(1));

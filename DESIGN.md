@@ -40,8 +40,34 @@ Una sola familia, **Archivo** variable (peso 100–900 y anchura 62–125 %), al
 - Numeración (01, 02…) solo si el contenido es de verdad una secuencia.
 - El hexágono es un **nodo**: marca puntos en rutas y cronologías. La malla hexagonal aparece una vez, en la cabecera de las portadas.
 - Esquinas: superficies rectas; solo chips, interruptores y botones de idioma son redondeados.
-- Movimiento: un único momento en la carga (la ruta se dibuja) y transiciones que responden a una acción (abrir, filtrar). Nada de tarjetas que suben al pasar el ratón. Siempre se respeta `prefers-reduced-motion`.
+- Movimiento: siempre como respuesta a una acción, según el apartado «Microinteracciones». Al cargar solo se dibuja la ruta (portadas), cuentan las cifras (páginas interiores) y entra la página según la dirección. Nada de tarjetas que suben al pasar el ratón. Siempre se respeta `prefers-reduced-motion`.
 - Nada que rote solo: los carruseles automáticos se sustituyen por listas que se ven enteras.
+
+## Microinteracciones
+
+Son una norma del hub: se aplican a todo lo que ya existe y a todo lo nuevo. El código está en `assets/css/motion.css` y `assets/js/motion.js`; **las páginas lo usan, no lo copian**. Si una página necesita un movimiento nuevo, se añade ahí para que lo tengan todas.
+
+| Microinteracción | Qué hace | Cómo se usa | Dónde está |
+|---|---|---|---|
+| Pulsación (*button press*) | El botón se encoge unos píxeles y vuelve con rebote | Automática en `button` y `.btn` | Toda la web |
+| Indicador deslizante (*tab indicator*) | El resaltado viaja a la opción elegida | `data-ind="pill"`, `"line"` o `"row"` en el contenedor; la opción activa lleva `aria-pressed`, `aria-selected` o `aria-current` | Idioma, pestañas, Lista/Mes, filtros de una sola opción, titulares |
+| Cifras que cuentan (*number counter*) | La cifra va de su valor anterior al nuevo | `Motion.stats` y `Motion.count` | Cabeceras, resultados de filtros y buscador |
+| Tarjeta que crece (*expanding cards*) | Se abre desde su sitio, sin mover su cabecera | `.fold > .fold-in` y la clase `open` | Lanzamientos de Releases |
+| Luz bajo el ratón (*mouse spotlight*) | Ilumina el punto exacto del cursor | Selectores en `motion.css` y `SPOT` en `motion.js` | Malla de las portadas, herramientas, filas de sesiones y releases |
+| Icono que se transforma (*icon morphing*) | Un trazo se convierte en otro | `Motion.morph`; los dos trazos necesitan los mismos comandos y el mismo número de puntos | Lupa y cruz del buscador, flecha de Releases |
+| Botón que se expande (*expanding buttons*) | El texto aparece solo cuando hace falta | `.btn.peek`, siempre con `aria-label`; en táctil el texto se ve siempre | «Ver sesión», buscador de Releases |
+| Dirección (*slide direction*) | Avanzar entra por la derecha; volver, por la izquierda | `Motion.slide(el, dir)` | Pestañas, meses, Lista/Mes, noticias y cambio de página |
+| Reordenación visible (*animated sorting*) | Cada fila viaja a su nuevo sitio | `Motion.flip`, con un `data-k` único en cada elemento | Filtros de sesiones y noticias, buscador |
+| Arrastrar y soltar (*drag and drop*) | Los demás elementos se apartan mientras se arrastra, no al soltar | Recolocar con `Motion.flip` en cada cambio de hueco; ofrecer también botones o teclado | Todavía no hay nada que ordenar |
+| Deshacer (*animated undo*) | Lo borrado se ve salir y, al deshacer, vuelve al mismo sitio | `Motion.flip` al borrar y al restaurar, con un aviso «Deshacer» | Todavía no hay nada que borrar |
+| Interrumpible (*interruptible*) | Si se cambia de idea a mitad, responde al momento | Transiciones CSS o funciones de `Motion`: parten de lo que se ve en ese instante. Nunca bloquear clics ni esperar a que termine una animación | Todas |
+
+Normas comunes:
+
+- **Moderación:** entre 90 y 350 ms (hasta 800 ms en las cifras de cabecera). Un solo rebote, y solo en los botones.
+- **No crear funciones para lucir un efecto.** Drag and drop y Deshacer se aplican cuando haya algo que ordenar o borrar.
+- **Accesibilidad:** con «reducir movimiento» todo cambia al instante. Nada depende solo del ratón: teclado y táctil llegan a lo mismo. Los lectores de pantalla reciben el valor final de las cifras, no la cuenta.
+- **No redibujar de más:** al pulsar se cambia el atributo del botón y se actualiza solo la parte afectada. Si se rehace con `innerHTML` el control pulsado, se pierden el foco y la animación.
 
 ## Chroco
 
@@ -53,6 +79,7 @@ La mascota del grupo. Va siempre sobre fondo claro, en la cabecera de las portad
 
 ## Al crear una página nueva
 
-1. Enlaza `assets/css/hub.css` y copia la cabecera y el pie de una página hermana.
+1. Enlaza `assets/css/hub.css` y `assets/css/motion.css`, carga `assets/js/motion.js` antes del script de la página y copia la cabecera y el pie de una página hermana.
 2. Usa las variables; si necesitas un color o tamaño nuevo, añádelo aquí y en `hub.css`, no en la página.
-3. Añade la página a `PAGES` en `scripts/build_site.py` y a la comprobación del workflow.
+3. Repasa la tabla de microinteracciones y aplica las que correspondan. Pruébala en escritorio, en móvil y con «reducir movimiento».
+4. Añade la página a `PAGES` en `scripts/build_site.py` y a la comprobación del workflow.

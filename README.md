@@ -2,7 +2,7 @@
 
 Web interna de los grupos de referentes de Marketing Automation de Jakala, protegida con contraseña.
 
-- **Home** (`index.html`): elige herramienta. Braze está activa; Adobe y Salesforce, «Próximamente». Logos oficiales en `assets/logos/`.
+- **Home** (`index.html`): elige herramienta. Braze y Salesforce están activas; Adobe, «Próximamente». Logos oficiales en `assets/logos/`.
 - **Braze · Portada** (`braze/index.html`): apartado del grupo Braze Experts Iberia con Chroco, próximas sesiones en horario ES, las últimas releases y Actualidad Braze.
 - **Salesforce · Portada** (`salesforce/index.html`): apartado Salesforce Experts Iberia con Chroco y las próximas sesiones; Producto y Actualidad, «Próximamente».
 - **Salesforce · Sesiones** (`salesforce/sesiones/index.html`): próximos webinars de Salesforce (webs global, Europa y España) en hora de Madrid, por área y producto, marcando los de horario ES.
@@ -16,6 +16,9 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 |---|---|
 | `index.html`, `braze/…/index.html` | Las páginas (diseño y textos en ES/EN/FR/IT). |
 | `assets/css/hub.css` | Estilos compartidos por todas las páginas: colores, tipografía, cabecera, pie, botones, filtros. Las reglas de diseño están en `DESIGN.md`. |
+| `DESIGN.md` | **Indicaciones de diseño de la web**: colores, tipografía, componentes y microinteracciones. Es la referencia para cualquier página actual o futura. |
+| `CLAUDE.md` | Instrucciones que Claude lee al abrir el repositorio; le obligan a seguir `DESIGN.md`. |
+| `assets/css/motion.css`, `assets/js/motion.js` | Microinteracciones compartidas por todas las páginas. |
 | `assets/css/portada.css`, `assets/js/portada.js` | Diseño y lógica de las portadas de cada herramienta (Chroco, la ruta de las próximas dos semanas, agenda, releases y actualidad). Sin datos: los datos siguen dentro de cada página, cifrados. |
 | `assets/fonts/` | Tipografía Archivo (licencia OFL), alojada aquí en vez de en Google Fonts. |
 | `scripts/redirects/` | Redirigen las direcciones antiguas (`/sesiones/`, `/releases/`, `/actualidad/`) a `/braze/…`. |

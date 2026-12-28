@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#040066">
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/hub.css">
+<link rel="stylesheet" href="../../assets/css/motion.css">
 <style>
 /* Sesiones: la próxima en horario ES, las siguientes destacadas, filtros y vista de lista o de mes.
    Rojo, lila y turquesa (--a-*) solo como color de datos (áreas). */
@@ -70,7 +71,7 @@ main>.container,#view{padding-top:var(--s6);padding-bottom:var(--s8)}
 .week-h.now h2::after{content:"";display:inline-block;width:9px;height:10px;background:var(--red);margin-left:10px;vertical-align:middle;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .week-h small{font-size:var(--fs-xs);color:var(--text-3)}
 .rows{display:flex;flex-direction:column}
-.ev{display:grid;grid-template-columns:64px 92px minmax(0,1fr) auto 130px;gap:var(--s4) var(--s5);align-items:center;padding:var(--s3) 0 var(--s3) var(--s3);border-bottom:1px solid var(--rule);border-left:3px solid var(--c);transition:background .15s}
+.ev{display:grid;grid-template-columns:64px 92px minmax(0,1fr) auto 132px;gap:var(--s4) var(--s5);align-items:center;padding:var(--s3) 0 var(--s3) var(--s3);border-bottom:1px solid var(--rule);border-left:3px solid var(--c);transition:background .15s}
 .ev:hover{background:var(--mist-2)}
 .ev.past{opacity:.45}
 .tile{display:flex;flex-direction:column;line-height:1;color:var(--navy)}
@@ -83,13 +84,13 @@ main>.container,#view{padding-top:var(--s6);padding-bottom:var(--s8)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .tag{font-size:12px;font-weight:600;padding:2px 8px;background:var(--mist-2);color:var(--text-2)}
 .tag.es{background:var(--mist);color:var(--signal)}
-.ev .btn{min-height:36px;padding:0 var(--s4);font-size:var(--fs-xs);background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--rule-2)}
+.ev .btn{justify-self:end;min-height:36px;min-width:40px;padding:0 12px;font-size:var(--fs-xs);background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--rule-2)}
 .ev .btn:hover{background:var(--navy);color:var(--paper);box-shadow:none}
 
 /* Mes */
 .navm{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4)}
 .navm h2{font-size:var(--fs-2xl);font-stretch:var(--wide);letter-spacing:-.02em;min-width:260px}
-.navm button{width:38px;height:38px;border:1px solid var(--rule-2);background:var(--paper);color:var(--navy);font:700 18px var(--font);cursor:pointer;border-radius:50%}
+.navm button{flex:none;width:38px;height:38px;border:1px solid var(--rule-2);background:var(--paper);color:var(--navy);font:700 18px var(--font);cursor:pointer;border-radius:50%}
 .navm button:hover{border-color:var(--navy)}
 .grid-wrap{overflow-x:auto}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));background:var(--paper);border:1px solid var(--rule);min-width:920px}
@@ -137,7 +138,7 @@ main>.container,#view{padding-top:var(--s6);padding-bottom:var(--s8)}
       <a href="../releases/" data-i18n="nav2"></a>
       <a href="../actualidad/" data-i18n="nav3"></a>
     </nav>
-    <div class="hub-langs" role="group" aria-label="Idioma / Language">
+    <div class="hub-langs" data-ind="pill" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="it">IT</button>
     </div>
   </div>
@@ -185,7 +186,7 @@ main>.container,#view{padding-top:var(--s6);padding-bottom:var(--s8)}
       <label class="field" for="fType"><span data-i18n="type"></span> <select id="fType"><option value="all" data-i18n="all"></option></select></label>
       <label class="field" for="fLang"><span data-i18n="lang"></span> <select id="fLang"><option value="en" data-i18n="english"></option><option value="ja" data-i18n="japanese"></option><option value="all" data-i18n="all"></option></select></label>
       <span class="count num" id="count"></span>
-      <div class="seg" role="tablist" aria-label="Vista">
+      <div class="seg" data-ind="pill" role="tablist" aria-label="Vista">
         <button type="button" role="tab" id="tabList" aria-selected="true" data-i18n="list"></button>
         <button type="button" role="tab" id="tabMonth" aria-selected="false" data-i18n="month"></button>
       </div>
@@ -206,6 +207,7 @@ main>.container,#view{padding-top:var(--s6);padding-bottom:var(--s8)}
   </div>
 </footer>
 
+<script src="../../assets/js/motion.js"></script>
 <script>
 /* Los datos se cargan de data/sessions.json, que actualiza el robot de GitHub Actions. */
 let EVENTS = [], UPDATED = null, LOADED = false, FAILED = false;
@@ -383,8 +385,7 @@ function renderTop(){
 
   const in14 = up.filter(e=>e.ts < now + 14*864e5).length;
   const boot = up.filter(e=>e.type==="Bootcamp").length;
-  const s = (n,l)=>`<div class="stat"><b class="num">${n}</b><span>${l}</span></div>`;
-  document.getElementById("stats").innerHTML = s(up.length,T().stUp) + s(in14,T().st14) + s(esUp.length,T().stEs) + s(boot,T().stBoot);
+  Motion.stats(document.getElementById("stats"), [[up.length,T().stUp],[in14,T().st14],[esUp.length,T().stEs],[boot,T().stBoot]]);
 
   const feat = esUp.slice(1,4);
   document.getElementById("cards").innerHTML = feat.length ? feat.map(e=>`
@@ -431,9 +432,9 @@ function renderList(list){
   for(const {ws,items} of groups.values()){
     const we=new Date(ws); we.setUTCDate(we.getUTCDate()+6);
     const isNow = Math.round((ws-THIS_WS)/(7*864e5))===0;
-    html += `<section class="week"><div class="week-h${isNow?" now":""}"><h2>${weekLabel(ws)}</h2><small class="num">${ws.getUTCDate()} ${monthName(ws.getUTCMonth()+1,"short")} – ${we.getUTCDate()} ${monthName(we.getUTCMonth()+1,"short")} · ${T().sessions(items.length)}</small></div><div class="rows">`;
+    html += `<section class="week"><div class="week-h${isNow?" now":""}" data-k="w${ws.toISOString().slice(0,10)}"><h2>${weekLabel(ws)}</h2><small class="num">${ws.getUTCDate()} ${monthName(ws.getUTCMonth()+1,"short")} – ${we.getUTCDate()} ${monthName(we.getUTCMonth()+1,"short")} · ${T().sessions(items.length)}</small></div><div class="rows">`;
     items.forEach(e=>{
-      html += `<article class="ev${e.es?" es":""}${e.ts<now?" past":""}" style="--c:${cvar(e)}">
+      html += `<article class="ev${e.es?" es":""}${e.ts<now?" past":""}" data-k="${esc(e.start+e.url)}" style="--c:${cvar(e)}">
         <div class="tile"><b class="num">${e.d}</b><span>${dayLabel(e)}</span></div>
         <div class="time num">${e.hhmm}<small>${T().until} ${e.end}</small></div>
         <div class="what"><div class="title">${esc(e.title)}</div>
@@ -444,7 +445,7 @@ function renderList(list){
             ${e.lang==="ja"?`<span class="tag">${T().jaTag}</span>`:""}
           </div></div>
         ${pill(e)}
-        <a class="btn" href="${e.url}" target="_blank" rel="noopener">${T().view}</a>
+        <a class="btn peek" href="${e.url}" target="_blank" rel="noopener" aria-label="${T().view}: ${esc(e.title)}"><span class="lab"><span>${T().view}</span></span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
       </article>`;
     });
     html += `</div></section>`;
@@ -476,12 +477,23 @@ function renderMonth(list){
 function render(){
   if(!LOADED) return;
   const list=filtered();
-  document.getElementById("count").textContent = T().sessions(list.length);
-  document.getElementById("view").innerHTML = state.view==="list" ? renderList(list) : renderMonth(list);
+  Motion.count(document.getElementById("count"), T().sessions(list.length));
+  const v=document.getElementById("view"), draw=()=>{ v.innerHTML = state.view==="list" ? renderList(list) : renderMonth(list); };
+  /* Al filtrar la lista se ve cómo se recoloca cada sesión; al entrar en otra vista no hay nada que recolocar */
+  if(state.view==="list" && v.dataset.view==="list") Motion.flip(v, ".week-h,.ev", draw); else draw();
+  v.dataset.view=state.view;
   if(state.view==="month"){
-    document.getElementById("prevM").onclick=()=>{let{y,m}=state.month;if(--m<1){m=12;y--;}state.month={y,m};render();};
-    document.getElementById("nextM").onclick=()=>{let{y,m}=state.month;if(++m>12){m=1;y++;}state.month={y,m};render();};
+    document.getElementById("prevM").onclick=()=>goMonth(-1);
+    document.getElementById("nextM").onclick=()=>goMonth(1);
   }
+}
+/* Cambia solo el título y la cuadrícula: los botones se quedan en su sitio y conservan el foco */
+function goMonth(dir){
+  let {y,m}=state.month; m+=dir; if(m<1){m=12;y--;} if(m>12){m=1;y++;} state.month={y,m};
+  const v=document.getElementById("view"), next=document.createElement("div"); next.innerHTML=renderMonth(filtered());
+  v.querySelector(".navm h2").textContent=next.querySelector(".navm h2").textContent;
+  const w=v.querySelector(".grid-wrap"); w.innerHTML=next.querySelector(".grid-wrap").innerHTML;
+  Motion.slide(w,dir);
 }
 function renderFooter(){
   if(!UPDATED) return;
@@ -492,10 +504,13 @@ function renderFooter(){
 function renderAll(){ applyStatic(); if(LOADED){ renderTop(); renderControls(); render(); renderFooter(); } if(FAILED) showError(); }
 function showError(){ document.getElementById("view").innerHTML = `<div class="empty">${T().error}</div>`; }
 function setView(v){
+  if(v===state.view) return;
   state.view=v;
   document.getElementById("tabList").setAttribute("aria-selected",v==="list");
   document.getElementById("tabMonth").setAttribute("aria-selected",v==="month");
   render();
+  const el=document.getElementById("view"), dir=v==="month"?1:-1;
+  [...el.children].slice(0,4).forEach(c=>Motion.slide(c,dir));
 }
 
 

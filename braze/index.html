@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/hub.css">
+<link rel="stylesheet" href="../assets/css/motion.css">
 <link rel="stylesheet" href="../assets/css/portada.css">
 </head>
 <body>
@@ -24,7 +25,7 @@
       <a href="releases/" data-t="nav2"></a>
       <a href="actualidad/" data-t="nav3"></a>
     </nav>
-    <div class="hub-langs" role="group" aria-label="Idioma / Language">
+    <div class="hub-langs" data-ind="pill" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="it">IT</button>
     </div>
   </div>
@@ -96,11 +97,11 @@
   <div class="wrap">
     <div class="news-head">
       <h2 id="s3t" data-t="s3over"></h2>
-      <div class="chips-row" id="chips" role="group" data-t-aria="s3filter"></div>
+      <div class="chips-row" data-ind="pill" id="chips" role="group" data-t-aria="s3filter"></div>
     </div>
     <div class="news-grid">
       <article class="lead-story" id="story" aria-live="polite"></article>
-      <ol class="headlines" id="headlines"></ol>
+      <ol class="headlines" data-ind="row" id="headlines"></ol>
     </div>
     <a class="more" href="actualidad/" data-t="s3cta"></a>
   </div>
@@ -114,6 +115,7 @@
   </div>
 </footer>
 
+<script src="../assets/js/motion.js"></script>
 <script src="../assets/js/portada.js"></script>
 <script>
 let INLINE = /*__SESSIONS__*/null;

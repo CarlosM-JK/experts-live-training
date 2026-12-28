@@ -1,0 +1,51 @@
+/* Experts Iberia · microinteracciones compartidas. Va después de hub.css; la lógica está en assets/js/motion.js.
+   Cuándo usar cada una y cuándo no: DESIGN.md → «Microinteracciones». */
+@property --lit{syntax:"<number>";inherits:false;initial-value:0}
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--t-fast:.16s;--t-move:.28s}
+
+/* ---------- Indicador que se desliza entre pestañas y filtros: data-ind="pill | line | row" ---------- */
+[data-ind]{position:relative}
+.has-ind{isolation:isolate}
+.ind{position:absolute;left:0;top:0;margin:0;padding:0;border:0;list-style:none;pointer-events:none;z-index:-1;transition:transform var(--t-move) var(--ease),width var(--t-move) var(--ease),height var(--t-move) var(--ease)}
+.ind.now{transition:none}
+[data-ind="pill"]>.ind{background:var(--navy);border-radius:var(--pill)}
+.hub-langs>.ind{background:var(--paper);box-shadow:0 0 0 1px var(--rule-2)}
+[data-ind="line"]>.ind{z-index:1;box-shadow:inset 0 -3px 0 var(--navy)}
+[data-ind="row"]>.ind{background:var(--mist-2);border-left:3px solid var(--red)}
+/* Con el indicador activo, el fondo lo pone él y no el botón */
+:root .has-ind[data-ind="pill"]>button{background:transparent;transition:color var(--t-move),border-color var(--t-move)}
+:root .has-ind[data-ind="pill"]>button:is([aria-pressed="true"],[aria-selected="true"]){border-color:transparent;box-shadow:none}
+:root .has-ind[data-ind="line"]>button[aria-selected="true"]{border-bottom-color:transparent}
+:root .has-ind[data-ind="row"] button[aria-current="true"]{border-left-color:transparent;background:none}
+
+/* ---------- Tarjeta que crece desde su sitio: .fold > .fold-in ---------- */
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .34s var(--ease),visibility .34s}
+.fold.open{grid-template-rows:1fr;visibility:visible}
+.fold-in{min-height:0;min-width:0;overflow:hidden;overflow:clip;overflow-clip-margin:6px}
+
+/* ---------- Botón que muestra su texto solo cuando hace falta: .peek ---------- */
+.peek .lab{display:inline-grid;grid-template-columns:1fr}
+.peek .lab>span{min-width:0;overflow:hidden;white-space:nowrap;line-height:1.4}
+@media (hover:hover) and (min-width:981px){
+  .peek{gap:0}
+  .peek .lab{grid-template-columns:0fr;opacity:0;transition:grid-template-columns var(--t-move) var(--ease),opacity .18s}
+  .peek .lab>span{padding-right:0;transition:padding var(--t-move) var(--ease)}
+  :is(.ev:hover,.ev:focus-within) .peek .lab{grid-template-columns:1fr;opacity:1}
+  :is(.ev:hover,.ev:focus-within) .peek .lab>span{padding-right:8px}
+}
+
+/* ---------- Luz bajo el ratón: motion.js coloca --mx y --my en el elemento ---------- */
+@media (hover:hover){
+  :root :is(a.tool,.arow,.rrow,.ev,a.card){background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(60 130 255/calc(.16*var(--lit))),transparent 72%);transition:background-color .15s,--lit .3s}
+  :root :is(a.tool,.arow,.rrow,.ev,a.card):hover{--lit:1}
+  /* En las portadas, la luz enciende la malla de hexágonos justo bajo el cursor */
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='83'%3E%3Cpath d='M24 0L48 13.9V41.6L24 55.4L0 41.6V13.9Z M24 55.4V83' fill='none' stroke='%231941fa' stroke-opacity='.55'/%3E%3C/svg%3E") 0 0/48px 83px;
+    -webkit-mask-image:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),#000,transparent);mask-image:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),#000,transparent)}
+  .hero:hover::before{opacity:1}
+}
+
+/* ---------- Contenedores de deslizamiento y reordenación ---------- */
+.slide-box{overflow-x:clip}
+.flip-box{position:relative}
+.ghost{position:absolute!important;margin:0!important;pointer-events:none}

@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/hub.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 <style>
 /* Home del hub: titular, y las herramientas como una única banda en la que Chroco se apoya. */
 body{min-height:100vh;display:flex;flex-direction:column}
@@ -60,7 +61,7 @@ a.tool:hover .go{color:var(--navy)}
 <header class="hub-top">
   <div class="wrap">
     <a class="hub-brand" href="./"><img src="assets/jakala-logo-full.png" alt="JAKALA" width="76" height="20"><span>Experts Iberia</span></a>
-    <div class="hub-langs" role="group" aria-label="Idioma / Language">
+    <div class="hub-langs" data-ind="pill" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="it">IT</button>
     </div>
   </div>
@@ -110,6 +111,7 @@ a.tool:hover .go{color:var(--navy)}
   </div>
 </footer>
 
+<script src="assets/js/motion.js"></script>
 <script>
 const I18N = {
  es:{ skip:"Ir al contenido", kicker:"Marketing Automation en Jakala", h1:"Elige tu herramienta. Nosotros te la contamos.",

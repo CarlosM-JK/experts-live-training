@@ -116,7 +116,17 @@
       const items = newsItems(); if(iNews >= items.length) iNews = 0;
       const ch = $("chips");
       ch.innerHTML = ["all","news","sf"].map((f,k) => `<button type="button" class="chip" data-f="${f}" aria-pressed="${f===fNews}">${T().filters[k]}</button>`).join("");
-      ch.querySelectorAll("button").forEach(b => b.onclick = () => { fNews = b.dataset.f; iNews = 0; renderNews(); });
+      ch.querySelectorAll("button").forEach(b => b.onclick = () => {
+        if(fNews === b.dataset.f) return;
+        fNews = b.dataset.f; iNews = 0;
+        ch.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
+        Motion.flip($("headlines"), "li[data-k]", () => renderStory(items0()));
+      });
+      renderStory(items);
+    }
+    const items0 = () => { const l = newsItems(); if(iNews >= l.length) iNews = 0; return l; };
+    /* dir: 1 al avanzar en la lista, -1 al volver; sin dir se redibuja también la lista */
+    function renderStory(items, dir){
       const it = items[iNews]; if(!it) return;
       const badge = it.kind==="sf" ? `<span class="badge">${esc(T().st[it.status]||it.status||"")}</span>` : `<span class="cat">${esc(T().cats[it.cat]||it.cat||"")}</span>`;
       const body = it.kind==="sf" ? `<p>${esc(tr(it.text))}</p>` : `<p class="why"><b>${T().why}.</b> ${esc(tr(it.why))}</p>`;
@@ -124,9 +134,14 @@
         <div class="txt"><div class="tags">${badge}<span class="src">${fmtDate(it.date)}, ${esc(it.source||"")}</span></div>
         <h3>${esc(tr(it.title))}</h3>${body}
         ${it.url?`<a class="more" href="${esc(it.url)}" target="_blank" rel="noopener">${T().readMore}</a>`:""}</div>`;
-      $("headlines").innerHTML = items.map((x,k) => `<li><button type="button" data-k="${k}" aria-current="${k===iNews}">
+      if(dir){
+        $("headlines").querySelectorAll("button").forEach(b => b.setAttribute("aria-current", +b.dataset.k===iNews));
+        [...$("story").children].forEach(c => Motion.slide(c, dir));
+        return;
+      }
+      $("headlines").innerHTML = items.map((x,k) => `<li data-k="${esc(x.url||tr(x.title))}"><button type="button" data-k="${k}" aria-current="${k===iNews}">
         <span class="src">${fmtDate(x.date)}</span><span class="h">${esc(tr(x.title))}</span></button></li>`).join("");
-      $("headlines").querySelectorAll("button").forEach(b => b.onclick = () => { iNews = +b.dataset.k; renderNews(); });
+      $("headlines").querySelectorAll("button").forEach(b => b.onclick = () => { const k = +b.dataset.k, d = Math.sign(k - iNews); if(d){ iNews = k; renderStory(items, d); } });
     }
 
     /* ---- Chroco: normal → dudando → normal → idea → contento ---- */
