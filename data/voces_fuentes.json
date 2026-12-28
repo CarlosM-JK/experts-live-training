@@ -1,0 +1,12 @@
+{
+ "_ayuda": "Expertos que sigue «Voces del sector». tool = salesforce | braze | adobe. canal = dirección RSS o Atom pública (en Medium: https://medium.com/feed/@usuario). perfil = página pública del autor.",
+ "fuentes": [
+  {
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "canal": "https://medium.com/feed/@marketingcloudtips",
+   "perfil": "https://medium.com/@marketingcloudtips"
+  }
+ ]
+}

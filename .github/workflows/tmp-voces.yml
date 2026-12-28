@@ -1,0 +1,8 @@
+name: tmp-voces
+on: {push: {branches: [tmp-voces]}}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/fetch_voces.py && cat data/voces_candidatas.json
