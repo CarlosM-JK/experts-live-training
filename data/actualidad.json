@@ -1,5 +1,5 @@
 {
- "_ayuda": "Actualidad Braze. Lo prepara Claude cada semana. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…).",
+ "_ayuda": "Actualidad Braze. Lo prepara Claude cada día. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…). voces = «Voces del sector»: date, autor, tool (salesforce | braze | adobe), source, url, title y why; se eligen de data/voces_candidatas.json.",
  "updated": "2026-12-24",
  "noticias": [
   {
@@ -190,6 +190,84 @@
     "en": "A strong argument in proposals for clients comparing Braze with traditional email tools.",
     "fr": "Un argument de poids face aux clients qui comparent Braze aux outils d'email classiques.",
     "it": "Un argomento forte nelle proposte a clienti che confrontano Braze con strumenti email tradizionali."
+   }
+  }
+ ],
+ "voces": [
+  {
+   "date": "2026-12-26",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/marketing-cloud-next-enhancing-email-design-with-custom-css-093dfda0bf19",
+   "title": {
+    "es": "CSS propio en los emails de Marketing Cloud Next, sin perder el editor visual",
+    "en": "Custom CSS in Marketing Cloud Next emails while keeping the visual editor",
+    "fr": "Du CSS personnalisé dans les e-mails Marketing Cloud Next, sans perdre l’éditeur visuel",
+    "it": "CSS personalizzato nelle email di Marketing Cloud Next, senza perdere l’editor visuale"
+   },
+   "why": {
+    "es": "Permite aplicar fuentes y estilos de marca y que el equipo de negocio siga editando por bloques. Útil al migrar plantillas desde Marketing Cloud Engagement.",
+    "en": "Brand fonts and styles can be applied while business teams keep editing by blocks. Useful when migrating templates from Marketing Cloud Engagement.",
+    "fr": "Permet d’appliquer polices et styles de marque tout en laissant les équipes métier éditer par blocs. Utile pour migrer des modèles depuis Marketing Cloud Engagement.",
+    "it": "Consente di applicare font e stili del brand lasciando che il team business modifichi a blocchi. Utile per migrare template da Marketing Cloud Engagement."
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/understanding-how-publication-lists-work-0b048cd9d638",
+   "title": {
+    "es": "Cómo funcionan las Publication Lists para gestionar bajas por tipo de email",
+    "en": "How Publication Lists handle unsubscribes by email type",
+    "fr": "Comment les Publication Lists gèrent les désabonnements par type d’e-mail",
+    "it": "Come funzionano le Publication Lists per gestire le disiscrizioni per tipo di email"
+   },
+   "why": {
+    "es": "Evita perder a un contacto para todo por darse de baja de una sola comunicación. Buen punto que revisar en auditorías de Marketing Cloud Engagement.",
+    "en": "Avoids losing a contact entirely when they opt out of a single communication. A good point to check in Marketing Cloud Engagement audits.",
+    "fr": "Évite de perdre totalement un contact qui se désabonne d’une seule communication. Un bon point à vérifier lors des audits Marketing Cloud Engagement.",
+    "it": "Evita di perdere del tutto un contatto che si disiscrive da una sola comunicazione. Un buon punto da verificare negli audit di Marketing Cloud Engagement."
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/salesforce-certified-aiforce-foundations-my-exam-experience-and-study-guide-48f394150caf",
+   "title": {
+    "es": "Guía de estudio para la nueva certificación AIforce Foundations",
+    "en": "Study guide for the new AIforce Foundations certification",
+    "fr": "Guide d’étude pour la nouvelle certification AIforce Foundations",
+    "it": "Guida allo studio per la nuova certificazione AIforce Foundations"
+   },
+   "why": {
+    "es": "Certificación disponible desde el 21 de diciembre. Sirve para planificar quién se la saca en el equipo y con qué materiales preparar el examen.",
+    "en": "Certification available since 21 December. Helps plan who on the team should take it and which materials to prepare with.",
+    "fr": "Certification disponible depuis le 21 décembre. Aide à planifier qui la passera dans l’équipe et avec quels supports se préparer.",
+    "it": "Certificazione disponibile dal 21 dicembre. Aiuta a pianificare chi nel team la conseguirà e con quali materiali prepararsi."
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/marketing-cloud-next-send-exclusions-using-the-global-exclusion-list-d42e4845b1e1",
+   "title": {
+    "es": "Lista global de exclusión de envíos en Marketing Cloud Next (Spring ’27)",
+    "en": "Global send exclusion list in Marketing Cloud Next (Spring ’27)",
+    "fr": "Liste globale d’exclusion des envois dans Marketing Cloud Next (Spring ’27)",
+    "it": "Lista globale di esclusione dagli invii in Marketing Cloud Next (Spring ’27)"
+   },
+   "why": {
+    "es": "Centraliza a quién no se debe escribir, sin configurarlo campaña a campaña. Comprobar que la release esté activa en el entorno del cliente antes de proponerla.",
+    "en": "Centralises who must not be contacted, without setting it up campaign by campaign. Check the release is live in the client’s org before proposing it.",
+    "fr": "Centralise les contacts à ne pas solliciter, sans configuration campagne par campagne. Vérifier que la release est active dans l’org du client avant de la proposer.",
+    "it": "Centralizza chi non va contattato, senza configurarlo campagna per campagna. Verificare che la release sia attiva nell’org del cliente prima di proporla."
    }
   }
  ],

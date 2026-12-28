@@ -54,6 +54,11 @@ jobs:
         continue-on-error: true   # si falla, se publica con las últimas releases buenas
         run: python scripts/fetch_releases.py
 
+      - name: Leer los blogs de «Voces del sector»
+        id: voces
+        continue-on-error: true   # si falla, se conservan las candidatas anteriores
+        run: python scripts/fetch_voces.py
+
       - name: Buscar imágenes oficiales de la actualidad
         continue-on-error: true   # si no encuentra imagen, la web pone una ilustración de marca
         run: python scripts/fetch_images.py
@@ -118,9 +123,9 @@ jobs:
       - name: Guardar datos nuevos en el repositorio
         if: github.event_name != 'push'
         run: |
-          git add -N data/releases.json data/salesforce_sessions.json 2>/dev/null || true
+          git add -N data/releases.json data/salesforce_sessions.json data/voces_candidatas.json 2>/dev/null || true
           for f in data/podcasts.json data/podcasts assets/podcasts; do [ -e "$f" ] && git add -N "$f"; done
-          if git diff --quiet -- data/sessions.json data/salesforce_sessions.json data/releases.json data/actualidad.json data/podcasts.json data/podcasts assets/podcasts; then
+          if git diff --quiet -- data/sessions.json data/salesforce_sessions.json data/releases.json data/actualidad.json data/voces_candidatas.json data/podcasts.json data/podcasts assets/podcasts; then
             echo "Sin cambios en sesiones, releases, actualidad ni pódcasts."
             exit 0
           fi
@@ -128,6 +133,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/sessions.json data/releases.json data/actualidad.json
           [ -e data/salesforce_sessions.json ] && git add data/salesforce_sessions.json
+          [ -e data/voces_candidatas.json ] && git add data/voces_candidatas.json
           for f in data/podcasts.json data/podcasts assets/podcasts; do [ -e "$f" ] && git add "$f"; done
           git commit -m "Actualizar sesiones, releases, actualidad y pódcasts"
           git push
@@ -183,7 +189,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Avisar si falló alguna descarga
-        if: steps.fetch.outcome == 'failure' || steps.fetch_sf.outcome == 'failure' || steps.releases.outcome == 'failure' || steps.podcast.outcome == 'failure' || steps.stats.outcome == 'failure'
+        if: steps.fetch.outcome == 'failure' || steps.fetch_sf.outcome == 'failure' || steps.releases.outcome == 'failure' || steps.voces.outcome == 'failure' || steps.podcast.outcome == 'failure' || steps.stats.outcome == 'failure'
         run: |
-          echo "La web se ha publicado, pero falló la descarga de sesiones (Braze o Salesforce) o de releases de Braze, o la generación del pódcast (audio, transcripción o capítulos), o el guardado de las estadísticas de visitas. Revisa los pasos 'Descargar ...' de esta ejecución." >&2
+          echo "La web se ha publicado, pero falló la descarga de sesiones (Braze o Salesforce) o de releases de Braze, la lectura de los blogs de Voces del sector, la generación del pódcast (audio, transcripción o capítulos), o el guardado de las estadísticas de visitas. Revisa los pasos 'Descargar ...' de esta ejecución." >&2
           exit 1

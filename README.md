@@ -25,6 +25,8 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `assets/` | Logos de Jakala, logos de las herramientas (`logos/`), las tres poses de Chroco, ilustraciones, estilos, scripts y tipografía. |
 | `data/sessions.json` | Sesiones de Braze Learning. Lo actualiza el robot. |
 | `data/releases.json` | Release notes de Braze desde 2026. Lo actualiza el robot. |
+| `data/voces_fuentes.json` | Expertos que sigue «Voces del sector» (nombre, herramienta y canal RSS). Se edita a mano para añadir o quitar a alguien. |
+| `data/voces_candidatas.json` | Artículos recientes de esos expertos. Lo escribe el robot (`scripts/fetch_voces.py`); de ahí elige la tarea diaria de Claude. |
 | `data/releases_notas.json` | Valoración del grupo por funcionalidad (casos de uso, si la tenemos, si pedirla, responsable). Se edita a mano. |
 | `data/actualidad.json` | Actualidad Braze: `noticias` (categoría, fuente, "por qué nos importa") y `salesforce` (fase, hitos y noticias con estado anunciado / rumoreado / disponible / análisis), en ES/EN/FR/IT. Lo prepara Claude cada semana. |
 | `scripts/fetch_images.py` | Cada día busca la imagen oficial de las noticias de braze.com y salesforce.com. Si no hay, la web pone una ilustración de marca. |
@@ -81,6 +83,7 @@ La web cuenta las visitas con [GoatCounter](https://www.goatcounter.com), en la 
 Las noticias viven en `data/actualidad.json`. Para cambiarlas, sustituye el archivo por la versión nueva (o edítalo con el lápiz en GitHub) y la web se republica sola.
 
 - `noticias`: `date` (AAAA-MM-DD), `cat` (`producto`, `mercado`, `eventos` o `corporativo`), `source` (nombre corto), `url`, `image` (déjalo vacío) y `title` / `why` en `es`, `en`, `fr` e `it`.
+- `voces`: «Voces del sector», artículos de expertos: `date`, `autor`, `tool` (`salesforce`, `braze` o `adobe`), `source`, `url`, `title` y `why`. Siempre resumen propio con enlace al original, nunca el texto copiado.
 - `salesforce.items`: igual, con `status` (`anunciado`, `rumoreado`, `disponible` o `analisis`) y `text` en lugar de `why`.
 - `salesforce.hitos`: pasos de la operación con `state` (`done`, `next` o `todo`).
 - Imágenes: solo se usan las oficiales de braze.com y salesforce.com, que busca el robot. Nunca subas fotos de medios.

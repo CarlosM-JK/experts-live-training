@@ -12,8 +12,27 @@
 <link rel="stylesheet" href="../../assets/css/hub.css">
 <link rel="stylesheet" href="../../assets/css/motion.css">
 <style>
-/* Actualidad Braze: noticias seleccionadas cada semana + panel fijo de seguimiento Braze + Salesforce.
+/* Actualidad Braze: noticias seleccionadas cada día + panel fijo de seguimiento Braze + Salesforce.
    Datos de data/actualidad.json. */
+/* Voces del sector: artículos y posts de expertos; dos a la vista y el resto se despliega */
+.voces{border-bottom:1px solid var(--rule)}
+.voces .wrap{padding-top:var(--s6);padding-bottom:var(--s5)}
+.voces-head{display:flex;align-items:baseline;gap:var(--s1) var(--s5);flex-wrap:wrap;padding-bottom:var(--s4);border-bottom:2px solid var(--navy)}
+.voces-head h2{font-size:var(--fs-2xl);font-stretch:var(--wide);letter-spacing:-.02em}
+.voces-head p{font-size:var(--fs-s);color:var(--text-2)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7)}
+.voz{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
+.voz .who{width:44px;height:50px;display:grid;place-items:center;background:var(--navy);color:var(--paper);font-size:var(--fs-s);font-weight:700;font-stretch:var(--narrow)}
+.voz .meta{display:flex;gap:2px var(--s3);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--text-3)}
+.voz .meta b{color:var(--navy)}
+.voz .meta .tool{font-weight:700;color:var(--signal)}
+.voz h3{margin-top:var(--s1);font-size:var(--fs-l);line-height:1.25;letter-spacing:-.005em}
+.voz p{margin-top:var(--s2);font-size:var(--fs-s);line-height:1.55;color:var(--text-2)}
+.voz p b{color:var(--navy)}
+.voz .go{display:inline-block;margin-top:var(--s3);font-size:var(--fs-s);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.vmore{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s4);padding:var(--s2) 0;border:0;background:none;color:var(--signal);font:700 var(--fs-s) var(--font);cursor:pointer}
+.vmore:hover{color:var(--navy)}
+@media (max-width:760px){.vgrid{grid-template-columns:1fr}}
 .body{padding-top:var(--s7);padding-bottom:var(--s9);display:flex;flex-wrap:wrap;gap:var(--s7);align-items:flex-start}
 .feedw{flex:999 1 640px;min-width:0}
 .filters{display:flex;gap:var(--s2);flex-wrap:wrap;padding-bottom:var(--s5);border-bottom:2px solid var(--navy)}
@@ -86,6 +105,15 @@
   </div>
 </section>
 
+<section class="voces" id="voces" aria-labelledby="vocesT" hidden>
+  <div class="wrap">
+    <div class="voces-head"><h2 id="vocesT" data-t="voices"></h2><p data-t="voicesD"></p></div>
+    <div class="vgrid" id="vTop"></div>
+    <div class="fold" id="vFold"><div class="fold-in"><div class="vgrid" id="vRest"></div></div></div>
+    <button type="button" class="vmore" id="vMore" aria-expanded="false" aria-controls="vFold"><span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg></button>
+  </div>
+</section>
+
 <div class="wrap body">
   <div class="feedw">
     <div class="filters" data-ind="pill" id="filters" role="group" data-t-aria="filtersLabel"></div>
@@ -107,34 +135,38 @@
 let DATA = /*__ACTUALIDAD__*/null;
 
 const I18N = {
- es:{ locale:"es-ES", home:"Inicio", skip:"Ir al contenido", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", filtersLabel:"Filtrar por categoría",
-  title:"Actualidad Braze", lead:"Lo más relevante alrededor de Braze, seleccionado y explicado cada semana por Braze Experts Iberia. A la derecha, el seguimiento de la compra por Salesforce.",
+ es:{ voices:"Voces del sector", voicesD:"Lo que publican los expertos que seguimos, con enlace al original.", vMore:n=>n===1?"Ver 1 más":`Ver ${n} más`, vLess:"Ver menos",
+  locale:"es-ES", home:"Inicio", skip:"Ir al contenido", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", filtersLabel:"Filtrar por categoría",
+  title:"Actualidad Braze", lead:"Lo más relevante alrededor de Braze, seleccionado y explicado cada día por Braze Experts Iberia. A la derecha, el seguimiento de la compra por Salesforce.",
   all:"Todas", why:"Por qué nos importa", read:s=>`Leer en ${s} ↗`, track:"Seguimiento", sfTitle:"Braze + Salesforce",
   cats:{producto:"Producto",mercado:"Mercado",eventos:"Eventos",corporativo:"Corporativo",casos:"Casos de cliente",salesforce:"Braze + Salesforce"},
   st:{anunciado:"Anunciado",rumoreado:"Rumoreado",disponible:"Disponible",analisis:"Análisis"},
-  noData:"Todavía no hay noticias. Llegarán con la próxima selección semanal.",
-  src:d=>`Selección semanal de Braze Experts Iberia · Actualizado el ${d}` },
- en:{ locale:"en-GB", home:"Home", skip:"Skip to content", nav1:"Training", nav2:"Product", nav3:"News", filtersLabel:"Filter by category",
-  title:"Braze news", lead:"The most relevant news around Braze, selected and explained every week by Braze Experts Iberia. On the right, tracking of the Salesforce acquisition.",
+  noData:"Todavía no hay noticias. Llegarán con la próxima selección.",
+  src:d=>`Selección diaria de Braze Experts Iberia · Actualizado el ${d}` },
+ en:{ voices:"Voices from the field", voicesD:"What the experts we follow are publishing, with a link to the original.", vMore:n=>`Show ${n} more`, vLess:"Show fewer",
+  locale:"en-GB", home:"Home", skip:"Skip to content", nav1:"Training", nav2:"Product", nav3:"News", filtersLabel:"Filter by category",
+  title:"Braze news", lead:"The most relevant news around Braze, selected and explained every day by Braze Experts Iberia. On the right, tracking of the Salesforce acquisition.",
   all:"All", why:"Why it matters", read:s=>`Read on ${s} ↗`, track:"Tracking", sfTitle:"Braze + Salesforce",
   cats:{producto:"Product",mercado:"Market",eventos:"Events",corporativo:"Corporate",casos:"Customer stories",salesforce:"Braze + Salesforce"},
   st:{anunciado:"Announced",rumoreado:"Rumoured",disponible:"Available",analisis:"Analysis"},
-  noData:"No news yet. It will arrive with the next weekly selection.",
-  src:d=>`Weekly selection by Braze Experts Iberia · Updated on ${d}` },
- fr:{ locale:"fr-FR", home:"Accueil", skip:"Aller au contenu", nav1:"Formation", nav2:"Produit", nav3:"Actualités", filtersLabel:"Filtrer par catégorie",
-  title:"Actualités Braze", lead:"L'essentiel de l'actualité autour de Braze, sélectionné et expliqué chaque semaine par Braze Experts Iberia. À droite, le suivi du rachat par Salesforce.",
+  noData:"No news yet. It will arrive with the next selection.",
+  src:d=>`Daily selection by Braze Experts Iberia · Updated on ${d}` },
+ fr:{ voices:"Les voix du secteur", voicesD:"Ce que publient les experts que nous suivons, avec un lien vers l’original.", vMore:n=>`Voir ${n} de plus`, vLess:"Voir moins",
+  locale:"fr-FR", home:"Accueil", skip:"Aller au contenu", nav1:"Formation", nav2:"Produit", nav3:"Actualités", filtersLabel:"Filtrer par catégorie",
+  title:"Actualités Braze", lead:"L'essentiel de l'actualité autour de Braze, sélectionné et expliqué chaque jour par Braze Experts Iberia. À droite, le suivi du rachat par Salesforce.",
   all:"Toutes", why:"Pourquoi c'est important", read:s=>`Lire sur ${s} ↗`, track:"Suivi", sfTitle:"Braze + Salesforce",
   cats:{producto:"Produit",mercado:"Marché",eventos:"Événements",corporativo:"Entreprise",casos:"Cas clients",salesforce:"Braze + Salesforce"},
   st:{anunciado:"Annoncé",rumoreado:"Rumeur",disponible:"Disponible",analisis:"Analyse"},
-  noData:"Pas encore d'actualités. Elles arriveront avec la prochaine sélection hebdomadaire.",
-  src:d=>`Sélection hebdomadaire de Braze Experts Iberia · Mis à jour le ${d}` },
- it:{ locale:"it-IT", home:"Home", skip:"Vai al contenuto", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", filtersLabel:"Filtra per categoria",
-  title:"Attualità Braze", lead:"Le notizie più rilevanti su Braze, selezionate e spiegate ogni settimana da Braze Experts Iberia. A destra, il monitoraggio dell'acquisizione da parte di Salesforce.",
+  noData:"Pas encore d'actualités. Elles arriveront avec la prochaine sélection.",
+  src:d=>`Sélection quotidienne de Braze Experts Iberia · Mis à jour le ${d}` },
+ it:{ voices:"Voci del settore", voicesD:"Cosa pubblicano gli esperti che seguiamo, con link all’originale.", vMore:n=>n===1?"Mostra un altro":`Mostra altri ${n}`, vLess:"Mostra meno",
+  locale:"it-IT", home:"Home", skip:"Vai al contenuto", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", filtersLabel:"Filtra per categoria",
+  title:"Attualità Braze", lead:"Le notizie più rilevanti su Braze, selezionate e spiegate ogni giorno da Braze Experts Iberia. A destra, il monitoraggio dell'acquisizione da parte di Salesforce.",
   all:"Tutte", why:"Perché ci interessa", read:s=>`Leggi su ${s} ↗`, track:"Monitoraggio", sfTitle:"Braze + Salesforce",
   cats:{producto:"Prodotto",mercado:"Mercato",eventos:"Eventi",corporativo:"Azienda",casos:"Casi cliente",salesforce:"Braze + Salesforce"},
   st:{anunciado:"Annunciato",rumoreado:"Indiscrezione",disponible:"Disponibile",analisis:"Analisi"},
-  noData:"Ancora nessuna notizia. Arriverà con la prossima selezione settimanale.",
-  src:d=>`Selezione settimanale di Braze Experts Iberia · Aggiornato il ${d}` }
+  noData:"Ancora nessuna notizia. Arriverà con la prossima selezione.",
+  src:d=>`Selezione quotidiana di Braze Experts Iberia · Aggiornato il ${d}` }
 };
 let LANG="es";
 try { const s=localStorage.getItem("blt-lang"); if(I18N[s]) LANG=s; else { const n=(navigator.language||"").slice(0,2); if(I18N[n]) LANG=n; } } catch(e) {}
@@ -185,6 +217,22 @@ function renderFeed(){
         ${it.url?`<a class="go" href="${esc(it.url)}" target="_blank" rel="noopener">${T().read(esc(it.source||"la fuente"))}</a>`:""}
       </div></article>`).join("");
 }
+const TOOLS={salesforce:"Salesforce",braze:"Braze",adobe:"Adobe"};
+const initials=n=>String(n||"").split(/\s+/).map(x=>x[0]||"").slice(0,2).join("").toUpperCase();
+function renderVoices(){
+  const list=((DATA&&DATA.voces)||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")), box=document.getElementById("voces");
+  box.hidden=!list.length; if(!list.length) return;
+  const row=v=>`<article class="voz"><span class="who hex" aria-hidden="true">${esc(initials(v.autor))}</span><div>
+      <div class="meta"><b>${esc(v.autor)}</b><span class="tool">${esc(TOOLS[v.tool]||v.tool)}</span><span>${fmt(v.date)}</span></div>
+      <h3>${esc(tr(v.title))}</h3><p><b>${T().why}.</b> ${esc(tr(v.why))}</p>
+      <a class="go" href="${esc(v.url)}" target="_blank" rel="noopener">${T().read(esc(v.source))}</a></div></article>`;
+  document.getElementById("vTop").innerHTML=list.slice(0,2).map(row).join("");
+  document.getElementById("vRest").innerHTML=list.slice(2).map(row).join("");
+  const b=document.getElementById("vMore"), fold=document.getElementById("vFold"), n=list.length-2;
+  const label=()=>{ b.firstElementChild.textContent=fold.classList.contains("open")?T().vLess:T().vMore(n); };
+  b.hidden=n<1; label();
+  b.onclick=()=>{ const open=fold.classList.toggle("open"); b.setAttribute("aria-expanded",open); label(); Motion.morph(b.querySelector("path"),open?"M6 15L12 9L18 15":"M6 9L12 15L18 9"); };
+}
 function renderSide(){
   const sf=(DATA&&DATA.salesforce)||{}, el=document.getElementById("side");
   if(!DATA||(!(sf.hitos||[]).length&&!(sf.items||[]).length)){ el.hidden=true; return; }
@@ -199,7 +247,7 @@ function renderAll(){
   document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label",T()[el.dataset.tAria]));
   document.querySelectorAll(".hub-langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   document.getElementById("src").textContent=DATA&&DATA.updated?T().src(fmt(DATA.updated)):"";
-  renderFilters(); renderFeed(); renderSide();
+  renderVoices(); renderFilters(); renderFeed(); renderSide();
 }
 document.querySelectorAll(".hub-langs button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem("blt-lang",LANG);}catch(e){}renderAll();});
 renderAll();

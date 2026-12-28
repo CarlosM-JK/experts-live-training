@@ -52,7 +52,7 @@ Son una norma del hub: se aplican a todo lo que ya existe y a todo lo nuevo. El 
 | Pulsación (*button press*) | El botón se encoge unos píxeles y vuelve con rebote | Automática en `button` y `.btn` | Toda la web |
 | Indicador deslizante (*tab indicator*) | El resaltado viaja a la opción elegida | `data-ind="pill"`, `"line"` o `"row"` en el contenedor; la opción activa lleva `aria-pressed`, `aria-selected` o `aria-current` | Idioma, pestañas, Lista/Mes, filtros de una sola opción, titulares |
 | Cifras que cuentan (*number counter*) | La cifra va de su valor anterior al nuevo | `Motion.stats` y `Motion.count` | Cabeceras, resultados de filtros y buscador |
-| Tarjeta que crece (*expanding cards*) | Se abre desde su sitio, sin mover su cabecera | `.fold > .fold-in` y la clase `open` | Lanzamientos de Releases |
+| Tarjeta que crece (*expanding cards*) | Se abre desde su sitio, sin mover su cabecera | `.fold > .fold-in` y la clase `open` | Lanzamientos de Releases, «Voces del sector» |
 | Luz bajo el ratón (*mouse spotlight*) | Ilumina el punto exacto del cursor | Selectores en `motion.css` y `SPOT` en `motion.js` | Malla de las portadas, herramientas, filas de sesiones y releases |
 | Icono que se transforma (*icon morphing*) | Un trazo se convierte en otro | `Motion.morph`; los dos trazos necesitan los mismos comandos y el mismo número de puntos | Lupa y cruz del buscador, flecha de Releases |
 | Botón que se expande (*expanding buttons*) | El texto aparece solo cuando hace falta | `.btn.peek`, siempre con `aria-label`; en táctil el texto se ve siempre | «Ver sesión», buscador de Releases |
