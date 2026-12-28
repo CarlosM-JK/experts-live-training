@@ -102,7 +102,7 @@
    "status": "parcial",
    "source": "Salesforce",
    "url": "https://www.salesforce.com/news/stories/expanded-marketing-cloud-portfolio-ai-era/",
-   "image": "",
+   "image": "https://www.salesforce.com/news/wp-content/uploads/sites/3/2026/12/Marketing-Cloud.png",
    "title": {
     "es": "Salesforce renueva Marketing Cloud con un agente de campañas y presencia en ChatGPT",
     "en": "Salesforce refreshes Marketing Cloud with a campaign agent and a presence in ChatGPT",
@@ -145,7 +145,7 @@
    "status": "anunciado",
    "source": "Salesforce",
    "url": "https://www.salesforce.com/news/stories/aiforce-ecosystem-announcement/",
-   "image": "",
+   "image": "https://www.salesforce.com/news/wp-content/uploads/sites/3/2026/12/AIforce_Blog_B_1200x627.png",
    "title": {
     "es": "AIforce abre los datos y procesos de Salesforce a otras aplicaciones de IA",
     "en": "AIforce opens Salesforce data and processes to other AI applications",
@@ -166,7 +166,7 @@
    "status": "",
    "source": "Salesforce",
    "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
-   "image": "",
+   "image": "https://www.salesforce.com/news/wp-content/uploads/sites/3/2026/12/824_1126_T26_Cyber-Week-Results_a_v1_112326.jpg",
    "title": {
     "es": "La IA influyó en más del 20 % de las ventas online de la Cyber Week",
     "en": "AI influenced over 20% of Cyber Week online sales",
@@ -187,7 +187,7 @@
    "status": "",
    "source": "Salesforce",
    "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/",
-   "image": "",
+   "image": "https://www.salesforce.com/news/wp-content/uploads/sites/3/2026/12/FY27Q3-newsroom-1250x650-1.png",
    "title": {
     "es": "Data 360 multiplica por más de cinco los registros que recibe en un año",
     "en": "Data 360 takes in over five times more records than a year ago",
