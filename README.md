@@ -8,7 +8,7 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 - **Salesforce · Sesiones** (`salesforce/sesiones/index.html`): próximos webinars de Salesforce (webs global, Europa y España) en hora de Madrid, por área y producto, marcando los de horario ES.
 - **Actualidad** (`braze/actualidad/index.html`): noticias sobre Braze seleccionadas cada semana, con filtros por categoría, y el seguimiento de la compra por Salesforce.
 - **Sesiones** (`braze/sesiones/index.html`): calendario de las sesiones en directo de [Braze Learning](https://learning.braze.com/calendar) en hora de Madrid.
-- **Releases** (`braze/releases/index.html`): lanzamientos de Braze desde 2026 en una cronología con índice por meses; cada lanzamiento se despliega y muestra sus novedades en pestañas por sección, con la valoración del grupo. La portada muestra los cuatro últimos.
+- **Releases** (`braze/releases/index.html`): lanzamientos de Braze desde 2026 en una cronología con índice por meses; cada lanzamiento se despliega y muestra sus novedades en pestañas por sección, con la valoración del grupo. La portada muestra los cuatro últimos. Tiene un buscador desplegable (icono de lupa) que busca en todos los lanzamientos a la vez; como las fichas están en inglés, la lista `ALIAS` de la propia página traduce los términos habituales en español, francés e italiano.
 
 ## Cómo funciona
 

@@ -75,6 +75,24 @@
 .pod .chap button[aria-current="true"]{background:var(--paper);color:var(--navy);border-color:var(--paper)}
 .pod .chap button[aria-current="true"] .ts{color:var(--signal)}
 .pod .chap button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+/* Buscador desplegable: un icono que se abre en campo de texto (solo en esta página) */
+.find{display:flex;align-items:center;width:44px;height:44px;margin-top:var(--s5);border:1px solid var(--navy);border-radius:var(--pill);background:var(--paper);overflow:hidden;transition:width .32s var(--ease),border-color .15s}
+.find:hover{border-color:var(--signal)}
+.find.open{width:min(420px,100%);border-color:var(--signal)}
+.find:focus-within{outline:2px solid var(--signal);outline-offset:3px}
+.find button{flex:none;width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--navy);cursor:pointer}
+.find button:hover{color:var(--signal)}
+.find button:focus-visible,.find input:focus-visible{outline:none}
+.find input{flex:1;min-width:0;height:42px;padding:0;border:0;background:none;color:var(--text);font:500 var(--fs-m) var(--font);appearance:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+.find input::placeholder{color:var(--text-3);opacity:1}
+.find input::-webkit-search-cancel-button{display:none}
+.find.open input{visibility:visible;opacity:1;transition:opacity .2s}
+.found{margin:0 0 var(--s4);font-size:var(--fs-s);font-weight:600;color:var(--text-2)}
+.found:empty{display:none}
+.rel-btn.static{cursor:default}
+.rel-btn.static:hover b{color:var(--navy)}
+.item .sec{font-size:var(--fs-xs);font-weight:600;color:var(--text-3)}
+.item mark{background:#d5deff;color:inherit;padding:0 1px}
 @media (max-width:900px){.index{position:static;max-width:none;flex-direction:row;flex-wrap:wrap;gap:var(--s1)}.index .yr{width:100%}.index a{margin-left:0;border:1px solid var(--rule);border-radius:var(--pill);padding:var(--s1) var(--s3)}.index a[aria-current="true"]{border-color:var(--navy)}}
 @media (max-width:640px){.tlw{padding-left:28px}.tlw::before{left:5px}.rel .node{left:-28px;width:14px;height:16px;top:30px}.rel-btn .when b{font-size:var(--fs-xl)}}
 </style>
@@ -103,6 +121,11 @@
     <div>
       <h1 data-t="title"></h1>
       <p data-t="lead"></p>
+      <form class="find" id="find" role="search">
+        <button type="button" id="findBtn" aria-expanded="false" aria-controls="q"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" id="findClear" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+      </form>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -110,7 +133,7 @@
 
 <div class="wrap body">
   <nav class="index" id="index" data-t-aria="indexLabel"></nav>
-  <div class="tlw" id="timeline"></div>
+  <div class="tlw"><p class="found" id="found" role="status"></p><div id="timeline"></div></div>
 </div>
 </main>
 
@@ -127,31 +150,35 @@ let NOTES = /*__RELNOTES__*/null;
 let PODS = /*__PODCASTS__*/null;
 
 const I18N = {
- es:{ chapH:"Capítulos", chap:{intro:"Introducción",datos:"Datos y reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orquestación",canales:"Canales",partners:"Partners e integraciones",sdk:"SDK",cierre:"Cierre y reflexión"}, locale:"es-ES", home:"Inicio", skip:"Ir al contenido", pod:"Pódcast", podT:"Resumen en audio de esta release (generado con NotebookLM)", podTag:"Pódcast", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", indexLabel:"Índice de lanzamientos",
+ es:{ find:"Buscar en las releases", findEx:"Ej.: WhatsApp, carrusel", findClear:"Borrar búsqueda", found:(n,m)=>`${n} ${n===1?"resultado":"resultados"} en ${m} ${m===1?"lanzamiento":"lanzamientos"}`, none:q=>`No hay novedades que coincidan con «${q}». Las fichas están en inglés: prueba con el término en ese idioma.`,
+  chapH:"Capítulos", chap:{intro:"Introducción",datos:"Datos y reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orquestación",canales:"Canales",partners:"Partners e integraciones",sdk:"SDK",cierre:"Cierre y reflexión"}, locale:"es-ES", home:"Inicio", skip:"Ir al contenido", pod:"Pódcast", podT:"Resumen en audio de esta release (generado con NotebookLM)", podTag:"Pódcast", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", indexLabel:"Índice de lanzamientos",
   title:"Releases de Braze", lead:"Lanzamientos de producto publicados por Braze desde 2026. Despliega cada uno para ver sus novedades.",
-  stR:"lanzamientos", stI:"funcionalidades", news:n=>`${n} novedades`, inGA:n=>`${n} en GA`, latest:"Último",
+  stR:"lanzamientos", stI:"funcionalidades", news:n=>`${n} ${n===1?"novedad":"novedades"}`, inGA:n=>`${n} en GA`, latest:"Último",
   labels:{ga:"GA",beta:"Beta",early:"Early access",none:"Sin etiqueta"},
   viewBraze:"Ver en Braze Docs ↗", doc:"Documentación ↗", inSection:(s,n)=>`${s}: ${n} ${n===1?"novedad":"novedades"}`,
   pending:"Pendiente de valorar por el grupo", evUse:"Casos de uso", evInst:"¿La tenemos?", evAsk:"¿Pedirla?", evOwner:"Responsable", evNote:"Comentario", guide:"Guía del grupo · SharePoint ↗", guideTag:"Guía", guideTip:"Documento del grupo en SharePoint (requiere cuenta de Jakala)",
   yes:"Sí", no:"No", unknown:"Por confirmar", noData:"Todavía no hay datos de releases. Se cargarán en la próxima actualización automática.",
   src:d=>`Fuente: release notes oficiales de Braze · Actualizado el ${d}` },
- en:{ chapH:"Chapters", chap:{intro:"Introduction",datos:"Data & reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestration",canales:"Channels",partners:"Partners & integrations",sdk:"SDK",cierre:"Wrap-up"}, locale:"en-GB", home:"Home", skip:"Skip to content", pod:"Podcast", podT:"Audio summary of this release (generated with NotebookLM, in Spanish)", podTag:"Podcast", nav1:"Training", nav2:"Product", nav3:"News", indexLabel:"Release index",
+ en:{ find:"Search releases", findEx:"E.g. WhatsApp, carousel", findClear:"Clear search", found:(n,m)=>`${n} ${n===1?"result":"results"} in ${m} ${m===1?"release":"releases"}`, none:q=>`No updates match “${q}”. Try another term.`,
+  chapH:"Chapters", chap:{intro:"Introduction",datos:"Data & reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestration",canales:"Channels",partners:"Partners & integrations",sdk:"SDK",cierre:"Wrap-up"}, locale:"en-GB", home:"Home", skip:"Skip to content", pod:"Podcast", podT:"Audio summary of this release (generated with NotebookLM, in Spanish)", podTag:"Podcast", nav1:"Training", nav2:"Product", nav3:"News", indexLabel:"Release index",
   title:"Braze releases", lead:"Product releases published by Braze since 2026. Expand each one to see what's new.",
-  stR:"releases", stI:"features", news:n=>`${n} updates`, inGA:n=>`${n} in GA`, latest:"Latest",
+  stR:"releases", stI:"features", news:n=>`${n} ${n===1?"update":"updates"}`, inGA:n=>`${n} in GA`, latest:"Latest",
   labels:{ga:"GA",beta:"Beta",early:"Early access",none:"No label"},
   viewBraze:"View on Braze Docs ↗", doc:"Documentation ↗", inSection:(s,n)=>`${s}: ${n} ${n===1?"update":"updates"}`,
   pending:"Pending group assessment", evUse:"Use cases", evInst:"Do we have it?", evAsk:"Request it?", evOwner:"Owner", evNote:"Comment", guide:"Team guide · SharePoint ↗", guideTag:"Guide", guideTip:"Team document on SharePoint (Jakala account required)",
   yes:"Yes", no:"No", unknown:"To be confirmed", noData:"No release data yet. It will load on the next automatic update.",
   src:d=>`Source: official Braze release notes · Updated on ${d}` },
- fr:{ chapH:"Chapitres", chap:{intro:"Introduction",datos:"Données et reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestration",canales:"Canaux",partners:"Partenaires et intégrations",sdk:"SDK",cierre:"Conclusion"}, locale:"fr-FR", home:"Accueil", skip:"Aller au contenu", pod:"Podcast", podT:"Résumé audio de cette release (généré avec NotebookLM, en espagnol)", podTag:"Podcast", nav1:"Formation", nav2:"Produit", nav3:"Actualités", indexLabel:"Index des releases",
+ fr:{ find:"Rechercher dans les releases", findEx:"Ex. : WhatsApp, carrousel", findClear:"Effacer la recherche", found:(n,m)=>`${n} ${n===1?"résultat":"résultats"} dans ${m} ${m===1?"lancement":"lancements"}`, none:q=>`Aucune nouveauté ne correspond à « ${q} ». Les fiches sont en anglais : essayez le terme dans cette langue.`,
+  chapH:"Chapitres", chap:{intro:"Introduction",datos:"Données et reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestration",canales:"Canaux",partners:"Partenaires et intégrations",sdk:"SDK",cierre:"Conclusion"}, locale:"fr-FR", home:"Accueil", skip:"Aller au contenu", pod:"Podcast", podT:"Résumé audio de cette release (généré avec NotebookLM, en espagnol)", podTag:"Podcast", nav1:"Formation", nav2:"Produit", nav3:"Actualités", indexLabel:"Index des releases",
   title:"Releases Braze", lead:"Les lancements produit publiés par Braze depuis 2026. Dépliez-en un pour voir ses nouveautés.",
-  stR:"lancements", stI:"fonctionnalités", news:n=>`${n} nouveautés`, inGA:n=>`${n} en GA`, latest:"Dernier",
+  stR:"lancements", stI:"fonctionnalités", news:n=>`${n} ${n===1?"nouveauté":"nouveautés"}`, inGA:n=>`${n} en GA`, latest:"Dernier",
   labels:{ga:"GA",beta:"Bêta",early:"Early access",none:"Sans étiquette"},
   viewBraze:"Voir sur Braze Docs ↗", doc:"Documentation ↗", inSection:(s,n)=>`${s} : ${n} nouveauté${n===1?"":"s"}`,
   pending:"Évaluation du groupe en attente", evUse:"Cas d'usage", evInst:"L'avons-nous ?", evAsk:"La demander ?", evOwner:"Responsable", evNote:"Commentaire", guide:"Guide du groupe · SharePoint ↗", guideTag:"Guide", guideTip:"Document du groupe sur SharePoint (compte Jakala requis)",
   yes:"Oui", no:"Non", unknown:"À confirmer", noData:"Pas encore de données. Elles arriveront à la prochaine mise à jour automatique.",
   src:d=>`Source : release notes officielles de Braze · Mis à jour le ${d}` },
- it:{ chapH:"Capitoli", chap:{intro:"Introduzione",datos:"Dati e reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestrazione",canales:"Canali",partners:"Partner e integrazioni",sdk:"SDK",cierre:"Chiusura"}, locale:"it-IT", home:"Home", skip:"Vai al contenuto", pod:"Podcast", podT:"Riepilogo audio di questa release (generato con NotebookLM, in spagnolo)", podTag:"Podcast", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", indexLabel:"Indice delle release",
+ it:{ find:"Cerca nelle release", findEx:"Es.: WhatsApp, carosello", findClear:"Cancella ricerca", found:(n,m)=>`${n} ${n===1?"risultato":"risultati"} in ${m} release`, none:q=>`Nessuna novità corrisponde a «${q}». Le schede sono in inglese: prova il termine in quella lingua.`,
+  chapH:"Capitoli", chap:{intro:"Introduzione",datos:"Dati e reporting",ia:"BrazeAI",shopify:"Shopify",orquestacion:"Orchestrazione",canales:"Canali",partners:"Partner e integrazioni",sdk:"SDK",cierre:"Chiusura"}, locale:"it-IT", home:"Home", skip:"Vai al contenuto", pod:"Podcast", podT:"Riepilogo audio di questa release (generato con NotebookLM, in spagnolo)", podTag:"Podcast", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", indexLabel:"Indice delle release",
   title:"Release di Braze", lead:"Le release di prodotto pubblicate da Braze dal 2026. Espandine una per vedere le novità.",
   stR:"release", stI:"funzionalità", news:n=>`${n} novità`, inGA:n=>`${n} in GA`, latest:"Ultima",
   labels:{ga:"GA",beta:"Beta",early:"Early access",none:"Senza etichetta"},
@@ -171,7 +198,39 @@ const REL=()=>(DATA&&DATA.releases)||[];
 const lab=it=>it.label||"none";
 const CHEV='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#040066" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
-const state={open:new Set(), tab:{}};
+const state={open:new Set(), tab:{}, q:""};
+
+/* ---------- Buscador ----------
+   Cada palabra debe aparecer (desde el inicio de palabra) en título, resumen, sección, etiqueta o valoración.
+   Las fichas de Braze están en inglés: ALIAS traduce los términos habituales en ES/FR/IT. */
+const ALIAS={carrusel:"carousel",carrousel:"carousel",carosello:"carousel",correo:"email",courriel:"email",electronico:"email",catalogo:"catalog",catalogue:"catalog",segmento:"segment",segmentacion:"segment",segmentazione:"segment",plantilla:"template",modele:"template",modello:"template",encuesta:"survey",enquete:"survey",sondaggio:"survey",campana:"campaign",campagne:"campaign",campagna:"campaign",informe:"report",rapport:"report",datos:"data",donnees:"data",dati:"data",agente:"agent",tarjeta:"card",carte:"card",contenido:"content",contenu:"content",contenuto:"content",producto:"product",produit:"product",prodotto:"product",pedido:"order",commande:"order",ordine:"order",carrito:"cart",panier:"cart",carrello:"cart",mensaje:"messag",messaggio:"messag",usuario:"user",utilisateur:"user",utente:"user",evento:"event",evenement:"event",idioma:"language",langue:"language",lingua:"language",traduccion:"translation",traduction:"translation",traduzione:"translation",imagen:"image",immagine:"image",boton:"button",bouton:"button",pulsante:"button",panel:"dashboard",permiso:"permission",permesso:"permission",integracion:"integration",integrazione:"integration",personalizacion:"personaliz",personnalisation:"personaliz",personalizzazione:"personaliz",recomendacion:"recommend",recommandation:"recommend",raccomandazione:"recommend",audiencia:"audience",pubblico:"audience",ia:"ai"};
+const STOP=/^(de|del|la|el|los|las|en|y|para|con|un|una|the|of|in|and|for|to|du|des|le|les|et|pour|di|il|per|e|a)$/;
+const fold=s=>String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function terms(){
+  const all=fold(state.q).split(/[^\p{L}\p{N}]+/u).filter(Boolean), t=all.filter(w=>!STOP.test(w));
+  return (t.length?t:all).map(w=>{
+    const one=w.replace(/e?s$/,""), alt=new Set([w]);
+    Object.keys(ALIAS).forEach(k=>{ if(k===w||(w.length>=5&&k.startsWith(w))||(one.length>=4&&(k===one||k===w.slice(0,-1)))) alt.add(ALIAS[k]); });
+    return [...alt];
+  });
+}
+const camel=s=>String(s||"").replace(/([a-z])([A-Z])/g,"$1 $2");
+function haystack(r,it){
+  const n=noteOf(r,it)||{}, s=[it.title,it.summary,it.section,I18N.en.labels[lab(it)],n.casos_uso,n.responsable,n.comentario].filter(Boolean).join(" \n ");
+  return fold(s+" \n "+camel(s));
+}
+const wordRx=alts=>new RegExp("(?<![\\p{L}\\p{N}])(?:"+alts.map(rx).join("|")+")","u");
+const searching=()=>terms().length>0;
+function results(){
+  const res=terms().map(wordRx);
+  return REL().map(r=>({r,its:r.items.filter(it=>{const h=haystack(r,it); return res.every(x=>x.test(h));})})).filter(x=>x.its.length);
+}
+function hl(s){
+  if(!searching()) return esc(s);
+  const re=new RegExp("((?:(?<![\\p{L}\\p{N}])|(?<=[a-z])(?=[A-Z]))(?:"+terms().flat().sort((a,b)=>b.length-a.length).map(rx).map(w=>w.replace(/[a-z]/g,c=>`[${c}${c.toUpperCase()}]`)).join("|")+"))","u");
+  return String(s==null?"":s).split(new RegExp(re.source,"gu")).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join("");
+}
 
 function sectionsOf(r){
   const m=new Map(); r.items.forEach(it=>m.set(it.section,(m.get(it.section)||0)+1));
@@ -212,10 +271,22 @@ function evalBlock(r,it){
 }
 
 function renderIndex(){
-  const byYear=new Map(); REL().forEach(r=>{const y=r.date.slice(0,4); if(!byYear.has(y)) byYear.set(y,[]); byYear.get(y).push(r);});
-  let h=""; for(const [y,rs] of byYear){ h+=`<span class="yr">${y}</span>`+rs.map(r=>`<a href="#${r.date}" data-d="${r.date}" aria-current="${state.open.has(r.date)}"><span>${monthName(r.date)} ${dt(r.date).getUTCDate()}</span><span>${r.items.length}</span></a>`).join(""); }
+  const hits=searching()?new Map(results().map(x=>[x.r.date,x.its.length])):null;
+  const byYear=new Map(); REL().filter(r=>!hits||hits.has(r.date)).forEach(r=>{const y=r.date.slice(0,4); if(!byYear.has(y)) byYear.set(y,[]); byYear.get(y).push(r);});
+  let h=""; for(const [y,rs] of byYear){ h+=`<span class="yr">${y}</span>`+rs.map(r=>`<a href="#${r.date}" data-d="${r.date}" aria-current="${!hits&&state.open.has(r.date)}"><span>${monthName(r.date)} ${dt(r.date).getUTCDate()}</span><span>${hits?hits.get(r.date):r.items.length}</span></a>`).join(""); }
   const el=document.getElementById("index"); el.innerHTML=h;
   el.querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault(); openRel(a.dataset.d,true);});
+}
+
+function card(r,it){
+  return `
+      <article class="item" id="${esc(r.date+"-"+it.id)}">
+        <div class="t"><h3>${hl(it.title)}</h3><span class="tags">${guideUrl(r,it)?`<span class="pill guide">${T().guideTag}</span>`:""}<span class="pill ${lab(it)}">${T().labels[lab(it)]}</span></span></div>
+        ${searching()?`<span class="sec">${hl(it.section)}</span>`:""}
+        ${it.summary?`<p>${hl(it.summary)}</p>`:""}
+        <div class="links">${guideUrl(r,it)?`<a class="guide" href="${esc(guideUrl(r,it))}" target="_blank" rel="noopener" title="${esc(T().guideTip)}">${T().guide}</a>`:""}${it.doc?`<a href="${esc(it.doc)}" target="_blank" rel="noopener">${T().doc}</a>`:""}<a href="${esc(r.url+"#"+it.id)}" target="_blank" rel="noopener">${T().viewBraze}</a></div>
+        ${evalBlock(r,it)}
+      </article>`;
 }
 
 function panel(r){
@@ -225,13 +296,7 @@ function panel(r){
   return `<div class="panel">
     ${pod?`<div class="pod"><b>${T().pod}</b><span>${T().podT}</span><audio controls preload="none" src="../../${esc(pod.audio)}"></audio>${chaptersBlock(pod)}</div>`:""}
     <div class="tabs" role="tablist">${secs.map(([s,n])=>`<button type="button" class="tab" role="tab" data-d="${r.date}" data-s="${esc(s)}" aria-selected="${s===cur}">${esc(s)}<span>${n}</span></button>`).join("")}</div>
-    <div class="grid" role="tabpanel">${its.map(it=>`
-      <article class="item" id="${esc(r.date+"-"+it.id)}">
-        <div class="t"><h3>${esc(it.title)}</h3><span class="tags">${guideUrl(r,it)?`<span class="pill guide">${T().guideTag}</span>`:""}<span class="pill ${lab(it)}">${T().labels[lab(it)]}</span></span></div>
-        ${it.summary?`<p>${esc(it.summary)}</p>`:""}
-        <div class="links">${guideUrl(r,it)?`<a class="guide" href="${esc(guideUrl(r,it))}" target="_blank" rel="noopener" title="${esc(T().guideTip)}">${T().guide}</a>`:""}${it.doc?`<a href="${esc(it.doc)}" target="_blank" rel="noopener">${T().doc}</a>`:""}<a href="${esc(r.url+"#"+it.id)}" target="_blank" rel="noopener">${T().viewBraze}</a></div>
-        ${evalBlock(r,it)}
-      </article>`).join("")}</div>
+    <div class="grid" role="tabpanel">${its.map(it=>card(r,it)).join("")}</div>
     <p class="foot">${T().inSection(esc(cur),its.length)} · <a href="${esc(r.url)}" target="_blank" rel="noopener">${T().viewBraze}</a></p>
   </div>`;
 }
@@ -239,6 +304,19 @@ function panel(r){
 function renderTimeline(){
   const el=document.getElementById("timeline");
   if(!REL().length){ el.innerHTML=`<div class="empty">${T().noData}</div>`; return; }
+  const found=document.getElementById("found");
+  if(searching()){
+    const res=results(), n=res.reduce((a,x)=>a+x.its.length,0);
+    found.textContent=n?T().found(n,res.length):"";
+    el.innerHTML=n?res.map(({r,its})=>`<div class="rel open" id="${r.date}">
+      <span class="node hex" aria-hidden="true"></span>
+      <article class="card">
+        <div class="rel-btn static"><span class="when"><b>${monthName(r.date)} ${dt(r.date).getUTCDate()}</b><span>${T().news(its.length)}</span></span></div>
+        <div class="panel"><div class="grid">${its.map(it=>card(r,it)).join("")}</div></div>
+      </article></div>`).join(""):`<div class="empty" role="status">${esc(T().none(state.q.trim()))}</div>`;
+    return;
+  }
+  found.textContent="";
   el.innerHTML=REL().map((r,i)=>{
     const open=state.open.has(r.date), ga=r.items.filter(x=>x.label==="ga").length;
     return `<div class="rel${open?" open":""}" id="${r.date}">
@@ -264,6 +342,8 @@ function renderAll(){
   document.documentElement.lang=LANG;
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=T()[el.dataset.t]);
   document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label",T()[el.dataset.tAria]));
+  qEl.placeholder=T().findEx; qEl.setAttribute("aria-label",T().find);
+  findBtn.setAttribute("aria-label",T().find); findBtn.title=T().find; findClear.setAttribute("aria-label",T().findClear);
   document.querySelectorAll(".hub-langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   const rs=REL(), n=rs.reduce((a,r)=>a+r.items.length,0);
   document.getElementById("stats").innerHTML=rs.length?`<div class="stat"><b>${rs.length}</b><span>${T().stR}</span></div><div class="stat"><b>${n}</b><span>${T().stI}</span></div>`:"";
@@ -272,6 +352,18 @@ function renderAll(){
 }
 document.querySelectorAll(".hub-langs button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem("blt-lang",LANG);}catch(e){}renderAll();});
 
+/* Abrir y cerrar el buscador: icono → campo; Esc o salir con el campo vacío lo recoge */
+const find=document.getElementById("find"), findBtn=document.getElementById("findBtn"), qEl=document.getElementById("q"), findClear=document.getElementById("findClear");
+function setFind(open){ find.classList.toggle("open",open); findBtn.setAttribute("aria-expanded",open); }
+function setQuery(v){ if(qEl.value!==v) qEl.value=v; state.q=v; findClear.hidden=!v; renderIndex(); renderTimeline(); }
+find.addEventListener("submit",e=>e.preventDefault());
+find.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) e.preventDefault(); });  /* no perder el foco del campo al pulsar los botones */
+findBtn.onclick=()=>{ const open=find.classList.contains("open"); if(open&&!qEl.value){ setFind(false); qEl.blur(); } else { setFind(true); qEl.focus(); } };
+findClear.onclick=()=>{ setQuery(""); qEl.focus(); };
+qEl.addEventListener("input",()=>setQuery(qEl.value));
+qEl.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); setQuery(""); setFind(false); findBtn.focus(); } });
+find.addEventListener("focusout",e=>{ if(!qEl.value.trim()&&!find.contains(e.relatedTarget)){ if(qEl.value) setQuery(""); setFind(false); } });
+
 function init(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(/^\d{4}-\d{2}-\d{2}$/.test(h) && REL().some(r=>r.date===h)) state.open.add(h);
@@ -279,7 +371,7 @@ function init(){
   renderAll();
   if(state.open.has(h)){ const el=document.getElementById(h); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),50); }
 }
-window.addEventListener("hashchange",()=>{const h=decodeURIComponent(location.hash.slice(1)); if(/^\d{4}-\d{2}-\d{2}$/.test(h)&&REL().some(r=>r.date===h)) openRel(h,true);});
+window.addEventListener("hashchange",()=>{const h=decodeURIComponent(location.hash.slice(1)); if(/^\d{4}-\d{2}-\d{2}$/.test(h)&&REL().some(r=>r.date===h)){ if(state.q){ setQuery(""); setFind(false); } openRel(h,true); }});
 init();
 if(!DATA) fetch("../../data/releases.json").then(r=>r.json()).then(j=>{DATA=j;init();}).catch(()=>{});
 if(!PODS) fetch("../../data/podcasts.json").then(r=>r.json()).then(j=>{PODS=j;renderTimeline();}).catch(()=>{});
