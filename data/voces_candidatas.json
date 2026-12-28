@@ -1,0 +1,95 @@
+{
+ "_ayuda": "Lo escribe el robot (scripts/fetch_voces.py). No editar.",
+ "candidatas": [
+  {
+   "date": "2026-12-28",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-configuring-and-synchronizing-visualization-axes-8a08127595be",
+   "title": "SFMC Tips #470 : Tableau Next: Configuring and Synchronizing Visualization Axes",
+   "extracto": "In Tableau Next, when creating a visualization using multiple measures, you can use Dual Axis to display different measures on the same chart. You can also use Synchronize Axis to adjust the display range of each axis. In this article, using email send counts and open counts as an example, I will introduce how to configure dual axes and the available axis synchronization settings. Creating a Visualization For this example, we will use a semantic model called Email Engagement Analytics to create a visualization that displays weekly email send counts and open counts. Arrange the fields as follow"
+  },
+  {
+   "date": "2026-12-27",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-analyzing-data-with-the-analytics-pane-b1af778eafc6",
+   "title": "SFMC Tips #469 : Tableau Next: Analyzing Data with the Analytics Pane",
+   "extracto": "The visualization editor in Tableau Next provides an Analytics pane for performing more advanced data analysis. The Analytics pane offers the following two features: Forecasting: Predict future values based on historical data. Reference Line: Display benchmark values, such as targets and averages, to compare against actual performance. For example, when analyzing the number of email opens in marketing activities, you can forecast future email opens or visually evaluate actual performance against a predefined target. Note: Keep in mind that these two features cannot be configured simultaneously"
+  },
+  {
+   "date": "2026-12-26",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/marketing-cloud-next-enhancing-email-design-with-custom-css-093dfda0bf19",
+   "title": "SFMC Tips #468 : Marketing Cloud Next: Enhancing Email Design with Custom CSS",
+   "extracto": "The Winter ’27 release of Marketing Cloud Next Growth & Advanced Editions introduced a new feature that allows you to apply custom CSS to emails without switching to Code View . Previously, you could freely edit HTML and CSS using Code View. However, once an email was converted to code, component-based editing using drag and drop was no longer available. With this new feature, you can add the following types of CSS to the email’s head element while maintaining component-based editing: Global Styles Custom Fonts Media Queries In other words, developers familiar with HTML and CSS can define comm"
+  },
+  {
+   "date": "2026-12-25",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-creating-dynamic-dashboards-using-parameters-f7f3e8c2ecce",
+   "title": "SFMC Tips #467 : Tableau Next: Creating Dynamic Dashboards Using Parameters",
+   "extracto": "In Tableau Next, you can define parameters in a semantic model and reference their values in calculated fields and other expressions. Parameters allow users to change the assumptions used in their analysis and dynamically update the results without modifying the actual data. For example, you can perform what-if analysis by changing the monthly email open target to 300, 500, or 700 and checking the achievement rate against each target. You can also use a Parameter Action to pass a data value selected in a visualization to a parameter. In this article, we will create a dashboard to analyze email"
+  },
+  {
+   "date": "2026-12-24",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/understanding-how-publication-lists-work-0b048cd9d638",
+   "title": "SFMC Tips #466 : Understanding How Publication Lists Work",
+   "extracto": "In Marketing Cloud Engagement, Publication Lists can be used alongside All Subscribers to manage email unsubscribes. For example, suppose a company sends the following three types of emails: Newsletters Campaign information Event information If only All Subscribers is used, when a subscriber unsubscribes from a campaign email, they will generally stop receiving all commercial emails from that company. However, by using Publication Lists, subscribers can unsubscribe from campaign information while continuing to receive newsletters and event information. In this article, I will explain how Publi"
+  },
+  {
+   "date": "2026-12-23",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/salesforce-certified-aiforce-foundations-practice-exams-40-questions-2-sets-782d31345b45",
+   "title": "SFMC Tips #465 : Salesforce Certified AIforce Foundations: Practice Exams (40 Questions × 2 Sets)",
+   "extracto": "These are completely original practice exams that I created myself. I created the questions to cover the entire exam scope, based on the official exam guide, Trailhead, product help, and developer documentation published by Salesforce. Use these exams to prepare for unfamiliar or unexpected questions without panicking, and as a final assessment of your knowledge just before the actual exam. This time, I have prepared two sets of 40 practice questions (80 questions in total) , each with three answer choices, just like the actual exam. The question distribution for each set is based on the weigh"
+  },
+  {
+   "date": "2026-12-23",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/salesforce-certified-aiforce-foundations-my-exam-experience-and-study-guide-48f394150caf",
+   "title": "SFMC Tips #464 : Salesforce Certified AIforce Foundations: My Exam Experience and Study Guide",
+   "extracto": "On December 21, 2026, Salesforce introduced a new certification called Salesforce Certified AIforce Foundations . I recently passed this exam, so I would like to share my exam experience. AIforce is a platform and a set of capabilities that enable people and AI agents to leverage Salesforce data, business logic, workflows, and actions from the tools and applications they use every day. Traditionally, users typically had to open Lightning Experience, the standard Salesforce UI, to perform their daily tasks using Salesforce capabilities. With AIforce, however, users can access Salesforce capabil"
+  },
+  {
+   "date": "2026-12-22",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/marketing-cloud-next-send-exclusions-using-the-global-exclusion-list-d42e4845b1e1",
+   "title": "SFMC Tips #463 : Marketing Cloud Next: Send Exclusions Using the Global Exclusion List",
+   "extracto": "In the Spring ’27 release of Marketing Cloud Next Growth & Advanced Editions , a new feature called Global Exclusion List was introduced to manage message send exclusions across an entire organization. By using the Global Exclusion List, you can register specific email addresses, phone numbers, and other contact points to control the sending of marketing messages across your organization without having to configure exclusion conditions for individual campaigns or flows. For example, the following use cases can be considered: Preventing emails from being sent to competitors’ email addresses Pre"
+  },
+  {
+   "date": "2026-12-22",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-filtering-across-different-semantic-models-f814abfb2632",
+   "title": "SFMC Tips #462 : Tableau Next: Filtering Across Different Semantic Models",
+   "extracto": "In the Tableau Next Summer ’26 release, a new feature called Multi-Model Filtering was introduced. In Tableau Next, visualizations based on different semantic models can be placed on a single dashboard. By using Multi-Model Filtering, you can apply common filter conditions to multiple semantic models from a single filter widget without having to consolidate the semantic models. For example, if you have one semantic model for analyzing email engagement and another for analyzing product browsing behavior on a website, you can change the analysis period for both models using a single date filter."
+  },
+  {
+   "date": "2026-12-21",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-regression-testing-in-q-a-calibration-1ebe26b1bc24",
+   "title": "SFMC Tips #461 : Tableau Next: Regression Testing in Q&A Calibration",
+   "extracto": "The Tableau Next Winter ’27 release enhanced the Regression Testing capabilities in Q&A Calibration . Q&A Calibration is a feature introduced in beta in December 2025 to improve the accuracy of Tableau Agent’s responses. The Analytics Q&A tool in the Tableau Next MCP Server also enables external AI agents to use Tableau Next’s analytical capabilities. Therefore, improving response accuracy through Q&A Calibration and maintaining quality through regression testing are important not only when using Tableau Next itself, but also when providing analytical capabilities to external AI agents through"
+  }
+ ]
+}
