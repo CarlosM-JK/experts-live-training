@@ -28,6 +28,7 @@ DATA = {
     "/*__RELEASES__*/null": "releases.json",
     "/*__RELNOTES__*/null": "releases_notas.json",
     "/*__ACTUALIDAD__*/null": "actualidad.json",
+    "/*__ACT_SF__*/null": "actualidad_salesforce.json",
         "/*__PODCASTS__*/null": "podcasts.json",
 }
 

@@ -1,5 +1,4 @@
 /* Voces del sector: artículos de expertos. Lo usan las páginas de Actualidad y las portadas; la lógica está en assets/js/voces.js. */
-.vgrid--top{border-top:2px solid var(--navy)}
 .voces{border-bottom:1px solid var(--rule)}
 .voces .wrap{padding-top:var(--s6);padding-bottom:var(--s5)}
 .voces-head{display:flex;align-items:baseline;gap:var(--s1) var(--s5);flex-wrap:wrap;padding-bottom:var(--s4);border-bottom:2px solid var(--navy)}

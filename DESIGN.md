@@ -75,7 +75,7 @@ La mascota del grupo. Va siempre sobre fondo claro, en la cabecera de las portad
 
 ## Componentes compartidos (`hub.css`)
 
-`hub-top` (cabecera con marca, navegación y idioma) · `hub-foot` (pie) · `wrap` (contenedor) · `btn` · `chip` · `pill` (GA, beta, early access) · `page-head` y `stat` (cabecera de páginas interiores) · `empty` · controles de filtro (`search`, `switch`, `select`, `seg`) · utilidades `num`, `hex`, `sr-only` · `voz` (artículo de un experto, en `voces.css`).
+`hub-top` (cabecera con marca, navegación y idioma) · `hub-foot` (pie) · `wrap` (contenedor) · `btn` · `chip` · `pill` (GA, beta, early access) · `page-head` y `stat` (cabecera de páginas interiores) · `empty` · controles de filtro (`search`, `switch`, `select`, `seg`) · utilidades `num`, `hex`, `sr-only` · `voz` (artículo de un experto, en `voces.css`) · `dates` (fechas con nodos; las que obligan a actuar llevan el hexágono blanco y la etiqueta «Actuar») y `pick` (noticia corta con estado de disponibilidad), en `radar.css`.
 
 Logos de herramientas: los oficiales, sin fondo ni placa. Salesforce usa el logo general, no el de Marketing Cloud, porque el apartado cubre toda la plataforma.
 

@@ -1,0 +1,205 @@
+{
+ "updated": "2026-12-28",
+ "_ayuda": "Actualidad Salesforce. Lo prepara Claude. fechas = «Fechas que marcar»: date (y until si es un periodo), tipo = accion (obliga a hacer algo) | release, title, do (qué hacer), source, url; las pasadas dejan de mostrarse solas. noticias: máx. 6; area = producto o ámbito, cat = producto | casos | mercado | eventos | corporativo, status = disponible | parcial | beta | anunciado o vacío si no es de producto, destacada = true solo en una. Deja image vacío: el robot busca la imagen oficial.",
+ "fechas": [
+  {
+   "date": "2027-01-08",
+   "tipo": "release",
+   "source": "SF Updates",
+   "url": "https://sfupdates.com/category/spring-27/",
+   "title": {
+    "es": "Spring ’27 llega a los sandboxes de preview",
+    "en": "Spring ’27 reaches preview sandboxes",
+    "fr": "Spring ’27 arrive dans les sandbox de preview",
+    "it": "Spring ’27 arriva nelle sandbox di preview"
+   },
+   "do": {
+    "es": "Refrescar un sandbox de preview antes de las 3:00 de ese día (hora de Madrid) para probar con tiempo.",
+    "en": "Refresh a preview sandbox before 3:00 that day (Madrid time) to test in good time.",
+    "fr": "Rafraîchir une sandbox de preview avant 3h00 ce jour-là (heure de Madrid) pour tester à temps.",
+    "it": "Aggiornare una sandbox di preview prima delle 3:00 di quel giorno (ora di Madrid) per testare in tempo."
+   }
+  },
+  {
+   "date": "2027-01-13",
+   "tipo": "accion",
+   "source": "Salesforce Help",
+   "url": "https://help.salesforce.com/s/articleView?id=005387198&language=en_US&type=1",
+   "title": {
+    "es": "Marketing Cloud Engagement bloquea las IP no autorizadas",
+    "en": "Marketing Cloud Engagement blocks unlisted IP addresses",
+    "fr": "Marketing Cloud Engagement bloque les IP non autorisées",
+    "it": "Marketing Cloud Engagement blocca gli IP non autorizzati"
+   },
+   "do": {
+    "es": "Revisar la lista de IP de usuarios e integraciones: lo que no esté, no podrá entrar ni usar la API.",
+    "en": "Review the IP list for users and integrations: anything missing cannot log in or use the API.",
+    "fr": "Vérifier la liste d’IP des utilisateurs et des intégrations : ce qui n’y figure pas ne pourra ni se connecter ni utiliser l’API.",
+    "it": "Verificare l’elenco IP di utenti e integrazioni: ciò che manca non potrà accedere né usare l’API."
+   }
+  },
+  {
+   "date": "2027-01-13",
+   "tipo": "accion",
+   "source": "Salesforce Help",
+   "url": "https://help.salesforce.com/s/articleView?id=005389129&language=en_US&type=1",
+   "title": {
+    "es": "MFA resistente al phishing para administradores",
+    "en": "Phishing-resistant MFA for admins",
+    "fr": "MFA résistante au phishing pour les administrateurs",
+    "it": "MFA resistente al phishing per gli amministratori"
+   },
+   "do": {
+    "es": "Configurar passkey, Windows Hello, Touch ID o llave de seguridad en cada administrador de Marketing Cloud Engagement.",
+    "en": "Set up a passkey, Windows Hello, Touch ID or a security key for every Marketing Cloud Engagement admin.",
+    "fr": "Configurer passkey, Windows Hello, Touch ID ou clé de sécurité pour chaque administrateur Marketing Cloud Engagement.",
+    "it": "Configurare passkey, Windows Hello, Touch ID o chiave di sicurezza per ogni amministratore di Marketing Cloud Engagement."
+   }
+  },
+  {
+   "date": "2027-01-16",
+   "until": "2027-02-20",
+   "tipo": "release",
+   "source": "SF Updates",
+   "url": "https://sfupdates.com/category/spring-27/",
+   "title": {
+    "es": "Spring ’27 llega a producción",
+    "en": "Spring ’27 reaches production",
+    "fr": "Spring ’27 arrive en production",
+    "it": "Spring ’27 arriva in produzione"
+   },
+   "do": {
+    "es": "Será el 16 de enero, el 6 o el 20 de febrero, según la instancia. Comprobar la fecha de cada cliente.",
+    "en": "It lands on 16 January, 6 or 20 February, depending on the instance. Check each client’s date.",
+    "fr": "Le 16 janvier, le 6 ou le 20 février, selon l’instance. Vérifier la date de chaque client.",
+    "it": "Il 16 gennaio, il 6 o il 20 febbraio, a seconda dell’istanza. Verificare la data di ogni cliente."
+   }
+  },
+  {
+   "date": "2027-01-29",
+   "tipo": "accion",
+   "source": "Salesforce Developers",
+   "url": "https://developer.salesforce.com/docs/marketing/marketing-cloud/guide/authenticate-soap-api.html",
+   "title": {
+    "es": "La API SOAP deja de aceptar usuario y contraseña",
+    "en": "The SOAP API stops accepting username and password",
+    "fr": "L’API SOAP n’accepte plus identifiant et mot de passe",
+    "it": "L’API SOAP non accetta più utente e password"
+   },
+   "do": {
+    "es": "Pasar a OAuth 2.0 las integraciones de Marketing Cloud Engagement que aún usen credenciales.",
+    "en": "Move Marketing Cloud Engagement integrations that still use credentials to OAuth 2.0.",
+    "fr": "Passer à OAuth 2.0 les intégrations Marketing Cloud Engagement qui utilisent encore des identifiants.",
+    "it": "Passare a OAuth 2.0 le integrazioni di Marketing Cloud Engagement che usano ancora credenziali."
+   }
+  }
+ ],
+ "noticias": [
+  {
+   "date": "2026-12-16",
+   "area": "Marketing Cloud",
+   "cat": "producto",
+   "status": "parcial",
+   "source": "Salesforce",
+   "url": "https://www.salesforce.com/news/stories/expanded-marketing-cloud-portfolio-ai-era/",
+   "image": "",
+   "title": {
+    "es": "Salesforce renueva Marketing Cloud con un agente de campañas y presencia en ChatGPT",
+    "en": "Salesforce refreshes Marketing Cloud with a campaign agent and a presence in ChatGPT",
+    "fr": "Salesforce renouvelle Marketing Cloud avec un agent de campagnes et une présence dans ChatGPT",
+    "it": "Salesforce rinnova Marketing Cloud con un agente per le campagne e una presenza in ChatGPT"
+   },
+   "why": {
+    "es": "Campaign Agent ya está disponible en Marketing Cloud Next. Las funciones para ChatGPT están en beta y la segmentación por objetivos se espera en beta en febrero: conviene separarlo bien en propuestas y demos.",
+    "en": "Campaign Agent is already available in Marketing Cloud Next. The ChatGPT features are in beta and goal-based segmentation is expected in beta in February: keep them clearly apart in proposals and demos.",
+    "fr": "Campaign Agent est déjà disponible dans Marketing Cloud Next. Les fonctions pour ChatGPT sont en bêta et la segmentation par objectifs est attendue en bêta en février : à bien distinguer dans les propositions et démos.",
+    "it": "Campaign Agent è già disponibile in Marketing Cloud Next. Le funzioni per ChatGPT sono in beta e la segmentazione per obiettivi è attesa in beta a febbraio: meglio distinguerle bene in proposte e demo."
+   },
+   "destacada": true
+  },
+  {
+   "date": "2026-12-18",
+   "area": "Marketing Cloud Next",
+   "cat": "producto",
+   "status": "anunciado",
+   "source": "SF Updates",
+   "url": "https://sfupdates.com/category/spring-27/",
+   "image": "",
+   "title": {
+    "es": "Marketing Cloud Next tendrá límite de frecuencia, horas de silencio y modo oscuro",
+    "en": "Marketing Cloud Next will get frequency capping, quiet hours and dark mode",
+    "fr": "Marketing Cloud Next aura limite de fréquence, heures de silence et mode sombre",
+    "it": "Marketing Cloud Next avrà limite di frequenza, ore di silenzio e modalità scura"
+   },
+   "why": {
+    "es": "Llega con Spring ’27 y acerca Next a lo que ya se hace en Engagement. Buen momento para revisar los casos frenados por el control de la presión comercial.",
+    "en": "It comes with Spring ’27 and brings Next closer to what Engagement already does. A good time to revisit cases held back by contact-pressure control.",
+    "fr": "Arrive avec Spring ’27 et rapproche Next de ce qu’Engagement fait déjà. Bon moment pour revoir les cas freinés par la gestion de la pression commerciale.",
+    "it": "Arriva con Spring ’27 e avvicina Next a ciò che Engagement fa già. Buon momento per rivedere i casi frenati dal controllo della pressione commerciale."
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "area": "Agentforce",
+   "cat": "producto",
+   "status": "anunciado",
+   "source": "Salesforce",
+   "url": "https://www.salesforce.com/news/stories/aiforce-ecosystem-announcement/",
+   "image": "",
+   "title": {
+    "es": "AIforce abre los datos y procesos de Salesforce a otras aplicaciones de IA",
+    "en": "AIforce opens Salesforce data and processes to other AI applications",
+    "fr": "AIforce ouvre les données et processus Salesforce à d’autres applications d’IA",
+    "it": "AIforce apre dati e processi di Salesforce ad altre applicazioni di IA"
+   },
+   "why": {
+    "es": "Herramientas como Lovable o Replit podrán trabajar con el CRM a través de su servidor MCP. Estaba previsto para diciembre: confirmar que está activo antes de proponerlo.",
+    "en": "Tools such as Lovable or Replit will be able to work with the CRM through its MCP server. It was planned for December: confirm it is live before proposing it.",
+    "fr": "Des outils comme Lovable ou Replit pourront travailler avec le CRM via son serveur MCP. Prévu pour décembre : confirmer qu’il est actif avant de le proposer.",
+    "it": "Strumenti come Lovable o Replit potranno lavorare con il CRM tramite il suo server MCP. Era previsto per dicembre: verificare che sia attivo prima di proporlo."
+   }
+  },
+  {
+   "date": "2026-12-03",
+   "area": "Commerce",
+   "cat": "mercado",
+   "status": "",
+   "source": "Salesforce",
+   "url": "https://www.salesforce.com/news/press-releases/2026/12/03/cyber-week-results-2026/",
+   "image": "",
+   "title": {
+    "es": "La IA influyó en más del 20 % de las ventas online de la Cyber Week",
+    "en": "AI influenced over 20% of Cyber Week online sales",
+    "fr": "L’IA a influencé plus de 20 % des ventes en ligne de la Cyber Week",
+    "it": "L’IA ha influenzato oltre il 20% delle vendite online della Cyber Week"
+   },
+   "why": {
+    "es": "Dato útil para propuestas de retail y ecommerce, con dos cautelas: lo publica Salesforce, que vende estos agentes, y no hay cifra para España.",
+    "en": "A useful figure for retail and ecommerce proposals, with two caveats: it comes from Salesforce, which sells these agents, and there is no figure for Spain.",
+    "fr": "Donnée utile pour les propositions retail et e-commerce, avec deux réserves : elle vient de Salesforce, qui vend ces agents, et il n’y a pas de chiffre pour l’Espagne.",
+    "it": "Dato utile per proposte retail ed e-commerce, con due cautele: lo pubblica Salesforce, che vende questi agenti, e non c’è un dato per la Spagna."
+   }
+  },
+  {
+   "date": "2026-12-02",
+   "area": "Data 360",
+   "cat": "corporativo",
+   "status": "",
+   "source": "Salesforce",
+   "url": "https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/",
+   "image": "",
+   "title": {
+    "es": "Data 360 multiplica por más de cinco los registros que recibe en un año",
+    "en": "Data 360 takes in over five times more records than a year ago",
+    "fr": "Data 360 reçoit plus de cinq fois plus d’enregistrements qu’il y a un an",
+    "it": "Data 360 riceve oltre cinque volte i record di un anno fa"
+   },
+   "why": {
+    "es": "Es la base de datos que necesita Marketing Cloud Next. Refuerza el argumento de empezar por ordenar el dato antes de proponer campañas con agentes.",
+    "en": "It is the data layer Marketing Cloud Next needs. It supports the case for sorting out data before proposing agent-led campaigns.",
+    "fr": "C’est la couche de données dont Marketing Cloud Next a besoin. Cela appuie l’idée de structurer la donnée avant de proposer des campagnes avec agents.",
+    "it": "È la base dati di cui Marketing Cloud Next ha bisogno. Rafforza l’idea di sistemare i dati prima di proporre campagne con agenti."
+   }
+  }
+ ]
+}

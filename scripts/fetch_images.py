@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Busca la imagen oficial (og:image) de cada noticia de data/actualidad.json.
+"""Busca la imagen oficial (og:image) de cada noticia de Actualidad (Braze y Salesforce).
 
 Solo consulta fuentes oficiales (braze.com y salesforce.com) para no usar fotos de
 medios con derechos. Si una noticia ya tiene imagen, o su fuente no es oficial, no la
@@ -9,7 +9,8 @@ import json, re, sys, urllib.request
 from pathlib import Path
 from urllib.parse import urlparse, urljoin
 
-FILE = Path(__file__).resolve().parent.parent / "data" / "actualidad.json"
+DATA = Path(__file__).resolve().parent.parent / "data"
+FILES = (DATA / "actualidad.json", DATA / "actualidad_salesforce.json")
 OFFICIAL = ("braze.com", "salesforce.com")
 OG = [re.compile(p, re.I | re.S) for p in (
     r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)',
@@ -39,7 +40,7 @@ def og_image(url):
     return ""
 
 
-def main():
+def revisar(FILE):
     data = json.loads(FILE.read_text(encoding="utf-8"))
     items = list(data.get("noticias", [])) + list((data.get("salesforce") or {}).get("items", []))
     changed = 0
@@ -61,7 +62,13 @@ def main():
         changed += 1
     if changed:
         FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Noticias revisadas: {changed}")
+    print(f"{FILE.name}: noticias revisadas {changed}")
+
+
+def main():
+    for f in FILES:
+        if f.exists():
+            revisar(f)
 
 
 if __name__ == "__main__":

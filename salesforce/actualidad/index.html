@@ -12,9 +12,10 @@
 <link rel="stylesheet" href="../../assets/css/hub.css">
 <link rel="stylesheet" href="../../assets/css/motion.css">
 <link rel="stylesheet" href="../../assets/css/voces.css">
+<link rel="stylesheet" href="../../assets/css/radar.css">
 <style>
-/* Actualidad Salesforce: de momento, «Voces del sector» con los expertos en Salesforce de data/actualidad.json. */
-.voces{border-bottom:0}
+/* Actualidad Salesforce: fechas que marcar y noticias (data/actualidad_salesforce.json) y «Voces del sector» (data/actualidad.json). */
+.voces{border-bottom:0;background:var(--mist-2)}
 .voces .wrap{padding-top:var(--s7);padding-bottom:var(--s8)}
 #none{margin-top:var(--s7);margin-bottom:var(--s8)}
 </style>
@@ -47,6 +48,8 @@
   </div>
 </section>
 
+<section class="dates" id="dates" hidden></section>
+<section class="picks" id="picks" hidden></section>
 <section class="voces" id="voces" aria-labelledby="vocesT" hidden></section>
 <div class="wrap" id="noneBox" hidden><p class="empty" id="none" data-t="noData"></p></div>
 </main>
@@ -60,13 +63,15 @@
 
 <script src="../../assets/js/motion.js"></script>
 <script src="../../assets/js/voces.js"></script>
+<script src="../../assets/js/radar.js"></script>
 <script>
 let DATA = /*__ACTUALIDAD__*/null;
+let SF = /*__ACT_SF__*/null;
 const I18N = {
- es:{ home:"Inicio", skip:"Ir al contenido", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", soon:"Próximamente", locale:"es-ES", title:"Actualidad Salesforce", lead:"Lo que se mueve alrededor de Salesforce, seleccionado y explicado por Salesforce Experts Iberia.", noData:"Todavía no hay publicaciones. Llegarán con la próxima selección.", src:"Selección de Salesforce Experts Iberia · Actualizado el " },
- en:{ home:"Home", skip:"Skip to content", nav1:"Training", nav2:"Product", nav3:"News", soon:"Coming soon", locale:"en-GB", title:"Salesforce news", lead:"What is happening around Salesforce, selected and explained by Salesforce Experts Iberia.", noData:"No posts yet. They will arrive with the next selection.", src:"Selected by Salesforce Experts Iberia · Updated on " },
- fr:{ home:"Accueil", skip:"Aller au contenu", nav1:"Formation", nav2:"Produit", nav3:"Actualités", soon:"Bientôt", locale:"fr-FR", title:"Actualités Salesforce", lead:"Ce qui se passe autour de Salesforce, sélectionné et expliqué par Salesforce Experts Iberia.", noData:"Pas encore de publications. Elles arriveront avec la prochaine sélection.", src:"Sélection de Salesforce Experts Iberia · Mis à jour le " },
- it:{ home:"Home", skip:"Vai al contenuto", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", soon:"Prossimamente", locale:"it-IT", title:"Attualità Salesforce", lead:"Ciò che succede intorno a Salesforce, selezionato e spiegato da Salesforce Experts Iberia.", noData:"Ancora nessuna pubblicazione. Arriveranno con la prossima selezione.", src:"Selezione di Salesforce Experts Iberia · Aggiornato il " }
+ es:{ home:"Inicio", skip:"Ir al contenido", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", soon:"Próximamente", locale:"es-ES", title:"Actualidad Salesforce", lead:"Qué cambia en Salesforce, cuándo y qué supone para nuestros proyectos y clientes.", noData:"Todavía no hay publicaciones. Llegarán con la próxima selección.", src:"Selección de Salesforce Experts Iberia · Actualizado el " },
+ en:{ home:"Home", skip:"Skip to content", nav1:"Training", nav2:"Product", nav3:"News", soon:"Coming soon", locale:"en-GB", title:"Salesforce news", lead:"What is changing in Salesforce, when, and what it means for our projects and clients.", noData:"No posts yet. They will arrive with the next selection.", src:"Selected by Salesforce Experts Iberia · Updated on " },
+ fr:{ home:"Accueil", skip:"Aller au contenu", nav1:"Formation", nav2:"Produit", nav3:"Actualités", soon:"Bientôt", locale:"fr-FR", title:"Actualités Salesforce", lead:"Ce qui change dans Salesforce, quand, et ce que cela implique pour nos projets et nos clients.", noData:"Pas encore de publications. Elles arriveront avec la prochaine sélection.", src:"Sélection de Salesforce Experts Iberia · Mis à jour le " },
+ it:{ home:"Home", skip:"Vai al contenuto", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", soon:"Prossimamente", locale:"it-IT", title:"Attualità Salesforce", lead:"Cosa cambia in Salesforce, quando, e cosa comporta per i nostri progetti e clienti.", noData:"Ancora nessuna pubblicazione. Arriveranno con la prossima selezione.", src:"Selezione di Salesforce Experts Iberia · Aggiornato il " }
 };
 let LANG="es";
 try { const s=localStorage.getItem("blt-lang"); if(I18N[s]) LANG=s; else { const n=(navigator.language||"").slice(0,2); if(I18N[n]) LANG=n; } } catch(e) {}
@@ -77,12 +82,15 @@ function renderAll(){
   document.querySelectorAll("[data-t-title]").forEach(el=>el.title=T()[el.dataset.tTitle]);
   document.querySelectorAll(".hub-langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   const all=DATA&&DATA.voces, box=document.getElementById("voces");
-  Voces.section(box,all,"salesforce",LANG,6);
-  document.getElementById("noneBox").hidden=!DATA||!box.hidden;
-  document.getElementById("src").textContent=DATA&&DATA.updated?T().src+new Date(DATA.updated+"T12:00:00Z").toLocaleDateString(T().locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}):"";
+  Voces.section(box,all,"salesforce",LANG,4);
+  Radar.dates(document.getElementById("dates"),SF&&SF.fechas,LANG,5);
+  Radar.news(document.getElementById("picks"),SF&&SF.noticias,LANG,"../../");
+  document.getElementById("noneBox").hidden=!SF||!DATA||!box.hidden||!document.getElementById("picks").hidden;
+  document.getElementById("src").textContent=SF&&SF.updated?T().src+new Date(SF.updated+"T12:00:00Z").toLocaleDateString(T().locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}):"";
 }
 document.querySelectorAll(".hub-langs button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem("blt-lang",LANG);}catch(e){}renderAll();});
 renderAll();
+if(!SF) fetch("../../data/actualidad_salesforce.json").then(r=>r.json()).then(j=>{SF=j;renderAll();}).catch(()=>{});
 if(!DATA) fetch("../../data/actualidad.json").then(r=>r.json()).then(j=>{DATA=j;renderAll();}).catch(()=>{});
 </script>
 </body>

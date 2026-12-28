@@ -36,8 +36,8 @@
 
 /* ---------- Luz bajo el ratón: motion.js coloca --mx y --my en el elemento ---------- */
 @media (hover:hover){
-  :root :is(a.tool,.arow,.rrow,.ev,.voz,a.card){background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(60 130 255/calc(.16*var(--lit))),transparent 72%);transition:background-color .15s,--lit .3s}
-  :root :is(a.tool,.arow,.rrow,.ev,.voz,a.card):hover{--lit:1}
+  :root :is(a.tool,.arow,.rrow,.ev,.voz,.pick,a.card){background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(60 130 255/calc(.16*var(--lit))),transparent 72%);transition:background-color .15s,--lit .3s}
+  :root :is(a.tool,.arow,.rrow,.ev,.voz,.pick,a.card):hover{--lit:1}
   /* En las portadas, la luz enciende la malla de hexágonos justo bajo el cursor */
   .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='83'%3E%3Cpath d='M24 0L48 13.9V41.6L24 55.4L0 41.6V13.9Z M24 55.4V83' fill='none' stroke='%231941fa' stroke-opacity='.55'/%3E%3C/svg%3E") 0 0/48px 83px;

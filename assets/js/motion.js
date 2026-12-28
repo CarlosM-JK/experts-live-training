@@ -85,7 +85,7 @@
   queue();
 
   /* ---- Luz bajo el ratón ---- */
-  const SPOT = "a.tool,.arow,.rrow,.ev,.voz,a.card,.hero";
+  const SPOT = "a.tool,.arow,.rrow,.ev,.voz,.pick,a.card,.hero";
   if(matchMedia("(hover:hover)").matches) document.addEventListener("pointermove", ev => {
     for(let el = ev.target.closest && ev.target.closest(SPOT); el; el = el.parentElement && el.parentElement.closest(SPOT)){
       const r = el.getBoundingClientRect();

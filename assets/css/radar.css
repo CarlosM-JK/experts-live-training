@@ -1,0 +1,50 @@
+/* Actualidad Salesforce: fechas que marcar y noticias seleccionadas. Lógica en assets/js/radar.js. */
+/* Fechas: una línea con nodos, como la ruta de las portadas */
+.dates{background:var(--navy);color:var(--paper)}
+.dates .wrap{padding-top:var(--s7);padding-bottom:var(--s7)}
+.dates-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s6);flex-wrap:wrap}
+.dates-head h2{color:var(--paper);font-size:var(--fs-2xl);font-stretch:var(--wide);letter-spacing:-.02em}
+.dates-head p{font-size:var(--fs-s);color:#b7bde8;max-width:60ch}
+.dline{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:var(--s5);position:relative}
+.dline::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--sky);opacity:.5}
+.dstop{position:relative;padding-top:34px;display:flex;flex-direction:column;gap:var(--s2);min-width:0}
+.dstop>i{position:absolute;left:0;top:0;width:16px;height:18px;background:var(--signal-2)}
+.dstop.act>i{background:var(--paper);transform:scale(1.25)}
+.dstop .day{font-size:34px;font-weight:700;font-stretch:var(--narrow);line-height:1;color:var(--paper)}
+.dstop .left{font-size:var(--fs-xs);font-weight:600;color:var(--sky)}
+.dstop .left b{color:var(--navy);background:var(--paper);padding:2px 8px;margin-right:6px;font-weight:700}
+.dstop h3{color:var(--paper);font-size:var(--fs-m);line-height:1.3;letter-spacing:-.005em}
+.dstop p{font-size:var(--fs-s);line-height:1.5;color:#c6c8e6}
+.dstop a{margin-top:auto;padding-top:var(--s1);font-size:var(--fs-xs);font-weight:700;color:var(--sky);text-decoration:underline;text-underline-offset:3px}
+.dstop a:hover{color:var(--paper)}
+.dstop a:focus-visible{outline-color:var(--sky)}
+@media (max-width:1000px){
+  .dline{grid-template-columns:1fr;row-gap:var(--s5)}
+  .dline::before{left:7px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+  .dstop{padding:0 0 0 36px}
+  .dstop>i{top:6px}
+}
+/* Noticias: una abierta y el resto en corto */
+.picks .wrap{padding-top:var(--s7);padding-bottom:var(--s7)}
+.picks-head{display:flex;align-items:baseline;gap:var(--s1) var(--s5);flex-wrap:wrap;padding-bottom:var(--s4);border-bottom:2px solid var(--navy)}
+.picks-head h2{font-size:var(--fs-2xl);font-stretch:var(--wide);letter-spacing:-.02em}
+.picks-head p{font-size:var(--fs-s);color:var(--text-2)}
+.top-pick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);padding:var(--s6) 0;border-bottom:1px solid var(--rule)}
+.top-pick .pic{min-height:260px;background:var(--navy) center/cover no-repeat}
+.top-pick h3{margin-top:var(--s3);font-size:clamp(26px,3vw,38px);font-stretch:var(--wide);letter-spacing:-.02em;line-height:1.08}
+.top-pick p{margin-top:var(--s4);font-size:var(--fs-l);line-height:1.55;color:var(--text-2);max-width:62ch}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7)}
+.pgrid--top{border-top:2px solid var(--navy)}
+.pick{padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
+.pick h3{margin-top:var(--s2);font-size:var(--fs-l);line-height:1.25;letter-spacing:-.005em}
+.pick p{margin-top:var(--s2);font-size:var(--fs-s);line-height:1.55;color:var(--text-2)}
+:is(.pick,.top-pick) p b{color:var(--navy)}
+:is(.pick,.top-pick) .meta{display:flex;align-items:center;gap:4px var(--s3);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--text-3)}
+:is(.pick,.top-pick) .meta .area{font-weight:700;color:var(--signal)}
+:is(.pick,.top-pick) .go{display:inline-block;margin-top:var(--s3);font-size:var(--fs-s);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.pill.disponible{background:var(--signal);color:var(--paper)}
+.pill.parcial{background:var(--mist);color:var(--navy);box-shadow:inset 0 0 0 1px var(--signal)}
+.pill.anunciado{background:var(--navy);color:var(--paper)}
+.also{margin-top:var(--s5);font-size:var(--fs-s);color:var(--text-2)}
+.also a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.top-pick,.pgrid{grid-template-columns:1fr}.top-pick .pic{min-height:0;aspect-ratio:16/9}}
