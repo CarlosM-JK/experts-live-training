@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Actualidad Salesforce · Salesforce Experts Iberia</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<meta name="theme-color" content="#040066">
+<link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/hub.css">
+<link rel="stylesheet" href="../../assets/css/motion.css">
+<link rel="stylesheet" href="../../assets/css/voces.css">
+<style>
+/* Actualidad Salesforce: de momento, «Voces del sector» con los expertos en Salesforce de data/actualidad.json. */
+.voces{border-bottom:0}
+.voces .wrap{padding-top:var(--s7);padding-bottom:var(--s8)}
+#none{margin-top:var(--s7);margin-bottom:var(--s8)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+
+<header class="hub-top">
+  <div class="wrap">
+    <a class="hub-brand" href="../"><img src="../../assets/jakala-logo-full.png" alt="JAKALA" width="76" height="20"><span>Salesforce Experts Iberia</span></a>
+    <nav class="hub-nav" aria-label="Secciones">
+      <a class="up" href="../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span data-t="home"></span></a>
+      <a href="../sesiones/" data-t="nav1"></a>
+      <span class="off" data-t="nav2" data-t-title="soon"></span>
+      <a href="./" aria-current="page" data-t="nav3"></a>
+    </nav>
+    <div class="hub-langs" data-ind="pill" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="it">IT</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <div>
+      <h1 data-t="title"></h1>
+      <p data-t="lead"></p>
+    </div>
+  </div>
+</section>
+
+<section class="voces" id="voces" aria-labelledby="vocesT" hidden></section>
+<div class="wrap" id="noneBox" hidden><p class="empty" id="none" data-t="noData"></p></div>
+</main>
+
+<footer class="hub-foot">
+  <div class="wrap">
+    <img src="../../assets/jakala-logo-white.png" alt="JAKALA" width="61" height="16">
+    <span id="src"></span>
+  </div>
+</footer>
+
+<script src="../../assets/js/motion.js"></script>
+<script src="../../assets/js/voces.js"></script>
+<script>
+let DATA = /*__ACTUALIDAD__*/null;
+const I18N = {
+ es:{ home:"Inicio", skip:"Ir al contenido", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", soon:"Próximamente", locale:"es-ES", title:"Actualidad Salesforce", lead:"Lo que se mueve alrededor de Salesforce, seleccionado y explicado por Salesforce Experts Iberia.", noData:"Todavía no hay publicaciones. Llegarán con la próxima selección.", src:"Selección de Salesforce Experts Iberia · Actualizado el " },
+ en:{ home:"Home", skip:"Skip to content", nav1:"Training", nav2:"Product", nav3:"News", soon:"Coming soon", locale:"en-GB", title:"Salesforce news", lead:"What is happening around Salesforce, selected and explained by Salesforce Experts Iberia.", noData:"No posts yet. They will arrive with the next selection.", src:"Selected by Salesforce Experts Iberia · Updated on " },
+ fr:{ home:"Accueil", skip:"Aller au contenu", nav1:"Formation", nav2:"Produit", nav3:"Actualités", soon:"Bientôt", locale:"fr-FR", title:"Actualités Salesforce", lead:"Ce qui se passe autour de Salesforce, sélectionné et expliqué par Salesforce Experts Iberia.", noData:"Pas encore de publications. Elles arriveront avec la prochaine sélection.", src:"Sélection de Salesforce Experts Iberia · Mis à jour le " },
+ it:{ home:"Home", skip:"Vai al contenuto", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", soon:"Prossimamente", locale:"it-IT", title:"Attualità Salesforce", lead:"Ciò che succede intorno a Salesforce, selezionato e spiegato da Salesforce Experts Iberia.", noData:"Ancora nessuna pubblicazione. Arriveranno con la prossima selezione.", src:"Selezione di Salesforce Experts Iberia · Aggiornato il " }
+};
+let LANG="es";
+try { const s=localStorage.getItem("blt-lang"); if(I18N[s]) LANG=s; else { const n=(navigator.language||"").slice(0,2); if(I18N[n]) LANG=n; } } catch(e) {}
+const T=()=>I18N[LANG];
+function renderAll(){
+  document.documentElement.lang=LANG;
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=T()[el.dataset.t]);
+  document.querySelectorAll("[data-t-title]").forEach(el=>el.title=T()[el.dataset.tTitle]);
+  document.querySelectorAll(".hub-langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+  const all=DATA&&DATA.voces, box=document.getElementById("voces");
+  Voces.section(box,all,"salesforce",LANG,6);
+  document.getElementById("noneBox").hidden=!DATA||!box.hidden;
+  document.getElementById("src").textContent=DATA&&DATA.updated?T().src+new Date(DATA.updated+"T12:00:00Z").toLocaleDateString(T().locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}):"";
+}
+document.querySelectorAll(".hub-langs button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem("blt-lang",LANG);}catch(e){}renderAll();});
+renderAll();
+if(!DATA) fetch("../../data/actualidad.json").then(r=>r.json()).then(j=>{DATA=j;renderAll();}).catch(()=>{});
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/hub.css">
 <link rel="stylesheet" href="../assets/css/motion.css">
+<link rel="stylesheet" href="../assets/css/voces.css">
 <link rel="stylesheet" href="../assets/css/portada.css">
 </head>
 <body>
@@ -23,7 +24,7 @@
       <a class="up" href="../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span data-t="tools"></span></a>
       <a href="sesiones/" data-t="nav1"></a>
       <span class="off" data-t="nav2" data-t-title="soon"></span>
-      <span class="off" data-t="nav3" data-t-title="soon"></span>
+      <a href="actualidad/" data-t="nav3"></a>
     </nav>
     <div class="hub-langs" data-ind="pill" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="it">IT</button>
@@ -82,7 +83,18 @@
   </div>
 </section>
 
-<section class="sec sec--mist" id="proximamente" aria-labelledby="sSoon">
+<section class="sec sec--mist" id="actualidad" aria-labelledby="s3t">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="s3t" data-t="s3t"></h2>
+      <p data-t="s3d"></p>
+      <a class="btn" href="actualidad/" data-t="s3cta"></a>
+    </div>
+    <div class="content"><div class="vgrid vgrid--top" id="voces"></div></div>
+  </div>
+</section>
+
+<section class="sec" id="proximamente" aria-labelledby="sSoon">
   <div class="wrap">
     <div class="intro">
       <h2 id="sSoon" data-t="soonT"></h2>
@@ -90,7 +102,6 @@
     </div>
     <div class="content soon-grid">
       <div><h3 data-t="s2t"></h3><p data-t="s2d"></p><span class="tag" data-t="soon"></span></div>
-      <div><h3 data-t="s3t"></h3><p data-t="s3d"></p><span class="tag" data-t="soon"></span></div>
     </div>
   </div>
 </section>
@@ -104,9 +115,11 @@
 </footer>
 
 <script src="../assets/js/motion.js"></script>
+<script src="../assets/js/voces.js"></script>
 <script src="../assets/js/portada.js"></script>
 <script>
 let INLINE = /*__SF_SESSIONS__*/null;
+let ACT = /*__ACTUALIDAD__*/null;
 const I18N = {
  es:{ skip:"Ir al contenido", navLabel:"Secciones", tools:"Herramientas", locale:"es-ES", nav1:"Formación", nav2:"Producto", nav3:"Actualidad",
   eyebrow:"Hub interno del grupo de referentes",
@@ -115,9 +128,9 @@ const I18N = {
   chroco:"Chroco, la mascota del grupo",
   routeT:"Las próximas dos semanas", routeD:"Webinars de Salesforce en horario ES, en hora de Madrid.", today:"Hoy", routeEmpty:"No hay webinars en horario ES en los próximos 14 días.", more:n=>`+${n} más`,
   s1t:"Sesiones de formación", s1d:"Los próximos webinars de Salesforce, en hora de Madrid y ordenados por área.", s1cta:"Ver todas las sesiones",
-  soonT:"En preparación", soonD:"El grupo está montando estas secciones. Mientras tanto, la formación ya está al día.",
+  soonT:"En preparación", soonD:"El grupo está montando esta sección.",
   s2t:"Producto", s2d:"Las releases de Salesforce explicadas: qué es cada novedad y para qué casos de uso sirve.",
-  s3t:"Actualidad", s3d:"Las noticias de Salesforce que importan, con lo que suponen para nuestros clientes.", soon:"Próximamente",
+  s3t:"Actualidad", s3d:"Lo que publican los expertos en Salesforce que seguimos, y por qué nos importa.", s3cta:"Ver toda la actualidad", soon:"Próximamente",
   noSessions:"No hay sesiones próximas en horario ES.", footer:"Salesforce Experts Iberia · Uso interno del grupo", spanish:"En español",
   dow:["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],
   areas:{mkt:"Marketing y Commerce",dat:"Datos, IA y analítica",ven:"Ventas y servicio",pla:"Plataforma e integración",ind:"Industrias",otr:"Otros"} },
@@ -128,9 +141,9 @@ const I18N = {
   chroco:"Chroco, the group's mascot",
   routeT:"The next two weeks", routeD:"Salesforce webinars in Spain hours, in Madrid time.", today:"Today", routeEmpty:"No webinars in Spain hours in the next 14 days.", more:n=>`+${n} more`,
   s1t:"Training sessions", s1d:"Upcoming Salesforce webinars, in Madrid time and sorted by area.", s1cta:"See all sessions",
-  soonT:"In the works", soonD:"The group is building these sections. Meanwhile, training is already up to date.",
+  soonT:"In the works", soonD:"The group is building this section.",
   s2t:"Product", s2d:"Salesforce releases explained: what each new feature is and which use cases it enables.",
-  s3t:"News", s3d:"The Salesforce news that matters, with what it means for our clients.", soon:"Coming soon",
+  s3t:"News", s3d:"What the Salesforce experts we follow are publishing, and why it matters to us.", s3cta:"See all news", soon:"Coming soon",
   noSessions:"No upcoming sessions in Spain hours.", footer:"Salesforce Experts Iberia · Internal use", spanish:"In Spanish",
   dow:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
   areas:{mkt:"Marketing & Commerce",dat:"Data, AI & analytics",ven:"Sales & service",pla:"Platform & integration",ind:"Industries",otr:"Other"} },
@@ -141,9 +154,9 @@ const I18N = {
   chroco:"Chroco, la mascotte du groupe",
   routeT:"Les deux prochaines semaines", routeD:"Webinaires Salesforce en horaire Espagne, à l'heure de Madrid.", today:"Aujourd'hui", routeEmpty:"Aucun webinaire en horaire Espagne dans les 14 prochains jours.", more:n=>`+${n} autres`,
   s1t:"Sessions de formation", s1d:"Les prochains webinaires Salesforce, à l'heure de Madrid et classés par domaine.", s1cta:"Voir toutes les sessions",
-  soonT:"En préparation", soonD:"Le groupe prépare ces sections. En attendant, la formation est déjà à jour.",
+  soonT:"En préparation", soonD:"Le groupe prépare cette section.",
   s2t:"Produit", s2d:"Les releases Salesforce expliquées : ce qu'est chaque nouveauté et les cas d'usage possibles.",
-  s3t:"Actualités", s3d:"Les actualités Salesforce qui comptent, et ce qu'elles changent pour nos clients.", soon:"Bientôt",
+  s3t:"Actualités", s3d:"Ce que publient les experts Salesforce que nous suivons, et pourquoi c'est important.", s3cta:"Voir toute l'actualité", soon:"Bientôt",
   noSessions:"Aucune session à venir en horaire Espagne.", footer:"Salesforce Experts Iberia · Usage interne", spanish:"En espagnol",
   dow:["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],
   areas:{mkt:"Marketing et Commerce",dat:"Données, IA et analytique",ven:"Ventes et service",pla:"Plateforme et intégration",ind:"Industries",otr:"Autres"} },
@@ -154,9 +167,9 @@ const I18N = {
   chroco:"Chroco, la mascotte del gruppo",
   routeT:"Le prossime due settimane", routeD:"Webinar di Salesforce in orario Spagna, ora di Madrid.", today:"Oggi", routeEmpty:"Nessun webinar in orario Spagna nei prossimi 14 giorni.", more:n=>`+${n} altri`,
   s1t:"Sessioni di formazione", s1d:"I prossimi webinar di Salesforce, in orario di Madrid e ordinati per area.", s1cta:"Vedi tutte le sessioni",
-  soonT:"In preparazione", soonD:"Il gruppo sta preparando queste sezioni. Nel frattempo, la formazione è già aggiornata.",
+  soonT:"In preparazione", soonD:"Il gruppo sta preparando questa sezione.",
   s2t:"Prodotto", s2d:"Le release di Salesforce spiegate: cos'è ogni novità e quali casi d'uso abilita.",
-  s3t:"Attualità", s3d:"Le notizie di Salesforce che contano, con ciò che significano per i nostri clienti.", soon:"Prossimamente",
+  s3t:"Attualità", s3d:"Cosa pubblicano gli esperti Salesforce che seguiamo, e perché ci interessa.", s3cta:"Vedi tutta l'attualità", soon:"Prossimamente",
   noSessions:"Nessuna sessione in arrivo in orario Spagna.", footer:"Salesforce Experts Iberia · Uso interno", spanish:"In spagnolo",
   dow:["Dom","Lun","Mar","Mer","Gio","Ven","Sab"],
   areas:{mkt:"Marketing e Commerce",dat:"Dati, IA e analytics",ven:"Vendite e servizio",pla:"Piattaforma e integrazione",ind:"Settori",otr:"Altro"} }
@@ -191,8 +204,9 @@ function sessions(){
 
 Portada.start({
   I18N, sessions, base:"../",
-  load:{ "../data/salesforce_sessions.json":j=>INLINE=j },
-  need:()=>({ "../data/salesforce_sessions.json":!INLINE })
+  extra:lang=>{ const l=Voces.list(ACT&&ACT.voces,"salesforce").slice(0,2); document.getElementById("actualidad").hidden=!l.length; document.getElementById("voces").innerHTML=Voces.rows(l,lang); },
+  load:{ "../data/salesforce_sessions.json":j=>INLINE=j, "../data/actualidad.json":j=>ACT=j },
+  need:()=>({ "../data/salesforce_sessions.json":!INLINE, "../data/actualidad.json":!ACT })
 });
 </script>
 </body>

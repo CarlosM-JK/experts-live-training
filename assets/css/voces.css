@@ -1,0 +1,19 @@
+/* Voces del sector: artículos de expertos. Lo usan las páginas de Actualidad y las portadas; la lógica está en assets/js/voces.js. */
+.vgrid--top{border-top:2px solid var(--navy)}
+.voces{border-bottom:1px solid var(--rule)}
+.voces .wrap{padding-top:var(--s6);padding-bottom:var(--s5)}
+.voces-head{display:flex;align-items:baseline;gap:var(--s1) var(--s5);flex-wrap:wrap;padding-bottom:var(--s4);border-bottom:2px solid var(--navy)}
+.voces-head h2{font-size:var(--fs-2xl);font-stretch:var(--wide);letter-spacing:-.02em}
+.voces-head p{font-size:var(--fs-s);color:var(--text-2)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s7)}
+.voz{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
+.voz .who{width:44px;height:50px;display:grid;place-items:center;background:var(--navy);color:var(--paper);font-size:var(--fs-s);font-weight:700;font-stretch:var(--narrow)}
+.voz .meta{display:flex;gap:2px var(--s3);flex-wrap:wrap;font-size:var(--fs-xs);color:var(--text-3)}
+.voz .meta b{color:var(--navy)}
+.voz h3{margin-top:var(--s1);font-size:var(--fs-l);line-height:1.25;letter-spacing:-.005em}
+.voz p{margin-top:var(--s2);font-size:var(--fs-s);line-height:1.55;color:var(--text-2)}
+.voz p b{color:var(--navy)}
+.voz .go{display:inline-block;margin-top:var(--s3);font-size:var(--fs-s);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.vmore{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s4);padding:var(--s2) 0;border:0;background:none;color:var(--signal);font:700 var(--fs-s) var(--font);cursor:pointer}
+.vmore:hover{color:var(--navy)}
+@media (max-width:760px){.vgrid{grid-template-columns:1fr}}

@@ -1,6 +1,6 @@
 """Monta la web en la carpeta _site antes de cifrarla.
 
-- Copia las páginas (home del hub, apartado braze/ (sesiones, releases y actualidad) y apartado salesforce/ (portada y sesiones)) y la carpeta assets/.
+- Copia las páginas (home del hub, apartado braze/ (sesiones, releases y actualidad) y apartado salesforce/ (portada, sesiones y actualidad)) y la carpeta assets/.
 - Inserta los datos (sesiones, releases, valoraciones del grupo y observatorio) dentro de
   cada página que los usa, para que queden cifrados junto con la página y no se publiquen sueltos.
 - Añade a cada página el contador de visitas de GoatCounter (ver README → "Analítica de visitas").
@@ -20,6 +20,7 @@ PAGES = [
     "braze/actualidad/index.html",
     "salesforce/index.html",
     "salesforce/sesiones/index.html",
+    "salesforce/actualidad/index.html",
 ]
 DATA = {
     "/*__SESSIONS__*/null": "sessions.json",

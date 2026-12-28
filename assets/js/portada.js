@@ -159,6 +159,7 @@
       document.querySelectorAll("[data-t-aria]").forEach(el => el.setAttribute("aria-label", T()[el.dataset.tAria]));
       document.querySelectorAll(".hub-langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===LANG));
       renderRoute(first); renderAgenda(); renderReleases(); renderNews();
+      if(cfg.extra) cfg.extra(LANG);   /* bloques propios de una portada */
     }
     document.querySelectorAll(".hub-langs button").forEach(b => b.onclick = () => { LANG=b.dataset.lang; try{localStorage.setItem("blt-lang",LANG);}catch(e){} renderAll(false); });
     renderAll(true);

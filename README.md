@@ -4,7 +4,8 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 
 - **Home** (`index.html`): elige herramienta. Braze y Salesforce están activas; Adobe, «Próximamente». Logos oficiales en `assets/logos/`.
 - **Braze · Portada** (`braze/index.html`): apartado del grupo Braze Experts Iberia con Chroco, próximas sesiones en horario ES, las últimas releases y Actualidad Braze.
-- **Salesforce · Portada** (`salesforce/index.html`): apartado Salesforce Experts Iberia con Chroco y las próximas sesiones; Producto y Actualidad, «Próximamente».
+- **Salesforce · Portada** (`salesforce/index.html`): apartado Salesforce Experts Iberia con Chroco, las próximas sesiones y lo último de Actualidad; Producto, «Próximamente».
+- **Salesforce · Actualidad** (`salesforce/actualidad/index.html`): «Voces del sector» con los expertos en Salesforce.
 - **Salesforce · Sesiones** (`salesforce/sesiones/index.html`): próximos webinars de Salesforce (webs global, Europa y España) en hora de Madrid, por área y producto, marcando los de horario ES.
 - **Actualidad** (`braze/actualidad/index.html`): noticias sobre Braze seleccionadas cada semana, con filtros por categoría, y el seguimiento de la compra por Salesforce.
 - **Sesiones** (`braze/sesiones/index.html`): calendario de las sesiones en directo de [Braze Learning](https://learning.braze.com/calendar) en hora de Madrid.
@@ -18,6 +19,7 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `assets/css/hub.css` | Estilos compartidos por todas las páginas: colores, tipografía, cabecera, pie, botones, filtros. Las reglas de diseño están en `DESIGN.md`. |
 | `DESIGN.md` | **Indicaciones de diseño de la web**: colores, tipografía, componentes y microinteracciones. Es la referencia para cualquier página actual o futura. |
 | `CLAUDE.md` | Instrucciones que Claude lee al abrir el repositorio; le obligan a seguir `DESIGN.md`. |
+| `assets/css/voces.css`, `assets/js/voces.js` | «Voces del sector». Cada experto sale en el apartado de su herramienta (campo `tool`); si una herramienta no tiene ninguno, no se muestra. |
 | `assets/css/motion.css`, `assets/js/motion.js` | Microinteracciones compartidas por todas las páginas. |
 | `assets/css/portada.css`, `assets/js/portada.js` | Diseño y lógica de las portadas de cada herramienta (Chroco, la ruta de las próximas dos semanas, agenda, releases y actualidad). Sin datos: los datos siguen dentro de cada página, cifrados. |
 | `assets/fonts/` | Tipografía Archivo (licencia OFL), alojada aquí en vez de en Google Fonts. |
