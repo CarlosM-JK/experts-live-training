@@ -2,6 +2,15 @@
  "_ayuda": "Lo escribe el robot (scripts/fetch_voces.py). No editar.",
  "candidatas": [
   {
+   "date": "2026-12-29",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-visualizing-data-with-the-viz-pane-9f23c1f496a6",
+   "title": "SFMC Tips #471 : Tableau Next: Visualizing Data with the Viz Pane",
+   "extracto": "The visualization editor in Tableau Next provides a Viz pane for configuring how data is visually represented. In Salesforce’s official documentation, this area is referred to as the Marks Card . While Columns and Rows determine the axes and aggregation structure of a chart, the Viz pane allows you to configure how data is represented in terms of shape, color, size, and other visual properties. In this article, we will explore the following settings: Mark Type: Specifies how data is represented. Color: Distinguishes data using colors. Label: Displays data values or names. Tooltip: Configures a"
+  },
+  {
    "date": "2026-12-28",
    "autor": "Nobuyuki Watanabe",
    "tool": "salesforce",
@@ -81,15 +90,6 @@
    "url": "https://medium.com/@marketingcloudtips/tableau-next-filtering-across-different-semantic-models-f814abfb2632",
    "title": "SFMC Tips #462 : Tableau Next: Filtering Across Different Semantic Models",
    "extracto": "In the Tableau Next Summer ’26 release, a new feature called Multi-Model Filtering was introduced. In Tableau Next, visualizations based on different semantic models can be placed on a single dashboard. By using Multi-Model Filtering, you can apply common filter conditions to multiple semantic models from a single filter widget without having to consolidate the semantic models. For example, if you have one semantic model for analyzing email engagement and another for analyzing product browsing behavior on a website, you can change the analysis period for both models using a single date filter."
-  },
-  {
-   "date": "2026-12-21",
-   "autor": "Nobuyuki Watanabe",
-   "tool": "salesforce",
-   "source": "Medium",
-   "url": "https://medium.com/@marketingcloudtips/tableau-next-regression-testing-in-q-a-calibration-1ebe26b1bc24",
-   "title": "SFMC Tips #461 : Tableau Next: Regression Testing in Q&A Calibration",
-   "extracto": "The Tableau Next Winter ’27 release enhanced the Regression Testing capabilities in Q&A Calibration . Q&A Calibration is a feature introduced in beta in December 2025 to improve the accuracy of Tableau Agent’s responses. The Analytics Q&A tool in the Tableau Next MCP Server also enables external AI agents to use Tableau Next’s analytical capabilities. Therefore, improving response accuracy through Q&A Calibration and maintaining quality through regression testing are important not only when using Tableau Next itself, but also when providing analytical capabilities to external AI agents through"
   }
  ]
 }
