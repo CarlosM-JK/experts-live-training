@@ -1,5 +1,5 @@
 /* Página «Actualidad» de cada herramienta (braze/, salesforce/, adobe/). Las tres son la misma página:
-   fechas que marcar, noticias, seguimiento de la compra (solo Braze) y «Voces del sector».
+   noticias, seguimiento de la compra (solo Braze) y «Voces del sector». «Fechas que marcar» está en la portada de cada herramienta.
      Actualidad.start({tool, name, lead, fuente, datos, voces, news, compra})
    fuente y voces son las direcciones de los datos para la vista previa local. En la web publicada los datos
    van dentro de cada página, cifrados; aquí solo está la lógica. Un apartado sin contenido no se muestra.
@@ -29,7 +29,7 @@
     const find = Buscador.mount($("find"), {texts:() => TX[LANG], onChange:v => { buscado = v; Motion.flip($("main"), "[data-k]", secciones); }});
     function secciones(){
       const T = TX[LANG], q = Buscador.consulta(buscado), D = datos || {};
-      const n = [ Radar.dates($("dates"), D.fechas, LANG, 5, q), Radar.news($("picks"), D.noticias, LANG, "../../", cfg.news, q),
+      const n = [ Radar.news($("picks"), D.noticias, LANG, "../../", cfg.news, q),
         cfg.compra ? Radar.track($("compra"), D.salesforce, LANG, q) : 0, Voces.section($("voces"), voces && voces.voces, cfg.tool, LANG, 4, q) ].reduce((a,b) => a + b, 0);
       Motion.count($("found"), q.on && n ? T.found(n) : "");
       $("none").textContent = q.on ? T.none(buscado.trim()) : T.noData;

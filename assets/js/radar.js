@@ -1,9 +1,9 @@
-/* Actualidad de cada herramienta: fechas que marcar, noticias y seguimiento de la compra de Braze.
-     Radar.dates(caja, fechas, idioma, máx)   banda con las próximas fechas; las pasadas no se muestran
+/* Piezas de cada herramienta: fechas que marcar (portada), noticias y seguimiento de la compra de Braze.
+     Radar.dates(caja, fechas, idioma, máx)   banda con las próximas fechas (portada); las pasadas no se muestran
      Radar.news(caja, noticias, idioma, base, {visible, also})  una noticia abierta y el resto en corto
      Radar.track(caja, compra, idioma)        pasos de la compra de Braze y sus noticias (solo Braze)
      Radar.short(noticias, idioma, máx)       solo filas cortas (portada)
-   Las tres primeras admiten al final una consulta (Buscador.consulta): entonces enseñan solo lo que coincide, sin plegar nada,
+   news y track admiten al final una consulta (Buscador.consulta): entonces enseñan solo lo que coincide, sin plegar nada,
    y devuelven cuántos resultados hay.
    Los datos van dentro de cada página; aquí solo está la lógica. Estilos en assets/css/radar.css. */
 (function(){
@@ -36,19 +36,18 @@
   const today = () => new Date().toLocaleDateString("sv-SE", {timeZone:"Europe/Madrid"});
   const upcoming = list => (list || []).filter(f => (f.until || f.date) >= today()).sort((a,b) => a.date.localeCompare(b.date));
 
-  function dates(box, list, lang, max, q){
-    q = q || OFF;
-    const T = X(lang), items = q.on ? upcoming(list).filter(f => q.test([...words(f,lang,["title","do"]), f.source, f.tipo==="accion"?T.act:""])) : upcoming(list).slice(0, max || 5), short = {day:"numeric", month:"short"};
+  function dates(box, list, lang, max){
+    const T = X(lang), items = upcoming(list).slice(0, max || 5), short = {day:"numeric", month:"short"};
     box.hidden = !items.length;
     if(!items.length){ box.innerHTML = ""; return 0; }
     const far = f => at(f.date) - at(today()) > 365 * 864e5;
     const big = f => f.mes ? day(f.date,lang,{month:"long"}) : far(f) ? day(f.date,lang,{month:"short", year:"numeric"}) : day(f.date,lang,short);
     const left = f => { if(f.mes) return T.month; if(far(f)) return day(f.date,lang,{day:"numeric", month:"long", year:"numeric"}); const n = Math.round((at(f.date) - at(today())) / 864e5); return n < 0 ? T.now : n === 0 ? T.today : n === 1 ? T.tomorrow : T.inD(n); };
     box.innerHTML = `<div class="wrap"><div class="dates-head"><h2>${T.dT}</h2></div>
-      <ol class="dline" style="--n:${q.on ? Math.min(5, Math.max(3, items.length)) : items.length}">${items.map(f => `<li class="dstop${f.tipo==="accion"?" act":""}"${key("f",f)}><i class="hex" aria-hidden="true"></i>
+      <ol class="dline" style="--n:${items.length}">${items.map(f => `<li class="dstop${f.tipo==="accion"?" act":""}"><i class="hex" aria-hidden="true"></i>
         <span class="dnum num">${big(f)}</span>
         <span class="left">${f.tipo==="accion"?`<b>${T.act}</b>`:""}${left(f)}</span>
-        <h3>${q.hl(tr(f.title,lang))}</h3><p>${q.hl(tr(f.do,lang))}</p>
+        <h3>${esc(tr(f.title,lang))}</h3><p>${esc(tr(f.do,lang))}</p>
         <a href="${esc(f.url)}" target="_blank" rel="noopener">${T.src}: ${esc(f.source)} ↗</a></li>`).join("")}</ol></div>`;
     return items.length;
   }

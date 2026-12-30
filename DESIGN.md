@@ -77,11 +77,11 @@ La mascota del grupo. Va siempre sobre fondo claro, en la cabecera de las portad
 
 `hub-top` (cabecera con marca, navegación y idioma) · `hub-foot` (pie) · `wrap` (contenedor) · `btn` · `chip` · `pill` (GA, beta, early access) · `page-head` y `stat` (cabecera de páginas interiores) · `empty` · controles de filtro (`search`, `switch`, `select`, `seg`) · utilidades `num`, `hex`, `sr-only` · `voz` (artículo de un experto, en `voces.css`) · `dates` (fechas con nodos; las que obligan a actuar llevan el hexágono blanco y la etiqueta «Actuar») y `pick` (noticia corta con estado de disponibilidad), en `radar.css` · `track` (seguimiento por pasos, hoy la compra de Braze), en `radar.css`.
 
-**Portada de cada herramienta:** después de la cabecera con Chroco va siempre «Fechas que marcar», con los mismos datos que en Actualidad. Le siguen los resúmenes de Formación, Producto y Actualidad que ya existan.
+**Portada de cada herramienta:** después de la cabecera con Chroco va siempre «Fechas que marcar», y solo ahí: no se repite en Actualidad. Le siguen los resúmenes de Formación, Producto y Actualidad que ya existan.
 
 **Página de Sesiones:** después de la cabecera va la ruta de las próximas dos semanas (`assets/css/ruta.css` y `assets/js/ruta.js`), solo con las sesiones en horario ES.
 
-**Página «Actualidad»:** es la misma en todas las herramientas y en este orden: «Fechas que marcar», «Lo que importa ahora», seguimiento (solo si hay algo que seguir, como la compra de Braze) y «Voces del sector». La monta `assets/js/actualidad.js`; un cambio ahí llega a todas. Los títulos de estos apartados van solos, sin frase explicativa al lado, y un apartado sin contenido no se muestra.
+**Página «Actualidad»:** es la misma en todas las herramientas y en este orden: «Lo que importa ahora», seguimiento (solo si hay algo que seguir, como la compra de Braze) y «Voces del sector». La monta `assets/js/actualidad.js`; un cambio ahí llega a todas. Los títulos de estos apartados van solos, sin frase explicativa al lado, y un apartado sin contenido no se muestra.
 
 ### Requisito: buscador en Releases y Actualidad
 

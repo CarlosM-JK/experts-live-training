@@ -5,7 +5,7 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 - **Home** (`index.html`): elige herramienta. Braze, Salesforce y Adobe están activas. Logos oficiales en `assets/logos/`.
 - **Braze · Portada** (`braze/index.html`): apartado del grupo Braze Experts Iberia con Chroco, «Fechas que marcar», próximas sesiones en horario ES, las últimas releases y Actualidad Braze.
 - **Salesforce · Portada** (`salesforce/index.html`): apartado Salesforce Experts Iberia con Chroco, «Fechas que marcar», las próximas sesiones y lo último de Actualidad; Producto, «Próximamente».
-- **Salesforce · Actualidad** (`salesforce/actualidad/index.html`): «Fechas que marcar» (cambios que obligan a actuar y calendario de releases), una selección corta de noticias y «Voces del sector» con los expertos en Salesforce.
+- **Salesforce · Actualidad** (`salesforce/actualidad/index.html`): una selección corta de noticias y «Voces del sector» con los expertos en Salesforce.
 - **Salesforce · Sesiones** (`salesforce/sesiones/index.html`): próximos webinars de Salesforce (webs global, Europa y España) en hora de Madrid, por área y producto, marcando los de horario ES.
 - **Braze · Actualidad** (`braze/actualidad/index.html`): el mismo diseño, más el seguimiento de la compra por Salesforce.
 - **Adobe · Portada** (`adobe/index.html`): apartado Adobe Experts Iberia. Abre con «Fechas que marcar», como las demás; Formación y Producto, «Próximamente».
@@ -23,7 +23,7 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `CLAUDE.md` | Instrucciones que Claude lee al abrir el repositorio; le obligan a seguir `DESIGN.md`. |
 | `assets/css/buscador.css`, `assets/js/buscador.js` | El buscador desplegable de Releases y de Actualidad. Es un requisito de `DESIGN.md` para todas esas páginas, también las futuras. |
 | `assets/js/actualidad.js` | La página «Actualidad», común a todas las herramientas. |
-| `assets/css/radar.css`, `assets/js/radar.js` | Sus piezas: fechas, noticias y seguimiento de la compra de Braze. |
+| `assets/css/radar.css`, `assets/js/radar.js` | Fechas (portadas), noticias y seguimiento de la compra de Braze (Actualidad). |
 | `assets/css/voces.css`, `assets/js/voces.js` | «Voces del sector». Cada experto sale en el apartado de su herramienta (campo `tool`); si una herramienta no tiene ninguno, no se muestra. |
 | `assets/css/motion.css`, `assets/js/motion.js` | Microinteracciones compartidas por todas las páginas. |
 | `assets/css/ruta.css`, `assets/js/ruta.js` | «Las próximas dos semanas», en las páginas de Sesiones. |
@@ -93,7 +93,7 @@ La web cuenta las visitas con [GoatCounter](https://www.goatcounter.com), en la 
 Las noticias viven en `data/actualidad.json`. Para cambiarlas, sustituye el archivo por la versión nueva (o edítalo con el lápiz en GitHub) y la web se republica sola.
 
 - `noticias`: `date` (AAAA-MM-DD), `cat` (`producto`, `mercado`, `eventos` o `corporativo`), `source` (nombre corto), `url`, `image` (déjalo vacío) y `title` / `why` en `es`, `en`, `fr` e `it`.
-- `fechas`: «Fechas que marcar»: `date`, `until` si es un periodo, `mes: true` si la fuente solo da el mes, `tipo` (`accion` obliga a hacer algo; `hito`, `evento` o `release`), `source`, `url`, `title` y `do` (qué hacer).
+- `fechas`: «Fechas que marcar», en la portada de la herramienta: `date`, `until` si es un periodo, `mes: true` si la fuente solo da el mes, `tipo` (`accion` obliga a hacer algo; `hito`, `evento` o `release`), `source`, `url`, `title` y `do` (qué hacer).
 - `destacada: true` en una sola noticia: la que se muestra en grande.
 - `voces`: «Voces del sector», artículos de expertos: `date`, `autor`, `tool` (`salesforce`, `braze` o `adobe`), `source`, `url`, `title` y `why`. Siempre resumen propio con enlace al original, nunca el texto copiado.
 - `salesforce.items`: igual, con `status` (`anunciado`, `rumoreado`, `disponible` o `analisis`) y `text` en lugar de `why`.

@@ -1,4 +1,4 @@
-/* Actualidad de cada herramienta: fechas que marcar, noticias y seguimiento de la compra de Braze. Lógica en assets/js/radar.js. */
+/* Piezas de cada herramienta: fechas que marcar (portada), noticias y seguimiento de la compra de Braze. Lógica en assets/js/radar.js. */
 /* Fechas: una línea con nodos, como la ruta de las portadas */
 .dates{background:var(--navy);color:var(--paper)}
 .dates .wrap{padding-top:var(--s7);padding-bottom:var(--s7)}
