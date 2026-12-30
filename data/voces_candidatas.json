@@ -2,6 +2,15 @@
  "_ayuda": "Lo escribe el robot (scripts/fetch_voces.py). No editar.",
  "candidatas": [
   {
+   "date": "2026-12-30",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-joining-and-unioning-data-with-logical-views-9a0aba678604",
+   "title": "SFMC Tips #472 : Tableau Next: Joining and Unioning Data with Logical Views",
+   "extracto": "In Tableau Next, you can build a data model for your analytical needs by selecting Data 360 data objects and configuring relationships, calculated fields, and other elements within a semantic model. You don’t need to consolidate all analytical requirements into a single massive semantic model. Instead, you can select the data required for each analytical purpose and build reusable semantic models. Tableau Next provides a feature called Logical View , which allows you to join or combine multiple data objects and treat them as a single data object. Logical Views support the following two methods"
+  },
+  {
    "date": "2026-12-29",
    "autor": "Nobuyuki Watanabe",
    "tool": "salesforce",
@@ -81,15 +90,6 @@
    "url": "https://medium.com/@marketingcloudtips/marketing-cloud-next-send-exclusions-using-the-global-exclusion-list-d42e4845b1e1",
    "title": "SFMC Tips #463 : Marketing Cloud Next: Send Exclusions Using the Global Exclusion List",
    "extracto": "In the Spring ’27 release of Marketing Cloud Next Growth & Advanced Editions , a new feature called Global Exclusion List was introduced to manage message send exclusions across an entire organization. By using the Global Exclusion List, you can register specific email addresses, phone numbers, and other contact points to control the sending of marketing messages across your organization without having to configure exclusion conditions for individual campaigns or flows. For example, the following use cases can be considered: Preventing emails from being sent to competitors’ email addresses Pre"
-  },
-  {
-   "date": "2026-12-22",
-   "autor": "Nobuyuki Watanabe",
-   "tool": "salesforce",
-   "source": "Medium",
-   "url": "https://medium.com/@marketingcloudtips/tableau-next-filtering-across-different-semantic-models-f814abfb2632",
-   "title": "SFMC Tips #462 : Tableau Next: Filtering Across Different Semantic Models",
-   "extracto": "In the Tableau Next Summer ’26 release, a new feature called Multi-Model Filtering was introduced. In Tableau Next, visualizations based on different semantic models can be placed on a single dashboard. By using Multi-Model Filtering, you can apply common filter conditions to multiple semantic models from a single filter widget without having to consolidate the semantic models. For example, if you have one semantic model for analyzing email engagement and another for analyzing product browsing behavior on a website, you can change the analysis period for both models using a single date filter."
   }
  ]
 }
