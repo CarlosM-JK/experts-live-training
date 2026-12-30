@@ -3,11 +3,15 @@
 - Copia las páginas (home del hub, apartado braze/ (sesiones, releases y actualidad) apartado salesforce/ (portada, sesiones y actualidad) y apartado adobe/ (portada y actualidad)) y la carpeta assets/.
 - Inserta los datos (sesiones, releases, valoraciones del grupo y observatorio) dentro de
   cada página que los usa, para que queden cifrados junto con la página y no se publiquen sueltos.
+- Añade a cada estilo y script propio su versión (?v=…, según su contenido): así el navegador nunca mezcla una
+  página nueva con código antiguo guardado, que la dejaría vacía.
 - Añade a cada página el contador de visitas de GoatCounter (ver README → "Analítica de visitas").
 Lo ejecuta GitHub Actions (.github/workflows/update.yml).
 """
+import hashlib
 import json
 import pathlib
+import re
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -71,6 +75,16 @@ def load(name: str) -> str:
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+def versionar(src: str, page: str) -> str:
+    """Añade ?v=<huella del contenido> a los .css y .js de assets/ que enlaza la página."""
+    def con_version(m: re.Match) -> str:
+        path = (ROOT / page).parent / m[2]
+        if not path.exists():
+            raise SystemExit(f"{page}: enlaza un archivo que no existe: {m[2]}")
+        return f'{m[1]}{m[2]}?v={hashlib.sha256(path.read_bytes()).hexdigest()[:10]}"'
+    return re.sub(r'((?:href|src)=")((?:\.\./)*assets/[^"?]+\.(?:css|js))"', con_version, src)
+
+
 def main() -> None:
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -79,6 +93,7 @@ def main() -> None:
     inline = {marker: load(name) for marker, name in DATA.items()}
     for page in PAGES:
         src = (ROOT / page).read_text(encoding="utf-8")
+        src = versionar(src, page)   # antes de insertar los datos, para tocar solo la página
         for marker, value in inline.items():
             src = src.replace(marker, value, 1)
         if src.count("</head>") != 1:

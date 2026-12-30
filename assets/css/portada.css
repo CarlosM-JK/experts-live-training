@@ -107,7 +107,7 @@
 .headlines button[aria-current="true"]{border-left-color:var(--red);background:var(--mist-2)}
 .headlines .src{font-size:12px;color:var(--text-3)}
 .headlines .h{font-size:var(--fs-s);font-weight:700;line-height:1.35;color:var(--navy)}
-.news .wrap>.more{display:inline-block;margin-top:var(--s6)}
+.news .wrap>.btn{margin-top:var(--s6)}
 @media (max-width:900px){.news-grid{grid-template-columns:1fr;gap:var(--s5)}.news-head h2{font-size:var(--fs-2xl)}}
 
 /* «Próximamente» (Salesforce) */
