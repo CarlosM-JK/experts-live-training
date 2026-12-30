@@ -11,6 +11,7 @@
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/hub.css">
 <link rel="stylesheet" href="../../assets/css/motion.css">
+<link rel="stylesheet" href="../../assets/css/ruta.css">
 <style>
 /* Sesiones: la próxima en horario ES, las siguientes destacadas, filtros y vista de lista o de mes.
    Rojo, lila y turquesa (--a-*) solo como color de datos (áreas). */
@@ -164,6 +165,8 @@ main>.container,#view{padding-top:var(--s6);padding-bottom:var(--s8)}
   </div>
 </header>
 
+<section class="route" id="route" aria-labelledby="routeT" hidden></section>
+
 <section class="featured">
   <div class="container">
     <div class="sec-head">
@@ -208,6 +211,7 @@ main>.container,#view{padding-top:var(--s6);padding-bottom:var(--s8)}
 </footer>
 
 <script src="../../assets/js/motion.js"></script>
+<script src="../../assets/js/ruta.js"></script>
 <script>
 /* Los datos se cargan de data/sessions.json, que actualiza el robot de GitHub Actions. */
 let EVENTS = [], UPDATED = null, LOADED = false, FAILED = false;
@@ -223,6 +227,7 @@ const I18N = {
  es:{ home:"Inicio", skip:"Ir al contenido", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", locale:"es-ES",
   h1:"Aprende Braze <em>en directo</em>, sin perderte ninguna sesión.",
   lead:"Todas las sesiones en directo de Braze Learning en hora de Madrid, organizadas por área. Elige, filtra y regístrate desde la ficha de cada sesión.",
+  routeD:"Sesiones en directo de Braze Learning en horario ES, en hora de Madrid.",
   nextEs:"Próxima en horario ES", noNextEs:"Sin sesiones próximas en horario ES", loading:"Cargando sesiones…", noData:"Datos no disponibles",
   today:"Hoy", tomorrow:"Mañana", inDays:n=>`En ${n} días`,
   stUp:"sesiones próximas", st14:"en las próximas 2 semanas", stEs:"en horario ES", stBoot:"bootcamps de certificación",
@@ -241,6 +246,7 @@ const I18N = {
  en:{ home:"Home", skip:"Skip to content", nav1:"Training", nav2:"Product", nav3:"News", locale:"en-GB",
   h1:"Learn Braze <em>live</em>, without missing a single session.",
   lead:"Every Braze Learning live session in Madrid time, organised by area. Browse, filter and register from each session page.",
+  routeD:"Braze Learning live sessions in Spain hours, in Madrid time.",
   nextEs:"Next in Spain hours", noNextEs:"No upcoming sessions in Spain hours", loading:"Loading sessions…", noData:"Data not available",
   today:"Today", tomorrow:"Tomorrow", inDays:n=>`In ${n} days`,
   stUp:"upcoming sessions", st14:"in the next 2 weeks", stEs:"in Spain hours", stBoot:"certification bootcamps",
@@ -259,6 +265,7 @@ const I18N = {
  fr:{ home:"Accueil", skip:"Aller au contenu", nav1:"Formation", nav2:"Produit", nav3:"Actualités", locale:"fr-FR",
   h1:"Apprenez Braze <em>en direct</em>, sans manquer aucune session.",
   lead:"Toutes les sessions en direct de Braze Learning à l'heure de Madrid, classées par domaine. Parcourez, filtrez et inscrivez-vous depuis la fiche de chaque session.",
+  routeD:"Sessions en direct de Braze Learning en horaire Espagne, à l'heure de Madrid.",
   nextEs:"Prochaine en horaire Espagne", noNextEs:"Aucune session à venir en horaire Espagne", loading:"Chargement des sessions…", noData:"Données indisponibles",
   today:"Aujourd'hui", tomorrow:"Demain", inDays:n=>`Dans ${n} jours`,
   stUp:"sessions à venir", st14:"dans les 2 prochaines semaines", stEs:"en horaire Espagne", stBoot:"bootcamps de certification",
@@ -277,6 +284,7 @@ const I18N = {
  it:{ home:"Home", skip:"Vai al contenuto", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", locale:"it-IT",
   h1:"Impara Braze <em>dal vivo</em>, senza perdere nessuna sessione.",
   lead:"Tutte le sessioni dal vivo di Braze Learning in orario di Madrid, organizzate per area. Sfoglia, filtra e iscriviti dalla scheda di ogni sessione.",
+  routeD:"Sessioni dal vivo di Braze Learning in orario Spagna, ora di Madrid.",
   nextEs:"Prossima in orario Spagna", noNextEs:"Nessuna sessione in arrivo in orario Spagna", loading:"Caricamento sessioni…", noData:"Dati non disponibili",
   today:"Oggi", tomorrow:"Domani", inDays:n=>`Tra ${n} giorni`,
   stUp:"sessioni in arrivo", st14:"nelle prossime 2 settimane", stEs:"in orario Spagna", stBoot:"bootcamp di certificazione",
@@ -372,6 +380,7 @@ function applyStatic(){
 }
 
 function renderTop(){
+  Ruta.render(document.getElementById("route"), EVENTS.filter(e=>e.es && e.lang!=="ja").map(e=>({title:short(e.title),url:e.url,ts:e.ts,y:e.y,m:e.m,d:e.d,hh:e.hhmm})), LANG, T().routeD);
   const up = EVENTS.filter(e=>e.ts>=now && e.lang==="en");
   const esUp = up.filter(e=>e.es);
   const next = esUp[0], cd=document.getElementById("nextCd");

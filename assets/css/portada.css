@@ -1,4 +1,4 @@
-/* Portadas de herramienta (braze/, salesforce/). Va después de hub.css. */
+/* Portadas de herramienta (braze/, salesforce/, adobe/). Va después de hub.css. */
 
 /* ---------- Cabecera con Chroco ---------- */
 .hero{position:relative;overflow:hidden}
@@ -40,51 +40,6 @@
 .em-happy{top:10px;left:120px;width:130px;height:80px}
 .em-happy span{position:absolute;animation:emBob 1.6s ease-in-out infinite}
 .em-happy span:nth-child(2){animation-delay:-.8s}
-
-/* ---------- La ruta: las próximas dos semanas ---------- */
-.route{background:var(--navy);color:var(--paper);overflow:hidden}
-.route .wrap{padding-top:var(--s6);padding-bottom:var(--s6)}
-.route-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s5);flex-wrap:wrap}
-.route-head h2{color:var(--paper);font-size:var(--fs-xl);font-stretch:var(--wide);letter-spacing:-.015em}
-.route-head p{font-size:var(--fs-s);color:#b7bde8}
-.route-scroll{margin-top:var(--s5);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3a3f9a transparent}
-.route-track{--line:76px;list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));min-width:960px;height:256px}
-.route-track::before{content:"";position:absolute;left:0;right:0;top:var(--line);height:2px;background:var(--sky);opacity:.55;transform-origin:left}
-.day{position:relative;border-left:1px solid rgba(140,170,255,.14)}
-.day:first-child{border-left:0}
-.day.we{background:rgba(255,255,255,.03)}
-.tick{display:flex;flex-direction:column;align-items:flex-start;padding:0 var(--s2);line-height:1}
-.tick small{font-size:12px;font-weight:600;color:#9aa2dc}
-.tick b{margin-top:4px;font-size:28px;font-weight:700;font-stretch:var(--narrow);color:var(--paper)}
-.day.we .tick b,.day.we .tick small{color:#5f66a8}
-.day.today .tick small{color:var(--paper);font-weight:800}
-.day.today .tick b{color:var(--sky)}
-.stop{position:absolute;left:var(--s2);right:0;top:calc(var(--line) - 8px);display:block;color:var(--paper);z-index:1}
-.stop:hover{color:var(--paper);z-index:3}
-.day.end .lbl{left:auto;right:calc(100% - 16px);text-align:right}
-.day.end .lbl b{text-align:right}
-.stop.tight .lbl{width:calc(100% - 4px);min-width:0}
-.node{display:block;width:16px;height:18px;background:var(--signal-2);box-shadow:none;transition:transform .2s var(--ease)}
-.stop.next .node{background:var(--paper);transform:scale(1.25)}
-.stop::before{content:"";position:absolute;left:7px;top:18px;width:2px;height:12px;background:rgba(140,170,255,.5)}
-.stop.far::before{height:84px}
-.lbl{position:absolute;left:0;top:32px;width:calc(200% - 6px);min-width:120px;font-size:13px;line-height:1.3;color:#dfe3ff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.stop.far .lbl{top:104px}
-.stop.deep::before{height:156px}
-.stop.deep .lbl{top:176px}
-.route-track.three{height:328px}
-.lbl b{display:block;font-size:15px;font-weight:700;font-stretch:var(--narrow);color:var(--sky)}
-.lbl small{display:block;margin-top:2px;color:#9aa2dc;font-weight:600}
-.stop.next .lbl b{color:var(--paper)}
-.stop:hover .node,.stop:focus-visible .node{transform:scale(1.35)}
-.stop:hover .lbl{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
-.stop:focus-visible{outline:2px solid var(--sky);outline-offset:4px}
-.route-track.empty-route::after{content:attr(data-empty);position:absolute;left:0;top:calc(var(--line) + 24px);font-size:var(--fs-s);color:#b7bde8}
-/* El único momento de movimiento: la ruta se dibuja al cargar */
-.route-track.draw::before{transform:scaleX(0)}
-.route-track.draw .stop{opacity:0;translate:0 6px}
-.route-track.draw.drawn::before{transform:scaleX(1);transition:transform 1.1s var(--ease)}
-.route-track.draw.drawn .stop{opacity:1;translate:0 0;transition:opacity .4s ease,translate .4s var(--ease);transition-delay:calc(250ms + var(--i) * 60ms)}
 
 /* ---------- Secciones ---------- */
 .sec .wrap{padding-top:var(--s8);padding-bottom:var(--s8);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s6) var(--s7);align-items:start}
@@ -162,23 +117,7 @@
 .soon-grid .tag{display:inline-block;margin-top:var(--s3);font-size:12px;font-weight:700;color:var(--text-3);border:1px solid var(--rule-2);padding:3px 8px}
 @media (max-width:700px){.soon-grid{grid-template-columns:1fr}}
 
-/* Ruta en móvil: vertical, solo los días con sesión */
 @media (max-width:700px){
   .stage{width:210px;margin-top:calc(-1 * var(--s4))}
   .chroco{scale:.6;margin:-60px 0 -70px}
-  .route-scroll{overflow:visible}
-  .route-track,.route-track.three{display:block;height:auto;min-width:0;padding-left:2px}
-  .route-track::before{left:8px;right:auto;top:6px;bottom:6px;width:2px;height:auto;transform-origin:top}
-  .route-track.draw::before{transform:scaleY(0)}
-  .route-track.draw.drawn::before{transform:scaleY(1)}
-  .day{display:none;border:0;background:none!important}
-  .day.has,.day.today{display:grid;grid-template-columns:44px 1fr;gap:var(--s4);padding:var(--s2) 0 var(--s2) 28px}
-  .tick{padding:0}
-  .tick b{font-size:24px}
-  .stop,.stop.far,.stop.deep{position:relative;left:0;right:auto;top:auto;display:block;padding-top:2px}
-  .stop::before{display:none}
-  .node{position:absolute;left:-89px;top:6px}
-  .lbl,.stop.far .lbl,.stop.deep .lbl,.day.end .lbl,.stop.tight .lbl{position:static;width:auto;min-width:0;text-align:left;-webkit-line-clamp:4}
-  .day.end .lbl b{text-align:left}
-  .route-track.empty-route::after{position:static;display:block;padding:var(--s2) 0 0 28px}
 }

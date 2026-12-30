@@ -1,12 +1,11 @@
-/* Portadas de cada herramienta (braze/, salesforce/): idioma, Chroco, la ruta de las
-   próximas dos semanas, la agenda, las releases y la actualidad.
+/* Portadas de cada herramienta (braze/, salesforce/, adobe/): idioma, Chroco, la agenda, las releases y
+   la actualidad. «Fechas que marcar» la dibuja Radar.dates desde cfg.extra.
    Los datos van dentro de cada página (los inserta scripts/build_site.py y quedan cifrados);
    este archivo solo contiene la lógica, sin datos. */
 (function(){
   "use strict";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const $ = id => document.getElementById(id);
-  const DAY = 864e5;
 
   function start(cfg){
     const I18N = cfg.I18N;
@@ -14,44 +13,7 @@
     try { const s = localStorage.getItem("blt-lang"); if (I18N[s]) LANG = s; else { const n=(navigator.language||"").slice(0,2); if (I18N[n]) LANG = n; } } catch(e) {}
     const T = () => I18N[LANG];
     const tr = o => (o||{})[LANG] || (o||{}).es || "";
-    const todayKey = () => new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
     const mon = (m,style) => new Intl.DateTimeFormat(T().locale,{month:style||"short",timeZone:"UTC"}).format(new Date(Date.UTC(2026,m-1,15))).replace(".","");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    /* ---- Ruta: los próximos 14 días, cada sesión en su día ---- */
-    function renderRoute(first){
-      const box = $("route"); if(!box) return;
-      const tk = todayKey(), t0 = Date.parse(tk+"T00:00:00Z");
-      const list = cfg.sessions().filter(e => e.ts >= Date.now() - 36e5).sort((a,b)=>a.ts-b.ts);
-      const byDay = {};
-      list.forEach(e => { const k = Math.round((Date.UTC(e.y,e.m-1,e.d)-t0)/DAY); if(k>=0 && k<14) (byDay[k]=byDay[k]||[]).push(e); });
-      let n = 0, html = "";
-      const free = [-1,-1,-1]; let deep = false;
-      for(let k=0;k<14;k++){
-        const d = new Date(t0 + k*DAY), dow = d.getUTCDay(), evs = byDay[k] || [];
-        const cls = ["day"]; if(dow===0||dow===6) cls.push("we"); if(k===0) cls.push("today"); if(k>=12) cls.push("end"); if(evs.length) cls.push("has");
-        let stop = "";
-        if(evs.length){
-          /* Cada etiqueta ocupa dos días; se reparte entre dos alturas para que no se pisen */
-          const e = evs[0]; n++;
-          const a = k>=12 ? k-2 : k, b = k>=12 ? k : k+1;
-          let lv = free.findIndex(x => x < a), tight = "";
-          if(lv < 0){ lv = free.indexOf(Math.min(...free)); tight = " tight"; free[lv] = k; } else free[lv] = b;
-          if(lv === 2) deep = true;
-          const side = ["near","far","deep"][lv] + tight;
-          stop = `<a class="stop ${side}${n===1?" next":""}" href="${esc(e.url)}" target="_blank" rel="noopener" style="--i:${k}">
-            <span class="node hex" aria-hidden="true"></span>
-            <span class="lbl"><b class="num">${e.hh}</b> ${esc(e.title)}${evs.length>1?` <small>${T().more(evs.length-1)}</small>`:""}</span></a>`;
-        }
-        html += `<li class="${cls.join(" ")}"><span class="tick"><small>${k===0?T().today:T().dow[dow]}</small><b class="num">${d.getUTCDate()}</b></span>${stop}</li>`;
-      }
-      box.innerHTML = html;
-      box.classList.toggle("empty-route", !n);
-      box.classList.toggle("three", deep);
-      box.dataset.empty = T().routeEmpty;
-      if(first && !reduce){ box.classList.add("draw"); requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add("drawn"))); }
-      else box.classList.add("drawn");
-    }
 
     /* ---- Agenda: las seis siguientes ---- */
     function renderAgenda(){
@@ -152,21 +114,21 @@
       (function tick(){ el.dataset.mood = seq[k][0]; setTimeout(()=>{ k=(k+1)%seq.length; tick(); }, seq[k][1]); })();
     })();
 
-    function renderAll(first){
+    function renderAll(){
       document.documentElement.lang = LANG;
       document.querySelectorAll("[data-t]").forEach(el => { const v=T()[el.dataset.t]; if(typeof v==="string") el.textContent = v; });
       document.querySelectorAll("[data-t-title]").forEach(el => el.title = T()[el.dataset.tTitle]);
       document.querySelectorAll("[data-t-aria]").forEach(el => el.setAttribute("aria-label", T()[el.dataset.tAria]));
       document.querySelectorAll(".hub-langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===LANG));
-      renderRoute(first); renderAgenda(); renderReleases(); renderNews();
+      renderAgenda(); renderReleases(); renderNews();
       if(cfg.extra) cfg.extra(LANG);   /* bloques propios de una portada */
     }
-    document.querySelectorAll(".hub-langs button").forEach(b => b.onclick = () => { LANG=b.dataset.lang; try{localStorage.setItem("blt-lang",LANG);}catch(e){} renderAll(false); });
-    renderAll(true);
+    document.querySelectorAll(".hub-langs button").forEach(b => b.onclick = () => { LANG=b.dataset.lang; try{localStorage.setItem("blt-lang",LANG);}catch(e){} renderAll(); });
+    renderAll();
 
     /* Vista previa local: si la página no lleva los datos insertados, los lee de data/ */
     const need = cfg.need ? cfg.need() : {};
-    Object.keys(need).filter(u=>need[u]).forEach(u => fetch(u).then(r=>r.json()).then(j=>{ cfg.load[u](j); renderAll(false); }).catch(()=>{}));
+    Object.keys(need).filter(u=>need[u]).forEach(u => fetch(u).then(r=>r.json()).then(j=>{ cfg.load[u](j); renderAll(); }).catch(()=>{}));
   }
   window.Portada = { start, esc };
 })();

@@ -6,7 +6,7 @@ Guía corta para que cualquier página nueva del hub (o cualquier cambio que pid
 
 **Lo que viene, primero.** El hub sirve para saber qué sesión hay, qué ha salido y qué se mueve alrededor de cada herramienta. Cada página abre con información real (la próxima sesión, el último lanzamiento, la última noticia), no con decoración.
 
-Una sola audacia por página: en las portadas es la **ruta de las próximas dos semanas**, una línea con nodos hexagonales que coloca cada sesión en su día, como un recorrido de marketing automation. El resto de la página es tranquilo y ordenado.
+Una sola audacia por página: en las portadas es **«Fechas que marcar»**, y en las páginas de Sesiones, la **ruta de las próximas dos semanas**: líneas con nodos hexagonales que colocan cada fecha o sesión en su sitio, como un recorrido de marketing automation. El resto de la página es tranquilo y ordenado.
 
 ## Color
 
@@ -40,7 +40,7 @@ Una sola familia, **Archivo** variable (peso 100–900 y anchura 62–125 %), al
 - Numeración (01, 02…) solo si el contenido es de verdad una secuencia.
 - El hexágono es un **nodo**: marca puntos en rutas y cronologías. La malla hexagonal aparece una vez, en la cabecera de las portadas.
 - Esquinas: superficies rectas; solo chips, interruptores y botones de idioma son redondeados.
-- Movimiento: siempre como respuesta a una acción, según el apartado «Microinteracciones». Al cargar solo se dibuja la ruta (portadas), cuentan las cifras (páginas interiores) y entra la página según la dirección. Nada de tarjetas que suben al pasar el ratón. Siempre se respeta `prefers-reduced-motion`.
+- Movimiento: siempre como respuesta a una acción, según el apartado «Microinteracciones». Al cargar solo se dibuja la ruta (Sesiones), cuentan las cifras (páginas interiores) y entra la página según la dirección. Nada de tarjetas que suben al pasar el ratón. Siempre se respeta `prefers-reduced-motion`.
 - Nada que rote solo: los carruseles automáticos se sustituyen por listas que se ven enteras.
 
 ## Microinteracciones
@@ -76,6 +76,10 @@ La mascota del grupo. Va siempre sobre fondo claro, en la cabecera de las portad
 ## Componentes compartidos (`hub.css`)
 
 `hub-top` (cabecera con marca, navegación y idioma) · `hub-foot` (pie) · `wrap` (contenedor) · `btn` · `chip` · `pill` (GA, beta, early access) · `page-head` y `stat` (cabecera de páginas interiores) · `empty` · controles de filtro (`search`, `switch`, `select`, `seg`) · utilidades `num`, `hex`, `sr-only` · `voz` (artículo de un experto, en `voces.css`) · `dates` (fechas con nodos; las que obligan a actuar llevan el hexágono blanco y la etiqueta «Actuar») y `pick` (noticia corta con estado de disponibilidad), en `radar.css` · `track` (seguimiento por pasos, hoy la compra de Braze), en `radar.css`.
+
+**Portada de cada herramienta:** después de la cabecera con Chroco va siempre «Fechas que marcar», con los mismos datos que en Actualidad. Le siguen los resúmenes de Formación, Producto y Actualidad que ya existan.
+
+**Página de Sesiones:** después de la cabecera va la ruta de las próximas dos semanas (`assets/css/ruta.css` y `assets/js/ruta.js`), solo con las sesiones en horario ES.
 
 **Página «Actualidad»:** es la misma en todas las herramientas y en este orden: «Fechas que marcar», «Lo que importa ahora», seguimiento (solo si hay algo que seguir, como la compra de Braze) y «Voces del sector». La monta `assets/js/actualidad.js`; un cambio ahí llega a todas. Los títulos de estos apartados van solos, sin frase explicativa al lado, y un apartado sin contenido no se muestra.
 

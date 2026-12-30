@@ -3,12 +3,12 @@
 Web interna de los grupos de referentes de Marketing Automation de Jakala, protegida con contraseña.
 
 - **Home** (`index.html`): elige herramienta. Braze, Salesforce y Adobe están activas. Logos oficiales en `assets/logos/`.
-- **Braze · Portada** (`braze/index.html`): apartado del grupo Braze Experts Iberia con Chroco, próximas sesiones en horario ES, las últimas releases y Actualidad Braze.
-- **Salesforce · Portada** (`salesforce/index.html`): apartado Salesforce Experts Iberia con Chroco, las próximas sesiones y lo último de Actualidad; Producto, «Próximamente».
+- **Braze · Portada** (`braze/index.html`): apartado del grupo Braze Experts Iberia con Chroco, «Fechas que marcar», próximas sesiones en horario ES, las últimas releases y Actualidad Braze.
+- **Salesforce · Portada** (`salesforce/index.html`): apartado Salesforce Experts Iberia con Chroco, «Fechas que marcar», las próximas sesiones y lo último de Actualidad; Producto, «Próximamente».
 - **Salesforce · Actualidad** (`salesforce/actualidad/index.html`): «Fechas que marcar» (cambios que obligan a actuar y calendario de releases), una selección corta de noticias y «Voces del sector» con los expertos en Salesforce.
 - **Salesforce · Sesiones** (`salesforce/sesiones/index.html`): próximos webinars de Salesforce (webs global, Europa y España) en hora de Madrid, por área y producto, marcando los de horario ES.
 - **Braze · Actualidad** (`braze/actualidad/index.html`): el mismo diseño, más el seguimiento de la compra por Salesforce.
-- **Adobe · Portada** (`adobe/index.html`): apartado Adobe Experts Iberia. Abre con las fechas que marcar, porque todavía no tiene sesiones; Formación y Producto, «Próximamente».
+- **Adobe · Portada** (`adobe/index.html`): apartado Adobe Experts Iberia. Abre con «Fechas que marcar», como las demás; Formación y Producto, «Próximamente».
 - **Adobe · Actualidad** (`adobe/actualidad/index.html`): el mismo diseño. «Voces del sector» aparecerá sola cuando haya algún experto de Adobe.
 - **Sesiones** (`braze/sesiones/index.html`): calendario de las sesiones en directo de [Braze Learning](https://learning.braze.com/calendar) en hora de Madrid.
 - **Releases** (`braze/releases/index.html`): lanzamientos de Braze desde 2026 en una cronología con índice por meses; cada lanzamiento se despliega y muestra sus novedades en pestañas por sección, con la valoración del grupo. La portada muestra los cuatro últimos. Tiene un buscador desplegable (icono de lupa) que busca en todos los lanzamientos a la vez; como las fichas están en inglés, la lista `ALIAS` de `assets/js/buscador.js` traduce los términos habituales en español, francés e italiano.
@@ -26,7 +26,8 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `assets/css/radar.css`, `assets/js/radar.js` | Sus piezas: fechas, noticias y seguimiento de la compra de Braze. |
 | `assets/css/voces.css`, `assets/js/voces.js` | «Voces del sector». Cada experto sale en el apartado de su herramienta (campo `tool`); si una herramienta no tiene ninguno, no se muestra. |
 | `assets/css/motion.css`, `assets/js/motion.js` | Microinteracciones compartidas por todas las páginas. |
-| `assets/css/portada.css`, `assets/js/portada.js` | Diseño y lógica de las portadas de cada herramienta (Chroco, la ruta de las próximas dos semanas, agenda, releases y actualidad). Sin datos: los datos siguen dentro de cada página, cifrados. |
+| `assets/css/ruta.css`, `assets/js/ruta.js` | «Las próximas dos semanas», en las páginas de Sesiones. |
+| `assets/css/portada.css`, `assets/js/portada.js` | Diseño y lógica de las portadas de cada herramienta (Chroco, agenda, releases y actualidad). Sin datos: los datos siguen dentro de cada página, cifrados. |
 | `assets/fonts/` | Tipografía Archivo (licencia OFL), alojada aquí en vez de en Google Fonts. |
 | `scripts/redirects/` | Redirigen las direcciones antiguas (`/sesiones/`, `/releases/`, `/actualidad/`) a `/braze/…`. |
 | `assets/` | Logos de Jakala, logos de las herramientas (`logos/`), las tres poses de Chroco, ilustraciones, estilos, scripts y tipografía. |

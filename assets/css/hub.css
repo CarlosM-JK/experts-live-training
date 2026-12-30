@@ -127,7 +127,7 @@ img,svg{display:block;max-width:100%}
 .page-head p{margin-top:var(--s4);font-size:var(--fs-l);color:var(--text-2);max-width:52ch;line-height:1.5}
 .stats{display:flex;gap:var(--s4) var(--s7);flex-wrap:wrap}
 .stat b{display:block;font-size:56px;font-weight:700;font-stretch:var(--narrow);line-height:.9;color:var(--navy);font-variant-numeric:tabular-nums}
-.stat span{display:block;margin-top:var(--s2);font-size:var(--fs-xs);font-weight:600;color:var(--text-3)}
+.stat>span{display:block;margin-top:var(--s2);font-size:var(--fs-xs);font-weight:600;color:var(--text-3)}
 
 /* ---------- Estados ---------- */
 .empty{padding:var(--s7) var(--s6);border:1px dashed var(--rule-2);color:var(--text-2);text-align:center;background:var(--paper)}

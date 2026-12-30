@@ -11,6 +11,7 @@
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/hub.css">
 <link rel="stylesheet" href="../assets/css/motion.css">
+<link rel="stylesheet" href="../assets/css/radar.css">
 <link rel="stylesheet" href="../assets/css/portada.css">
 </head>
 <body>
@@ -61,15 +62,7 @@
   </div>
 </section>
 
-<section class="route" aria-labelledby="routeT">
-  <div class="wrap">
-    <div class="route-head">
-      <h2 id="routeT" data-t="routeT"></h2>
-      <p data-t="routeD"></p>
-    </div>
-    <div class="route-scroll"><ol class="route-track" id="route"></ol></div>
-  </div>
-</section>
+<section class="dates" id="dates" hidden></section>
 
 <section class="sec" id="formacion" aria-labelledby="s1t">
   <div class="wrap">
@@ -116,6 +109,7 @@
 </footer>
 
 <script src="../assets/js/motion.js"></script>
+<script src="../assets/js/radar.js"></script>
 <script src="../assets/js/portada.js"></script>
 <script>
 let INLINE = /*__SESSIONS__*/null;
@@ -128,7 +122,6 @@ const I18N = {
   h1:"Braze, contado por quienes lo usamos.",
   lead:"Formación, novedades de producto y lo que se mueve alrededor de Braze, contado por y para el equipo de Jakala.",
   chroco:"Chroco, la mascota del grupo", locale:"es-ES",
-  routeT:"Las próximas dos semanas", routeD:"Sesiones en directo de Braze Learning en horario ES, en hora de Madrid.", today:"Hoy", routeEmpty:"No hay sesiones en horario ES en los próximos 14 días.", more:n=>`+${n} más`,
   s1t:"Sesiones de formación", s1d:"El calendario en directo de Braze Learning, en hora de Madrid y ordenado por área.", s1cta:"Ver todas las sesiones",
   s2t:"Releases de Braze", s2d:"Cada novedad explicada: qué es, para qué casos de uso sirve y si la tenemos en GA.", s2cta:"Ver todas las releases",
   s2hl:"Destacados", s2nov:"novedades", s2latest:"Última", s2live:"Los cuatro últimos lanzamientos. Fuente: release notes oficiales de Braze.",
@@ -142,7 +135,6 @@ const I18N = {
   h1:"Braze, told by the people who use it.",
   lead:"Training, product news and what is happening around Braze, by and for the Jakala team.",
   chroco:"Chroco, the group's mascot", locale:"en-GB",
-  routeT:"The next two weeks", routeD:"Braze Learning live sessions in Spain hours, in Madrid time.", today:"Today", routeEmpty:"No sessions in Spain hours in the next 14 days.", more:n=>`+${n} more`,
   s1t:"Training sessions", s1d:"Braze Learning's live calendar, in Madrid time and sorted by area.", s1cta:"See all sessions",
   s2t:"Braze releases", s2d:"Every new feature explained: what it is, which use cases it enables and whether we have it in GA.", s2cta:"See all releases",
   s2hl:"Highlights", s2nov:"updates", s2latest:"Latest", s2live:"The four latest releases. Source: Braze's official release notes.",
@@ -156,7 +148,6 @@ const I18N = {
   h1:"Braze, raconté par ceux qui l'utilisent.",
   lead:"Formation, nouveautés produit et actualité autour de Braze, par et pour l'équipe Jakala.",
   chroco:"Chroco, la mascotte du groupe", locale:"fr-FR",
-  routeT:"Les deux prochaines semaines", routeD:"Sessions en direct de Braze Learning en horaire Espagne, à l'heure de Madrid.", today:"Aujourd'hui", routeEmpty:"Aucune session en horaire Espagne dans les 14 prochains jours.", more:n=>`+${n} autres`,
   s1t:"Sessions de formation", s1d:"Le calendrier en direct de Braze Learning, à l'heure de Madrid et classé par domaine.", s1cta:"Voir toutes les sessions",
   s2t:"Releases Braze", s2d:"Chaque nouveauté expliquée : ce que c'est, les cas d'usage possibles et si nous l'avons en GA.", s2cta:"Voir toutes les releases",
   s2hl:"À retenir", s2nov:"nouveautés", s2latest:"Dernière", s2live:"Les quatre derniers lancements. Source : release notes officielles de Braze.",
@@ -170,7 +161,6 @@ const I18N = {
   h1:"Braze, raccontato da chi lo usa.",
   lead:"Formazione, novità di prodotto e ciò che succede intorno a Braze, da e per il team Jakala.",
   chroco:"Chroco, la mascotte del gruppo", locale:"it-IT",
-  routeT:"Le prossime due settimane", routeD:"Sessioni dal vivo di Braze Learning in orario Spagna, ora di Madrid.", today:"Oggi", routeEmpty:"Nessuna sessione in orario Spagna nei prossimi 14 giorni.", more:n=>`+${n} altre`,
   s1t:"Sessioni di formazione", s1d:"Il calendario dal vivo di Braze Learning, in orario di Madrid e ordinato per area.", s1cta:"Vedi tutte le sessioni",
   s2t:"Release di Braze", s2d:"Ogni novità spiegata: cos'è, quali casi d'uso abilita e se l'abbiamo in GA.", s2cta:"Vedi tutte le release",
   s2hl:"In evidenza", s2nov:"novità", s2latest:"Ultima", s2live:"Le ultime quattro release. Fonte: release notes ufficiali di Braze.",
@@ -214,6 +204,7 @@ function sessions(){
 Portada.start({
   I18N, sessions, base:"../",
   releases:()=>RELEASES, relnotes:()=>RELNOTES, act:()=>ACT,
+  extra:lang=>Radar.dates(document.getElementById("dates"),ACT&&ACT.fechas,lang,5),
   load:{ "../data/sessions.json":j=>INLINE=j, "../data/releases.json":j=>RELEASES=j, "../data/releases_notas.json":j=>RELNOTES=j, "../data/actualidad.json":j=>ACT=j },
   need:()=>({ "../data/sessions.json":!INLINE, "../data/releases.json":!RELEASES, "../data/releases_notas.json":!RELNOTES, "../data/actualidad.json":!ACT })
 });
