@@ -55,9 +55,9 @@ Son una norma del hub: se aplican a todo lo que ya existe y a todo lo nuevo. El 
 | Tarjeta que crece (*expanding cards*) | Se abre desde su sitio, sin mover su cabecera | `.fold > .fold-in` y la clase `open` | Lanzamientos de Releases, «Voces del sector» |
 | Luz bajo el ratón (*mouse spotlight*) | Ilumina el punto exacto del cursor | Selectores en `motion.css` y `SPOT` en `motion.js` | Malla de las portadas, herramientas, filas de sesiones y releases |
 | Icono que se transforma (*icon morphing*) | Un trazo se convierte en otro | `Motion.morph`; los dos trazos necesitan los mismos comandos y el mismo número de puntos | Lupa y cruz del buscador, flecha de Releases |
-| Botón que se expande (*expanding buttons*) | El texto aparece solo cuando hace falta | `.btn.peek`, siempre con `aria-label`; en táctil el texto se ve siempre | «Ver sesión», buscador de Releases |
+| Botón que se expande (*expanding buttons*) | El texto aparece solo cuando hace falta | `.btn.peek`, siempre con `aria-label`; en táctil el texto se ve siempre | «Ver sesión», buscador de Releases y Actualidad |
 | Dirección (*slide direction*) | Avanzar entra por la derecha; volver, por la izquierda | `Motion.slide(el, dir)` | Pestañas, meses, Lista/Mes, noticias y cambio de página |
-| Reordenación visible (*animated sorting*) | Cada fila viaja a su nuevo sitio | `Motion.flip`, con un `data-k` único en cada elemento | Filtros de sesiones y noticias, buscador |
+| Reordenación visible (*animated sorting*) | Cada fila viaja a su nuevo sitio | `Motion.flip`, con un `data-k` único en cada elemento | Filtros de sesiones y noticias, buscador de Releases y Actualidad |
 | Arrastrar y soltar (*drag and drop*) | Los demás elementos se apartan mientras se arrastra, no al soltar | Recolocar con `Motion.flip` en cada cambio de hueco; ofrecer también botones o teclado | Todavía no hay nada que ordenar |
 | Deshacer (*animated undo*) | Lo borrado se ve salir y, al deshacer, vuelve al mismo sitio | `Motion.flip` al borrar y al restaurar, con un aviso «Deshacer» | Todavía no hay nada que borrar |
 | Interrumpible (*interruptible*) | Si se cambia de idea a mitad, responde al momento | Transiciones CSS o funciones de `Motion`: parten de lo que se ve en ese instante. Nunca bloquear clics ni esperar a que termine una animación | Todas |
@@ -79,6 +79,17 @@ La mascota del grupo. Va siempre sobre fondo claro, en la cabecera de las portad
 
 **Página «Actualidad»:** es la misma en todas las herramientas y en este orden: «Fechas que marcar», «Lo que importa ahora», seguimiento (solo si hay algo que seguir, como la compra de Braze) y «Voces del sector». La monta `assets/js/actualidad.js`; un cambio ahí llega a todas. Los títulos de estos apartados van solos, sin frase explicativa al lado, y un apartado sin contenido no se muestra.
 
+### Requisito: buscador en Releases y Actualidad
+
+**Toda página de Releases (o Producto) y de Actualidad, de cualquier herramienta actual o futura, lleva el buscador desplegable.** No hace falta que nadie lo pida: una de estas páginas sin buscador está incompleta.
+
+- **Dónde:** en la cabecera, debajo del texto de introducción, y siempre cerrado al entrar. Es una lupa que se abre en un campo y se convierte en cruz.
+- **Código:** `assets/js/buscador.js` y `assets/css/buscador.css`. Se monta con `Buscador.mount` y se filtra con `Buscador.consulta`; no se copia ni se hace otro.
+- **Qué busca:** todo el contenido de la página, también lo que está plegado. Cada palabra cuenta desde su inicio y sin importar tildes ni mayúsculas. Si el contenido solo está en inglés, la lista `ALIAS` traduce los términos habituales.
+- **Qué enseña:** el número de resultados, las coincidencias marcadas y solo los apartados con resultados. Si no hay ninguno, un mensaje que lo dice.
+- **Cómo se cierra:** con la cruz, con Esc o al salir con el campo vacío; la página vuelve a su estado normal.
+- **Textos** (etiqueta, ejemplo, resultados y sin resultados) en ES, EN, FR e IT.
+
 Logos de herramientas: los oficiales, sin fondo ni placa. Salesforce usa el logo general (`salesforce-general.png`), nunca el de Marketing Cloud, porque el apartado cubre toda la plataforma.
 
 ## Al crear una página nueva
@@ -86,4 +97,5 @@ Logos de herramientas: los oficiales, sin fondo ni placa. Salesforce usa el logo
 1. Enlaza `assets/css/hub.css` y `assets/css/motion.css`, carga `assets/js/motion.js` antes del script de la página y copia la cabecera y el pie de una página hermana.
 2. Usa las variables; si necesitas un color o tamaño nuevo, añádelo aquí y en `hub.css`, no en la página.
 3. Repasa la tabla de microinteracciones y aplica las que correspondan. Pruébala en escritorio, en móvil y con «reducir movimiento».
-4. Añade la página a `PAGES` en `scripts/build_site.py` y a la comprobación del workflow.
+4. Si es de Releases o de Actualidad, comprueba que lleva el buscador (ver el requisito de arriba).
+5. Añade la página a `PAGES` en `scripts/build_site.py` y a la comprobación del workflow.

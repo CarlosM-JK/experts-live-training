@@ -11,7 +11,7 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 - **Adobe · Portada** (`adobe/index.html`): apartado Adobe Experts Iberia. Abre con las fechas que marcar, porque todavía no tiene sesiones; Formación y Producto, «Próximamente».
 - **Adobe · Actualidad** (`adobe/actualidad/index.html`): el mismo diseño. «Voces del sector» aparecerá sola cuando haya algún experto de Adobe.
 - **Sesiones** (`braze/sesiones/index.html`): calendario de las sesiones en directo de [Braze Learning](https://learning.braze.com/calendar) en hora de Madrid.
-- **Releases** (`braze/releases/index.html`): lanzamientos de Braze desde 2026 en una cronología con índice por meses; cada lanzamiento se despliega y muestra sus novedades en pestañas por sección, con la valoración del grupo. La portada muestra los cuatro últimos. Tiene un buscador desplegable (icono de lupa) que busca en todos los lanzamientos a la vez; como las fichas están en inglés, la lista `ALIAS` de la propia página traduce los términos habituales en español, francés e italiano.
+- **Releases** (`braze/releases/index.html`): lanzamientos de Braze desde 2026 en una cronología con índice por meses; cada lanzamiento se despliega y muestra sus novedades en pestañas por sección, con la valoración del grupo. La portada muestra los cuatro últimos. Tiene un buscador desplegable (icono de lupa) que busca en todos los lanzamientos a la vez; como las fichas están en inglés, la lista `ALIAS` de `assets/js/buscador.js` traduce los términos habituales en español, francés e italiano.
 
 ## Cómo funciona
 
@@ -21,6 +21,7 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `assets/css/hub.css` | Estilos compartidos por todas las páginas: colores, tipografía, cabecera, pie, botones, filtros. Las reglas de diseño están en `DESIGN.md`. |
 | `DESIGN.md` | **Indicaciones de diseño de la web**: colores, tipografía, componentes y microinteracciones. Es la referencia para cualquier página actual o futura. |
 | `CLAUDE.md` | Instrucciones que Claude lee al abrir el repositorio; le obligan a seguir `DESIGN.md`. |
+| `assets/css/buscador.css`, `assets/js/buscador.js` | El buscador desplegable de Releases y de Actualidad. Es un requisito de `DESIGN.md` para todas esas páginas, también las futuras. |
 | `assets/js/actualidad.js` | La página «Actualidad», común a todas las herramientas. |
 | `assets/css/radar.css`, `assets/js/radar.js` | Sus piezas: fechas, noticias y seguimiento de la compra de Braze. |
 | `assets/css/voces.css`, `assets/js/voces.js` | «Voces del sector». Cada experto sale en el apartado de su herramienta (campo `tool`); si una herramienta no tiene ninguno, no se muestra. |

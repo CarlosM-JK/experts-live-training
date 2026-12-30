@@ -11,6 +11,7 @@
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/hub.css">
 <link rel="stylesheet" href="../../assets/css/motion.css">
+<link rel="stylesheet" href="../../assets/css/buscador.css">
 <link rel="stylesheet" href="../../assets/css/voces.css">
 <link rel="stylesheet" href="../../assets/css/radar.css">
 </head>
@@ -38,6 +39,7 @@
     <div>
       <h1 data-t="title"></h1>
       <p data-t="lead"></p>
+      <div class="find-row"><div id="find"></div><p class="find-n" id="found" role="status"></p></div>
     </div>
   </div>
 </section>
@@ -45,7 +47,7 @@
 <section class="dates" id="dates" hidden></section>
 <section class="picks" id="picks" hidden></section>
 <section class="voces" id="voces" aria-labelledby="vocesT" hidden></section>
-<div class="wrap" id="noneBox" style="padding-top:var(--s7);padding-bottom:var(--s8)" hidden><p class="empty" id="none" data-t="noData"></p></div>
+<div class="wrap" id="noneBox" style="padding-top:var(--s7);padding-bottom:var(--s8)" hidden><p class="empty" id="none" role="status"></p></div>
 </main>
 
 <footer class="hub-foot">
@@ -56,6 +58,7 @@
 </footer>
 
 <script src="../../assets/js/motion.js"></script>
+<script src="../../assets/js/buscador.js"></script>
 <script src="../../assets/js/voces.js"></script>
 <script src="../../assets/js/radar.js"></script>
 <script src="../../assets/js/actualidad.js"></script>

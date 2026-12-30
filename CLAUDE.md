@@ -6,6 +6,7 @@ Web interna Experts Iberia (Jakala). El funcionamiento general está en `README.
 
 - **`DESIGN.md` es la única fuente de verdad del diseño** (color, tipografía, componentes y microinteracciones). Léelo entero antes de crear o cambiar una página, y aplica sus normas sin que haya que pedirlo.
 - Reutiliza `assets/css/hub.css`, `assets/css/motion.css` y `assets/js/motion.js`. No copies esos estilos ni animaciones dentro de una página.
+- Toda página de Releases o de Actualidad lleva el buscador desplegable (requisito en `DESIGN.md`).
 - Si Carlos decide un criterio de diseño nuevo, añádelo a `DESIGN.md` en el mismo commit.
 - `braze/sesiones/` y `salesforce/sesiones/` son páginas gemelas: los cambios de diseño van en las dos.
 

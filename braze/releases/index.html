@@ -11,6 +11,7 @@
 <link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/hub.css">
 <link rel="stylesheet" href="../../assets/css/motion.css">
+<link rel="stylesheet" href="../../assets/css/buscador.css">
 <style>
 /* Releases: índice por meses + lanzamientos plegables con pestañas por sección.
    Datos de data/releases.json (robot diario) y valoraciones de data/releases_notas.json. */
@@ -75,24 +76,11 @@
 .pod .chap button[aria-current="true"]{background:var(--paper);color:var(--navy);border-color:var(--paper)}
 .pod .chap button[aria-current="true"] .ts{color:var(--signal)}
 .pod .chap button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-/* Buscador desplegable: un icono que se abre en campo de texto (solo en esta página) */
-.find{display:flex;align-items:center;width:44px;height:44px;margin-top:var(--s5);border:1px solid var(--navy);border-radius:var(--pill);background:var(--paper);overflow:hidden;transition:width .32s var(--ease),border-color .15s}
-.find:hover{border-color:var(--signal)}
-.find.open{width:min(420px,100%);border-color:var(--signal)}
-.find:focus-within{outline:2px solid var(--signal);outline-offset:3px}
-.find button{flex:none;width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--navy);cursor:pointer}
-.find button:hover{color:var(--signal)}
-.find button:focus-visible,.find input:focus-visible{outline:none}
-.find input{flex:1;min-width:0;height:42px;padding:0;border:0;background:none;color:var(--text);font:500 var(--fs-m) var(--font);appearance:none;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
-.find input::placeholder{color:var(--text-3);opacity:1}
-.find input::-webkit-search-cancel-button{display:none}
-.find.open input{visibility:visible;opacity:1;transition:opacity .2s}
 .found{margin:0 0 var(--s4);font-size:var(--fs-s);font-weight:600;color:var(--text-2)}
 .found:empty{display:none}
 .rel-btn.static{cursor:default}
 .rel-btn.static:hover b{color:var(--navy)}
 .item .sec{font-size:var(--fs-xs);font-weight:600;color:var(--text-3)}
-.item mark{background:#d5deff;color:inherit;padding:0 1px}
 @media (max-width:900px){.index{position:static;max-width:none;flex-direction:row;flex-wrap:wrap;gap:var(--s1)}.index .yr{width:100%}.index a{margin-left:0;border:1px solid var(--rule);border-radius:var(--pill);padding:var(--s1) var(--s3)}.index a[aria-current="true"]{border-color:var(--navy)}}
 @media (max-width:640px){.tlw{padding-left:28px}.tlw::before{left:5px}.rel .node{left:-28px;width:14px;height:16px;top:30px}.rel-btn .when b{font-size:var(--fs-xl)}}
 </style>
@@ -121,10 +109,7 @@
     <div>
       <h1 data-t="title"></h1>
       <p data-t="lead"></p>
-      <form class="find" id="find" role="search">
-        <button type="button" id="findBtn" aria-expanded="false" aria-controls="q"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path id="icoA" d="M7 2C9.76 2 12 4.24 12 7C12 9.76 9.76 12 7 12C4.24 12 2 9.76 2 7C2 4.24 4.24 2 7 2"/><path id="icoB" d="M11 11L15 15"/></svg></button>
-        <input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search">
-      </form>
+      <div id="find"></div>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -144,6 +129,7 @@
 </footer>
 
 <script src="../../assets/js/motion.js"></script>
+<script src="../../assets/js/buscador.js"></script>
 <script>
 let DATA = /*__RELEASES__*/null;
 let NOTES = /*__RELNOTES__*/null;
@@ -201,36 +187,11 @@ const chev=open=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" st
 
 const state={open:new Set(), tab:{}, q:""};
 
-/* ---------- Buscador ----------
-   Cada palabra debe aparecer (desde el inicio de palabra) en título, resumen, sección, etiqueta o valoración.
-   Las fichas de Braze están en inglés: ALIAS traduce los términos habituales en ES/FR/IT. */
-const ALIAS={carrusel:"carousel",carrousel:"carousel",carosello:"carousel",correo:"email",courriel:"email",electronico:"email",catalogo:"catalog",catalogue:"catalog",segmento:"segment",segmentacion:"segment",segmentazione:"segment",plantilla:"template",modele:"template",modello:"template",encuesta:"survey",enquete:"survey",sondaggio:"survey",campana:"campaign",campagne:"campaign",campagna:"campaign",informe:"report",rapport:"report",datos:"data",donnees:"data",dati:"data",agente:"agent",tarjeta:"card",carte:"card",contenido:"content",contenu:"content",contenuto:"content",producto:"product",produit:"product",prodotto:"product",pedido:"order",commande:"order",ordine:"order",carrito:"cart",panier:"cart",carrello:"cart",mensaje:"messag",messaggio:"messag",usuario:"user",utilisateur:"user",utente:"user",evento:"event",evenement:"event",idioma:"language",langue:"language",lingua:"language",traduccion:"translation",traduction:"translation",traduzione:"translation",imagen:"image",immagine:"image",boton:"button",bouton:"button",pulsante:"button",panel:"dashboard",permiso:"permission",permesso:"permission",integracion:"integration",integrazione:"integration",personalizacion:"personaliz",personnalisation:"personaliz",personalizzazione:"personaliz",recomendacion:"recommend",recommandation:"recommend",raccomandazione:"recommend",audiencia:"audience",pubblico:"audience",ia:"ai"};
-const STOP=/^(de|del|la|el|los|las|en|y|para|con|un|una|the|of|in|and|for|to|du|des|le|les|et|pour|di|il|per|e|a)$/;
-const fold=s=>String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-function terms(){
-  const all=fold(state.q).split(/[^\p{L}\p{N}]+/u).filter(Boolean), t=all.filter(w=>!STOP.test(w));
-  return (t.length?t:all).map(w=>{
-    const one=w.replace(/e?s$/,""), alt=new Set([w]);
-    Object.keys(ALIAS).forEach(k=>{ if(k===w||(w.length>=5&&k.startsWith(w))||(one.length>=4&&(k===one||k===w.slice(0,-1)))) alt.add(ALIAS[k]); });
-    return [...alt];
-  });
-}
-const camel=s=>String(s||"").replace(/([a-z])([A-Z])/g,"$1 $2");
-function haystack(r,it){
-  const n=noteOf(r,it)||{}, s=[it.title,it.summary,it.section,I18N.en.labels[lab(it)],n.casos_uso,n.responsable,n.comentario].filter(Boolean).join(" \n ");
-  return fold(s+" \n "+camel(s));
-}
-const wordRx=alts=>new RegExp("(?<![\\p{L}\\p{N}])(?:"+alts.map(rx).join("|")+")","u");
-const searching=()=>terms().length>0;
+/* Buscador (assets/js/buscador.js): en título, resumen, sección, etiqueta y valoración del grupo */
+const Q=()=>Buscador.consulta(state.q), searching=()=>Q().on, hl=s=>Q().hl(s);
 function results(){
-  const res=terms().map(wordRx);
-  return REL().map(r=>({r,its:r.items.filter(it=>{const h=haystack(r,it); return res.every(x=>x.test(h));})})).filter(x=>x.its.length);
-}
-function hl(s){
-  if(!searching()) return esc(s);
-  const re=new RegExp("((?:(?<![\\p{L}\\p{N}])|(?<=[a-z])(?=[A-Z]))(?:"+terms().flat().sort((a,b)=>b.length-a.length).map(rx).map(w=>w.replace(/[a-z]/g,c=>`[${c}${c.toUpperCase()}]`)).join("|")+"))","u");
-  return String(s==null?"":s).split(new RegExp(re.source,"gu")).map((p,i)=>i%2?`<mark>${esc(p)}</mark>`:esc(p)).join("");
+  return REL().map(r=>({r,its:r.items.filter(it=>{ const n=noteOf(r,it)||{};
+    return Q().test([it.title,it.summary,it.section,I18N.en.labels[lab(it)],n.casos_uso,n.responsable,n.comentario]); })})).filter(x=>x.its.length);
 }
 
 function sectionsOf(r){
@@ -370,8 +331,7 @@ function renderAll(){
   document.documentElement.lang=LANG;
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=T()[el.dataset.t]);
   document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label",T()[el.dataset.tAria]));
-  qEl.placeholder=T().findEx; qEl.setAttribute("aria-label",T().find);
-  labelFind();
+  find.refresh();
   document.querySelectorAll(".hub-langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   const rs=REL(), n=rs.reduce((a,r)=>a+r.items.length,0);
   if(n) Motion.stats(document.getElementById("stats"),[[rs.length,T().stR],[n,T().stI]]);
@@ -380,28 +340,9 @@ function renderAll(){
 }
 document.querySelectorAll(".hub-langs button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem("blt-lang",LANG);}catch(e){}renderAll();});
 
-/* Abrir y cerrar el buscador: el campo se despliega y la lupa se convierte en cruz; Esc, la cruz o salir con el campo vacío lo recogen */
-const find=document.getElementById("find"), findBtn=document.getElementById("findBtn"), qEl=document.getElementById("q");
-const LUPA=["M7 2C9.76 2 12 4.24 12 7C12 9.76 9.76 12 7 12C4.24 12 2 9.76 2 7C2 4.24 4.24 2 7 2","M11 11L15 15"];
-const CRUZ=["M13 3C13 3 8 8 8 8C8 8 3 13 3 13C3 13 8 8 8 8C8 8 13 3 13 3","M3 3L13 13"];
-const isFind=()=>find.classList.contains("open");
-function labelFind(){ const t=isFind()?T().findClose:T().find; findBtn.setAttribute("aria-label",t); findBtn.title=t; }
-function setFind(open){
-  find.classList.toggle("open",open); findBtn.setAttribute("aria-expanded",open); labelFind();
-  ["icoA","icoB"].forEach((id,i)=>Motion.morph(document.getElementById(id),(open?CRUZ:LUPA)[i]));
-}
-function setQuery(v){
-  if(qEl.value!==v) qEl.value=v;
-  if(state.q===v) return;
-  state.q=v; renderIndex();
-  Motion.flip(document.getElementById("timeline"),".rel-btn,.item",renderTimeline);
-}
-find.addEventListener("submit",e=>e.preventDefault());
-find.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) e.preventDefault(); });  /* no perder el foco del campo al pulsar el botón */
-findBtn.onclick=()=>{ if(isFind()){ setQuery(""); setFind(false); qEl.blur(); } else { setFind(true); qEl.focus(); } };
-qEl.addEventListener("input",()=>setQuery(qEl.value));
-qEl.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefault(); setQuery(""); setFind(false); findBtn.focus(); } });
-find.addEventListener("focusout",e=>{ if(isFind()&&!qEl.value.trim()&&!find.contains(e.relatedTarget)){ setQuery(""); setFind(false); } });
+const find=Buscador.mount(document.getElementById("find"),{ texts:()=>T(), onChange:v=>{
+  state.q=v; renderIndex(); Motion.flip(document.getElementById("timeline"),".rel-btn,.item",renderTimeline);
+}});
 
 function init(){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -410,7 +351,7 @@ function init(){
   renderAll();
   if(state.open.has(h)){ const el=document.getElementById(h); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),50); }
 }
-window.addEventListener("hashchange",()=>{const h=decodeURIComponent(location.hash.slice(1)); if(/^\d{4}-\d{2}-\d{2}$/.test(h)&&REL().some(r=>r.date===h)){ if(state.q){ setQuery(""); setFind(false); } openRel(h,true); }});
+window.addEventListener("hashchange",()=>{const h=decodeURIComponent(location.hash.slice(1)); if(/^\d{4}-\d{2}-\d{2}$/.test(h)&&REL().some(r=>r.date===h)){ find.close(); openRel(h,true); }});
 init();
 if(!DATA) fetch("../../data/releases.json").then(r=>r.json()).then(j=>{DATA=j;init();}).catch(()=>{});
 if(!PODS) fetch("../../data/podcasts.json").then(r=>r.json()).then(j=>{PODS=j;renderTimeline();}).catch(()=>{});
