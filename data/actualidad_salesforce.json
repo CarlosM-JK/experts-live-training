@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-28",
- "_ayuda": "Actualidad Salesforce. Lo prepara Claude. fechas = «Fechas que marcar»: date (y until si es un periodo), tipo = accion (obliga a hacer algo) | release, title, do (qué hacer), source, url; las pasadas dejan de mostrarse solas. noticias: máx. 6; area = producto o ámbito, cat = producto | casos | mercado | eventos | corporativo, status = disponible | parcial | beta | anunciado o vacío si no es de producto, destacada = true solo en una. Deja image vacío: el robot busca la imagen oficial.",
+ "_ayuda": "Actualidad Salesforce. Lo prepara Claude. fechas = «Fechas que marcar»: date (y until si es un periodo), tipo = accion (obliga a hacer algo) | hito | evento | release, title, do (qué hacer), source, url; mes = true si la fuente solo da el mes; las pasadas dejan de mostrarse solas. noticias: máx. 6; area = producto o ámbito, cat = producto | casos | mercado | eventos | corporativo, status = disponible | parcial | limitada | beta | anunciado o vacío si no es de producto, destacada = true solo en una. Deja image vacío: el robot busca la imagen oficial.",
  "fechas": [
   {
    "date": "2027-01-08",

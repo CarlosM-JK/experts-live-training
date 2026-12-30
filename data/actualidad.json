@@ -1,6 +1,62 @@
 {
- "_ayuda": "Actualidad Braze. Lo prepara Claude cada día. noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…). voces = «Voces del sector»: date, autor, tool (salesforce | braze | adobe), source, url, title y why; se eligen de data/voces_candidatas.json.",
- "updated": "2026-12-24",
+ "_ayuda": "Actualidad Braze. Lo prepara Claude cada día. fechas = «Fechas que marcar»: date (y until si es un periodo), tipo = accion (obliga a hacer algo) | hito | evento | release, title, do (qué hacer), source, url; mes = true si la fuente solo da el mes; las pasadas dejan de mostrarse solas. noticias: destacada = true solo en una (la que se muestra en grande). noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…). voces = «Voces del sector»: date, autor, tool (salesforce | braze | adobe), source, url, title y why; se eligen de data/voces_candidatas.json.",
+ "updated": "2026-12-30",
+ "fechas": [
+  {
+   "date": "2027-01-12",
+   "tipo": "hito",
+   "source": "SEC (Braze)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1676238/000114036126045933/ny20084397x2_defm14a.htm",
+   "title": {
+    "es": "Los accionistas de Braze votan la compra",
+    "en": "Braze shareholders vote on the acquisition",
+    "fr": "Les actionnaires de Braze votent sur le rachat",
+    "it": "Gli azionisti di Braze votano l’acquisizione"
+   },
+   "do": {
+    "es": "Preparar la respuesta para clientes: el voto no cierra la compra ni cambia el producto o los contratos.",
+    "en": "Prepare an answer for clients: the vote does not close the deal or change the product or contracts.",
+    "fr": "Préparer la réponse aux clients : le vote ne conclut pas le rachat et ne change ni le produit ni les contrats.",
+    "it": "Preparare la risposta per i clienti: il voto non chiude l’acquisizione e non cambia prodotto né contratti."
+   }
+  },
+  {
+   "date": "2027-03-04",
+   "tipo": "evento",
+   "source": "Braze",
+   "url": "https://events.braze.com/cityxcity-london-2027",
+   "title": {
+    "es": "City x City London, el gran evento de Braze en Europa",
+    "en": "City x City London, Braze’s big European event",
+    "fr": "City x City London, le grand événement européen de Braze",
+    "it": "City x City London, il grande evento europeo di Braze"
+   },
+   "do": {
+    "es": "Decidir quién del grupo va. El día anterior hay formación para preparar la certificación.",
+    "en": "Decide who from the group is going. Certification prep training runs the day before.",
+    "fr": "Décider qui du groupe y va. La veille, il y a une formation pour préparer la certification.",
+    "it": "Decidere chi del gruppo partecipa. Il giorno prima c’è formazione per preparare la certificazione."
+   }
+  },
+  {
+   "date": "2027-10-13",
+   "tipo": "accion",
+   "source": "Braze Docs",
+   "url": "https://www.braze.com/docs/user_guide/channels/whatsapp/meta_resources",
+   "title": {
+    "es": "WhatsApp: el marketing deja de salir por la Cloud API",
+    "en": "WhatsApp: marketing can no longer use the Cloud API",
+    "fr": "WhatsApp : le marketing ne passe plus par la Cloud API",
+    "it": "WhatsApp: il marketing non passa più dalla Cloud API"
+   },
+   "do": {
+    "es": "Pasar los mensajes de marketing a la Marketing Messages API. Los de servicio, autenticación y utilidad no cambian.",
+    "en": "Move marketing messages to the Marketing Messages API. Service, authentication and utility messages stay the same.",
+    "fr": "Passer les messages marketing à la Marketing Messages API. Service, authentification et utilité ne changent pas.",
+    "it": "Passare i messaggi di marketing alla Marketing Messages API. Servizio, autenticazione e utility non cambiano."
+   }
+  }
+ ],
  "noticias": [
   {
    "date": "2026-12-18",
@@ -76,7 +132,8 @@
     "en": "Key for warehouse-based projects (Braze EU) and connected AI: check which pieces are GA before including them in proposals or demos.",
     "fr": "Clé pour les projets avec data warehouse (Braze EU) et IA connectée : vérifier ce qui est en GA avant de l'intégrer aux propositions ou démos.",
     "it": "Chiave per progetti con data warehouse (Braze EU) e IA connessa: verificare cosa è in GA prima di inserirlo in proposte o demo."
-   }
+   },
+   "destacada": true
   },
   {
    "date": "2026-12-08",

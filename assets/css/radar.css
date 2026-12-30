@@ -1,16 +1,14 @@
-/* Actualidad Salesforce: fechas que marcar y noticias seleccionadas. Lógica en assets/js/radar.js. */
+/* Actualidad de cada herramienta: fechas que marcar, noticias y seguimiento de la compra de Braze. Lógica en assets/js/radar.js. */
 /* Fechas: una línea con nodos, como la ruta de las portadas */
 .dates{background:var(--navy);color:var(--paper)}
 .dates .wrap{padding-top:var(--s7);padding-bottom:var(--s7)}
-.dates-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s2) var(--s6);flex-wrap:wrap}
 .dates-head h2{color:var(--paper);font-size:var(--fs-2xl);font-stretch:var(--wide);letter-spacing:-.02em}
-.dates-head p{font-size:var(--fs-s);color:#b7bde8;max-width:60ch}
 .dline{list-style:none;margin:var(--s6) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:var(--s5);position:relative}
 .dline::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--sky);opacity:.5}
 .dstop{position:relative;padding-top:34px;display:flex;flex-direction:column;gap:var(--s2);min-width:0}
 .dstop>i{position:absolute;left:0;top:0;width:16px;height:18px;background:var(--signal-2)}
 .dstop.act>i{background:var(--paper);transform:scale(1.25)}
-.dstop .day{font-size:34px;font-weight:700;font-stretch:var(--narrow);line-height:1;color:var(--paper)}
+.dstop .dnum{font-size:34px;font-weight:700;font-stretch:var(--narrow);line-height:1;color:var(--paper)}
 .dstop .left{font-size:var(--fs-xs);font-weight:600;color:var(--sky)}
 .dstop .left b{color:var(--navy);background:var(--paper);padding:2px 8px;margin-right:6px;font-weight:700}
 .dstop h3{color:var(--paper);font-size:var(--fs-m);line-height:1.3;letter-spacing:-.005em}
@@ -48,3 +46,30 @@
 .also{margin-top:var(--s5);font-size:var(--fs-s);color:var(--text-2)}
 .also a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.top-pick,.pgrid{grid-template-columns:1fr}.top-pick .pic{min-height:0;aspect-ratio:16/9}}
+.pill.limitada{background:var(--paper);color:var(--signal);box-shadow:inset 0 0 0 1px var(--signal)}
+.pill.rumoreado{background:var(--paper);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.pill.analisis{background:var(--paper);color:var(--navy);box-shadow:inset 0 0 0 1px var(--rule-2)}
+.vmore{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s4);padding:var(--s2) 0;border:0;background:none;color:var(--signal);font:700 var(--fs-s) var(--font);cursor:pointer}
+.vmore:hover{color:var(--navy)}
+/* Seguimiento de la compra de Braze: los pasos en línea y, debajo, las noticias */
+.track{background:var(--mist);scroll-margin-top:var(--s5)}
+.track .wrap{padding-top:var(--s7);padding-bottom:var(--s7)}
+.track .picks-head{border-bottom:0;padding-bottom:0}
+.steps{list-style:none;margin:var(--s6) 0 var(--s7);padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:var(--s5)}
+.step{position:relative;padding-top:34px;min-width:0}
+.step::before{content:"";position:absolute;left:0;right:calc(var(--s5) * -1);top:8px;height:2px;background:var(--rail)}
+.step:last-child::before{right:0}
+.step.done::before{background:var(--navy)}
+.step i{position:absolute;left:0;top:0;width:16px;height:18px;background:var(--rail)}
+.step.done i{background:var(--navy)}.step.next i{background:var(--signal);transform:scale(1.25)}
+.step b{display:block;font-size:var(--fs-m);line-height:1.3;color:var(--navy)}
+.step.next b{color:var(--signal)}
+.step span{display:block;margin-top:var(--s2);font-size:var(--fs-s);line-height:1.5;color:var(--text-2)}
+.track .pick{border-color:var(--rule-2)}
+@media (max-width:1000px){
+  .steps{grid-template-columns:1fr;row-gap:0}
+  .step{padding:0 0 var(--s5) 36px}
+  .step::before,.step:last-child::before{left:7px;right:auto;top:8px;bottom:-8px;width:2px;height:auto}
+  .step:last-child::before{display:none}
+  .step i{top:3px}
+}

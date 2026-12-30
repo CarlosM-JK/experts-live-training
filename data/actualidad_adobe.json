@@ -1,0 +1,209 @@
+{
+ "updated": "2026-12-30",
+ "_ayuda": "Actualidad Adobe. Lo prepara Claude. fechas = «Fechas que marcar»: date (y until si es un periodo), tipo = accion (obliga a hacer algo) | hito | evento | release, title, do (qué hacer), source, url; mes = true si la fuente solo da el mes; las pasadas dejan de mostrarse solas. noticias: máx. 6; area = producto o ámbito, cat = producto | casos | mercado | eventos | corporativo, status = disponible | parcial | limitada | beta | anunciado o vacío si no es de producto, destacada = true solo en una. Deja image vacío: el robot busca la imagen oficial.",
+ "fechas": [
+  {
+   "date": "2027-01-01",
+   "until": "2027-01-31",
+   "mes": true,
+   "tipo": "accion",
+   "source": "Experience League",
+   "url": "https://experienceleague.adobe.com/en/docs/campaign-classic/using/release-notes/deprecated-features",
+   "title": {
+    "es": "Campaign Classic v7 retira el conector SMS Netsize",
+    "en": "Campaign Classic v7 removes the Netsize SMS connector",
+    "fr": "Campaign Classic v7 retire le connecteur SMS Netsize",
+    "it": "Campaign Classic v7 rimuove il connettore SMS Netsize"
+   },
+   "do": {
+    "es": "Pasar los envíos de SMS que lo usen al conector SMPP genérico extendido.",
+    "en": "Move SMS deliveries that use it to the Extended generic SMPP connector.",
+    "fr": "Passer les envois SMS concernés au connecteur SMPP générique étendu.",
+    "it": "Passare gli invii SMS che lo usano al connettore SMPP generico esteso."
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "until": "2027-01-31",
+   "mes": true,
+   "tipo": "accion",
+   "source": "Experience League",
+   "url": "https://experienceleague.adobe.com/en/docs/marketo/using/release-notes/current",
+   "title": {
+    "es": "Marketo Engage retira la interfaz clásica",
+    "en": "Marketo Engage retires the Classic interface",
+    "fr": "Marketo Engage retire l’interface classique",
+    "it": "Marketo Engage ritira l’interfaccia classica"
+   },
+   "do": {
+    "es": "Actualizar guías y capturas de los clientes. Las funciones no cambian; Adobe aún no ha dado el día.",
+    "en": "Update client guides and screenshots. Features stay the same; Adobe has not given the day yet.",
+    "fr": "Mettre à jour guides et captures des clients. Les fonctions ne changent pas ; Adobe n’a pas encore donné le jour.",
+    "it": "Aggiornare guide e schermate dei clienti. Le funzioni non cambiano; Adobe non ha ancora indicato il giorno."
+   }
+  },
+  {
+   "date": "2027-02-28",
+   "tipo": "accion",
+   "source": "Adobe",
+   "url": "https://helpx.adobe.com/support/programs/eol-matrix.html",
+   "title": {
+    "es": "Termina el soporte básico de Experience Manager 6.5",
+    "en": "Core support for Experience Manager 6.5 ends",
+    "fr": "Fin du support de base d’Experience Manager 6.5",
+    "it": "Termina il supporto di base di Experience Manager 6.5"
+   },
+   "do": {
+    "es": "Preguntar a los clientes con 6.5 por su plan. El soporte ampliado llega hasta febrero de 2028.",
+    "en": "Ask clients on 6.5 about their plan. Extended support runs until February 2028.",
+    "fr": "Demander aux clients en 6.5 leur plan. Le support étendu va jusqu’en février 2028.",
+    "it": "Chiedere ai clienti con 6.5 qual è il piano. Il supporto esteso arriva a febbraio 2028."
+   }
+  },
+  {
+   "date": "2027-03-23",
+   "until": "2027-03-25",
+   "tipo": "evento",
+   "source": "Adobe",
+   "url": "https://summit.adobe.com/na/",
+   "title": {
+    "es": "Adobe Summit, en Las Vegas y online",
+    "en": "Adobe Summit, in Las Vegas and online",
+    "fr": "Adobe Summit, à Las Vegas et en ligne",
+    "it": "Adobe Summit, a Las Vegas e online"
+   },
+   "do": {
+    "es": "Reservar tiempo para seguir las ponencias principales en directo: es donde Adobe suele anunciar producto.",
+    "en": "Set time aside to follow the keynotes live: it is where Adobe usually announces product news.",
+    "fr": "Prévoir du temps pour suivre les keynotes en direct : Adobe y annonce souvent ses nouveautés.",
+    "it": "Riservare tempo per seguire i keynote in diretta: è dove Adobe di solito annuncia le novità."
+   }
+  },
+  {
+   "date": "2030-12-31",
+   "tipo": "release",
+   "source": "Adobe",
+   "url": "https://helpx.adobe.com/support/programs/eol-matrix.html",
+   "title": {
+    "es": "Fin del soporte de Campaign Classic v7",
+    "en": "End of support for Campaign Classic v7",
+    "fr": "Fin du support de Campaign Classic v7",
+    "it": "Fine del supporto di Campaign Classic v7"
+   },
+   "do": {
+    "es": "Muchos blogs dicen marzo de 2027, pero la tabla de Adobe marca 2030. Confirmarlo en el contrato del cliente.",
+    "en": "Many blogs say March 2027, but Adobe’s own table says 2030. Confirm it in the client’s contract.",
+    "fr": "De nombreux blogs disent mars 2027, mais le tableau d’Adobe indique 2030. À confirmer dans le contrat du client.",
+    "it": "Molti blog dicono marzo 2027, ma la tabella di Adobe indica 2030. Verificarlo nel contratto del cliente."
+   }
+  }
+ ],
+ "noticias": [
+  {
+   "date": "2026-12-09",
+   "area": "Journey Optimizer",
+   "cat": "producto",
+   "status": "disponible",
+   "source": "Experience League",
+   "url": "https://experienceleague.adobe.com/en/docs/journey-optimizer/using/whats-new/release-notes",
+   "image": "",
+   "title": {
+    "es": "Coworker, el asistente de IA de Adobe, ya trabaja dentro de Journey Optimizer",
+    "en": "Coworker, Adobe’s AI assistant, now works inside Journey Optimizer",
+    "fr": "Coworker, l’assistant IA d’Adobe, travaille désormais dans Journey Optimizer",
+    "it": "Coworker, l’assistente IA di Adobe, ora lavora dentro Journey Optimizer"
+   },
+   "why": {
+    "es": "Se le pide en lenguaje natural que cree recorridos, contenido o decisiones y que analice resultados. Solo para clientes que ya tienen Coworker: comprobar acceso y créditos antes de una demo.",
+    "en": "Ask in plain language for journeys, content, decisioning or performance analysis. Only for customers who already have Coworker: check access and credits before a demo.",
+    "fr": "On lui demande en langage naturel de créer parcours, contenus ou décisions et d’analyser les résultats. Réservé aux clients qui ont déjà Coworker : vérifier accès et crédits avant une démo.",
+    "it": "Gli si chiede in linguaggio naturale di creare percorsi, contenuti o decisioni e di analizzare i risultati. Solo per chi ha già Coworker: verificare accesso e crediti prima di una demo."
+   },
+   "destacada": true
+  },
+  {
+   "date": "2026-12-16",
+   "area": "CX Enterprise",
+   "cat": "producto",
+   "status": "anunciado",
+   "source": "Adobe",
+   "url": "https://news.adobe.com/news/2026/12/adobe-unveils-new-tools",
+   "image": "",
+   "title": {
+    "es": "Adobe prepara a las marcas para los agentes de IA que compran por sus clientes",
+    "en": "Adobe gets brands ready for AI agents that shop on customers’ behalf",
+    "fr": "Adobe prépare les marques aux agents IA qui achètent pour leurs clients",
+    "it": "Adobe prepara i brand agli agenti IA che comprano per i clienti"
+   },
+   "why": {
+    "es": "Permite detectar esos agentes, entender qué buscan y decidir qué productos y precios ven. Buen tema para clientes de ecommerce, pero Adobe no concreta desde cuándo está disponible cada pieza.",
+    "en": "It detects those agents, shows what they look for and controls which products and prices they see. A good topic for ecommerce clients, but Adobe does not say when each piece is available.",
+    "fr": "Permet de détecter ces agents, de comprendre ce qu’ils cherchent et de décider quels produits et prix ils voient. Bon sujet pour l’e-commerce, mais Adobe ne précise pas la disponibilité de chaque brique.",
+    "it": "Permette di rilevare questi agenti, capire cosa cercano e decidere quali prodotti e prezzi vedono. Buon tema per l’e-commerce, ma Adobe non precisa da quando è disponibile ogni parte."
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "area": "CX Enterprise",
+   "cat": "corporativo",
+   "status": "",
+   "source": "Benzinga",
+   "url": "https://www.benzinga.com/content/64020568/adobe-q4-2026-earnings-call-transcript",
+   "image": "",
+   "title": {
+    "es": "Coworker supera los 4.000 clientes, pero las empresas miran más el gasto en software",
+    "en": "Coworker passes 4,000 customers, but companies scrutinise software spend more",
+    "fr": "Coworker dépasse 4 000 clients, mais les entreprises surveillent davantage leurs dépenses logicielles",
+    "it": "Coworker supera i 4.000 clienti, ma le aziende controllano di più la spesa software"
+   },
+   "why": {
+    "es": "Adobe reconoce ampliaciones más pequeñas y contratos más cortos. En las propuestas pesará más demostrar retorno con lo que el cliente ya paga que añadir licencias.",
+    "en": "Adobe admits smaller expansions and shorter contracts. In proposals, proving return on what clients already pay for will weigh more than adding licences.",
+    "fr": "Adobe reconnaît des extensions plus petites et des contrats plus courts. Dans les propositions, prouver le retour de l’existant pèsera plus qu’ajouter des licences.",
+    "it": "Adobe riconosce ampliamenti più piccoli e contratti più brevi. Nelle proposte conterà di più dimostrare il ritorno di ciò che il cliente già paga che aggiungere licenze."
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "area": "Adobe Analytics",
+   "cat": "mercado",
+   "status": "",
+   "source": "Adobe",
+   "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+   "image": "",
+   "title": {
+    "es": "Quien llega a una tienda desde una IA convierte un 72 % mejor que el resto",
+    "en": "Shoppers arriving from AI tools convert 72% better than the rest",
+    "fr": "Les visiteurs venus d’une IA convertissent 72 % mieux que les autres",
+    "it": "Chi arriva a un negozio da un’IA converte il 72% in più degli altri"
+   },
+   "why": {
+    "es": "Dato del Cyber Monday para propuestas de retail: hace un año la ventaja era del 17 %. Son tiendas de EE. UU.; no hay cifra para España.",
+    "en": "Cyber Monday figure for retail proposals: a year ago the gap was 17%. It covers US stores; there is no figure for Spain.",
+    "fr": "Donnée du Cyber Monday pour les propositions retail : l’écart était de 17 % il y a un an. Magasins américains ; pas de chiffre pour l’Espagne.",
+    "it": "Dato del Cyber Monday per proposte retail: un anno fa il vantaggio era del 17%. Riguarda negozi USA; non c’è un dato per la Spagna."
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "area": "Journey Optimizer",
+   "cat": "producto",
+   "status": "limitada",
+   "source": "Experience League",
+   "url": "https://experienceleague.adobe.com/en/docs/journey-optimizer/using/get-started/migrate-content-and-journeys",
+   "image": "",
+   "title": {
+    "es": "Journey Optimizer importa los emails transaccionales de otras plataformas",
+    "en": "Journey Optimizer imports transactional emails from other platforms",
+    "fr": "Journey Optimizer importe les e-mails transactionnels d’autres plateformes",
+    "it": "Journey Optimizer importa le email transazionali da altre piattaforme"
+   },
+   "why": {
+    "es": "Convierte cada email en un borrador de campaña que luego se revisa, así que puede ahorrar horas en una migración. Hay que pedir acceso a Adobe.",
+    "en": "It turns each email into a campaign draft to review, which can save hours in a migration. Access must be requested from Adobe.",
+    "fr": "Chaque e-mail devient un brouillon de campagne à vérifier, ce qui peut faire gagner des heures en migration. L’accès se demande à Adobe.",
+    "it": "Trasforma ogni email in una bozza di campagna da rivedere, e può far risparmiare ore in una migrazione. L’accesso va richiesto ad Adobe."
+   }
+  }
+ ]
+}

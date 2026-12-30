@@ -1,6 +1,6 @@
 """Monta la web en la carpeta _site antes de cifrarla.
 
-- Copia las páginas (home del hub, apartado braze/ (sesiones, releases y actualidad) y apartado salesforce/ (portada, sesiones y actualidad)) y la carpeta assets/.
+- Copia las páginas (home del hub, apartado braze/ (sesiones, releases y actualidad) apartado salesforce/ (portada, sesiones y actualidad) y apartado adobe/ (portada y actualidad)) y la carpeta assets/.
 - Inserta los datos (sesiones, releases, valoraciones del grupo y observatorio) dentro de
   cada página que los usa, para que queden cifrados junto con la página y no se publiquen sueltos.
 - Añade a cada página el contador de visitas de GoatCounter (ver README → "Analítica de visitas").
@@ -21,6 +21,8 @@ PAGES = [
     "salesforce/index.html",
     "salesforce/sesiones/index.html",
     "salesforce/actualidad/index.html",
+    "adobe/index.html",
+    "adobe/actualidad/index.html",
 ]
 DATA = {
     "/*__SESSIONS__*/null": "sessions.json",
@@ -29,7 +31,8 @@ DATA = {
     "/*__RELNOTES__*/null": "releases_notas.json",
     "/*__ACTUALIDAD__*/null": "actualidad.json",
     "/*__ACT_SF__*/null": "actualidad_salesforce.json",
-        "/*__PODCASTS__*/null": "podcasts.json",
+    "/*__ACT_AD__*/null": "actualidad_adobe.json",
+    "/*__PODCASTS__*/null": "podcasts.json",
 }
 
 # Analítica de visitas con GoatCounter: sin cookies ni datos personales. Cuenta la visita a la página

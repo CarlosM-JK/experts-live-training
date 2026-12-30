@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Actualidad Adobe · Adobe Experts Iberia</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<meta name="theme-color" content="#040066">
+<link rel="preload" href="../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/hub.css">
+<link rel="stylesheet" href="../../assets/css/motion.css">
+<link rel="stylesheet" href="../../assets/css/voces.css">
+<link rel="stylesheet" href="../../assets/css/radar.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+
+<header class="hub-top">
+  <div class="wrap">
+    <a class="hub-brand" href="../"><img src="../../assets/jakala-logo-full.png" alt="JAKALA" width="76" height="20"><span>Adobe Experts Iberia</span></a>
+    <nav class="hub-nav" aria-label="Secciones">
+      <a class="up" href="../"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span data-t="home"></span></a>
+      <span class="off" data-t="nav1" data-t-title="soon"></span>
+      <span class="off" data-t="nav2" data-t-title="soon"></span>
+      <a href="./" aria-current="page" data-t="nav3"></a>
+    </nav>
+    <div class="hub-langs" data-ind="pill" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="it">IT</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <div>
+      <h1 data-t="title"></h1>
+      <p data-t="lead"></p>
+    </div>
+  </div>
+</section>
+
+<section class="dates" id="dates" hidden></section>
+<section class="picks" id="picks" hidden></section>
+<section class="voces" id="voces" aria-labelledby="vocesT" hidden></section>
+<div class="wrap" id="noneBox" style="padding-top:var(--s7);padding-bottom:var(--s8)" hidden><p class="empty" id="none" data-t="noData"></p></div>
+</main>
+
+<footer class="hub-foot">
+  <div class="wrap">
+    <img src="../../assets/jakala-logo-white.png" alt="JAKALA" width="61" height="16">
+    <span id="src"></span>
+  </div>
+</footer>
+
+<script src="../../assets/js/motion.js"></script>
+<script src="../../assets/js/voces.js"></script>
+<script src="../../assets/js/radar.js"></script>
+<script src="../../assets/js/actualidad.js"></script>
+<script>
+Actualidad.start({
+  tool:"adobe", name:"Adobe", fuente:"../../data/actualidad_adobe.json",
+  lead:{"es": "Qué cambia en Adobe, cuándo y qué supone para nuestros proyectos y clientes.", "en": "What is changing in Adobe, when, and what it means for our projects and clients.", "fr": "Ce qui change chez Adobe, quand, et ce que cela implique pour nos projets et nos clients.", "it": "Cosa cambia in Adobe, quando, e cosa comporta per i nostri progetti e clienti."},
+  datos: /*__ACT_AD__*/null,
+  voces: /*__ACTUALIDAD__*/null
+});
+</script>
+</body>
+</html>

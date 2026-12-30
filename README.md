@@ -2,12 +2,14 @@
 
 Web interna de los grupos de referentes de Marketing Automation de Jakala, protegida con contraseña.
 
-- **Home** (`index.html`): elige herramienta. Braze y Salesforce están activas; Adobe, «Próximamente». Logos oficiales en `assets/logos/`.
+- **Home** (`index.html`): elige herramienta. Braze, Salesforce y Adobe están activas. Logos oficiales en `assets/logos/`.
 - **Braze · Portada** (`braze/index.html`): apartado del grupo Braze Experts Iberia con Chroco, próximas sesiones en horario ES, las últimas releases y Actualidad Braze.
 - **Salesforce · Portada** (`salesforce/index.html`): apartado Salesforce Experts Iberia con Chroco, las próximas sesiones y lo último de Actualidad; Producto, «Próximamente».
 - **Salesforce · Actualidad** (`salesforce/actualidad/index.html`): «Fechas que marcar» (cambios que obligan a actuar y calendario de releases), una selección corta de noticias y «Voces del sector» con los expertos en Salesforce.
 - **Salesforce · Sesiones** (`salesforce/sesiones/index.html`): próximos webinars de Salesforce (webs global, Europa y España) en hora de Madrid, por área y producto, marcando los de horario ES.
-- **Actualidad** (`braze/actualidad/index.html`): noticias sobre Braze seleccionadas cada semana, con filtros por categoría, y el seguimiento de la compra por Salesforce.
+- **Braze · Actualidad** (`braze/actualidad/index.html`): el mismo diseño, más el seguimiento de la compra por Salesforce.
+- **Adobe · Portada** (`adobe/index.html`): apartado Adobe Experts Iberia. Abre con las fechas que marcar, porque todavía no tiene sesiones; Formación y Producto, «Próximamente».
+- **Adobe · Actualidad** (`adobe/actualidad/index.html`): el mismo diseño. «Voces del sector» aparecerá sola cuando haya algún experto de Adobe.
 - **Sesiones** (`braze/sesiones/index.html`): calendario de las sesiones en directo de [Braze Learning](https://learning.braze.com/calendar) en hora de Madrid.
 - **Releases** (`braze/releases/index.html`): lanzamientos de Braze desde 2026 en una cronología con índice por meses; cada lanzamiento se despliega y muestra sus novedades en pestañas por sección, con la valoración del grupo. La portada muestra los cuatro últimos. Tiene un buscador desplegable (icono de lupa) que busca en todos los lanzamientos a la vez; como las fichas están en inglés, la lista `ALIAS` de la propia página traduce los términos habituales en español, francés e italiano.
 
@@ -19,7 +21,8 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `assets/css/hub.css` | Estilos compartidos por todas las páginas: colores, tipografía, cabecera, pie, botones, filtros. Las reglas de diseño están en `DESIGN.md`. |
 | `DESIGN.md` | **Indicaciones de diseño de la web**: colores, tipografía, componentes y microinteracciones. Es la referencia para cualquier página actual o futura. |
 | `CLAUDE.md` | Instrucciones que Claude lee al abrir el repositorio; le obligan a seguir `DESIGN.md`. |
-| `assets/css/radar.css`, `assets/js/radar.js` | Fechas y noticias de Actualidad Salesforce. |
+| `assets/js/actualidad.js` | La página «Actualidad», común a todas las herramientas. |
+| `assets/css/radar.css`, `assets/js/radar.js` | Sus piezas: fechas, noticias y seguimiento de la compra de Braze. |
 | `assets/css/voces.css`, `assets/js/voces.js` | «Voces del sector». Cada experto sale en el apartado de su herramienta (campo `tool`); si una herramienta no tiene ninguno, no se muestra. |
 | `assets/css/motion.css`, `assets/js/motion.js` | Microinteracciones compartidas por todas las páginas. |
 | `assets/css/portada.css`, `assets/js/portada.js` | Diseño y lógica de las portadas de cada herramienta (Chroco, la ruta de las próximas dos semanas, agenda, releases y actualidad). Sin datos: los datos siguen dentro de cada página, cifrados. |
@@ -29,11 +32,12 @@ Web interna de los grupos de referentes de Marketing Automation de Jakala, prote
 | `data/sessions.json` | Sesiones de Braze Learning. Lo actualiza el robot. |
 | `data/releases.json` | Release notes de Braze desde 2026. Lo actualiza el robot. |
 | `data/actualidad_salesforce.json` | Fechas y noticias de Salesforce. Lo actualiza cada día la misma tarea de Claude que `data/actualidad.json`. |
+| `data/actualidad_adobe.json` | Lo mismo para Adobe. |
 | `data/voces_fuentes.json` | Expertos que sigue «Voces del sector» (nombre, herramienta y canal RSS). Se edita a mano para añadir o quitar a alguien. |
 | `data/voces_candidatas.json` | Artículos recientes de esos expertos. Lo escribe el robot (`scripts/fetch_voces.py`); de ahí elige la tarea diaria de Claude. |
 | `data/releases_notas.json` | Valoración del grupo por funcionalidad (casos de uso, si la tenemos, si pedirla, responsable). Se edita a mano. |
-| `data/actualidad.json` | Actualidad Braze: `noticias` (categoría, fuente, "por qué nos importa") y `salesforce` (fase, hitos y noticias con estado anunciado / rumoreado / disponible / análisis), en ES/EN/FR/IT. Lo prepara Claude cada semana. |
-| `scripts/fetch_images.py` | Cada día busca la imagen oficial de las noticias de braze.com y salesforce.com. Si no hay, la web pone una ilustración de marca. |
+| `data/actualidad.json` | Actualidad Braze: `noticias` (categoría, fuente, "por qué nos importa") y `salesforce` (fase, hitos y noticias con estado anunciado / rumoreado / disponible / análisis), en ES/EN/FR/IT. También `fechas`. Lo prepara Claude cada día. |
+| `scripts/fetch_images.py` | Cada día busca la imagen oficial de las noticias de Braze, Salesforce y Adobe. Si no hay, la web pone una ilustración de marca. |
 | `scripts/fetch_sessions.py` | Descarga las sesiones del calendario público de Braze Learning. |
 | `scripts/fetch_sessions_salesforce.py` | Descarga los próximos webinars de Salesforce (global, /eu/ y /es/) a `data/salesforce_sessions.json`. |
 | `scripts/transcribe_podcast.py` | Transcribe cada pódcast nuevo con Whisper (`data/podcasts/transcripcion-AAAA-MM-DD.json`); con esa transcripción, `scripts/podcast_chapters.py` pide a NotebookLM los capítulos y los guarda en `data/podcasts.json`. Todo dentro del paso del pódcast del robot. |
@@ -87,10 +91,12 @@ La web cuenta las visitas con [GoatCounter](https://www.goatcounter.com), en la 
 Las noticias viven en `data/actualidad.json`. Para cambiarlas, sustituye el archivo por la versión nueva (o edítalo con el lápiz en GitHub) y la web se republica sola.
 
 - `noticias`: `date` (AAAA-MM-DD), `cat` (`producto`, `mercado`, `eventos` o `corporativo`), `source` (nombre corto), `url`, `image` (déjalo vacío) y `title` / `why` en `es`, `en`, `fr` e `it`.
+- `fechas`: «Fechas que marcar»: `date`, `until` si es un periodo, `mes: true` si la fuente solo da el mes, `tipo` (`accion` obliga a hacer algo; `hito`, `evento` o `release`), `source`, `url`, `title` y `do` (qué hacer).
+- `destacada: true` en una sola noticia: la que se muestra en grande.
 - `voces`: «Voces del sector», artículos de expertos: `date`, `autor`, `tool` (`salesforce`, `braze` o `adobe`), `source`, `url`, `title` y `why`. Siempre resumen propio con enlace al original, nunca el texto copiado.
 - `salesforce.items`: igual, con `status` (`anunciado`, `rumoreado`, `disponible` o `analisis`) y `text` en lugar de `why`.
 - `salesforce.hitos`: pasos de la operación con `state` (`done`, `next` o `todo`).
-- Imágenes: solo se usan las oficiales de braze.com y salesforce.com, que busca el robot. Nunca subas fotos de medios.
+- Imágenes: solo se usan las oficiales de Braze, Salesforce y Adobe, que busca el robot. Nunca subas fotos de medios.
 
 ## Destacados de la portada
 

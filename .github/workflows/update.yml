@@ -125,13 +125,13 @@ jobs:
         run: |
           git add -N data/releases.json data/salesforce_sessions.json data/voces_candidatas.json 2>/dev/null || true
           for f in data/podcasts.json data/podcasts assets/podcasts; do [ -e "$f" ] && git add -N "$f"; done
-          if git diff --quiet -- data/sessions.json data/salesforce_sessions.json data/releases.json data/actualidad.json data/actualidad_salesforce.json data/voces_candidatas.json data/podcasts.json data/podcasts assets/podcasts; then
+          if git diff --quiet -- data/sessions.json data/salesforce_sessions.json data/releases.json data/actualidad.json data/actualidad_salesforce.json data/actualidad_adobe.json data/voces_candidatas.json data/podcasts.json data/podcasts assets/podcasts; then
             echo "Sin cambios en sesiones, releases, actualidad ni pódcasts."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sessions.json data/releases.json data/actualidad.json data/actualidad_salesforce.json
+          git add data/sessions.json data/releases.json data/actualidad.json data/actualidad_salesforce.json data/actualidad_adobe.json
           [ -e data/salesforce_sessions.json ] && git add data/salesforce_sessions.json
           [ -e data/voces_candidatas.json ] && git add data/voces_candidatas.json
           for f in data/podcasts.json data/podcasts assets/podcasts; do [ -e "$f" ] && git add "$f"; done
@@ -163,7 +163,7 @@ jobs:
             --template-button "Entrar / Enter" \
             --template-remember "Recordarme 30 días / Remember me" \
             --template-error "Contraseña incorrecta / Wrong password"
-          test -f ../_enc/_site/index.html && test -f ../_enc/_site/braze/index.html && test -f ../_enc/_site/braze/sesiones/index.html && test -f ../_enc/_site/braze/releases/index.html && test -f ../_enc/_site/braze/actualidad/index.html && test -f ../_enc/_site/salesforce/index.html && test -f ../_enc/_site/salesforce/sesiones/index.html && test -f ../_enc/_site/salesforce/actualidad/index.html
+          test -f ../_enc/_site/index.html && test -f ../_enc/_site/braze/index.html && test -f ../_enc/_site/braze/sesiones/index.html && test -f ../_enc/_site/braze/releases/index.html && test -f ../_enc/_site/braze/actualidad/index.html && test -f ../_enc/_site/salesforce/index.html && test -f ../_enc/_site/salesforce/sesiones/index.html && test -f ../_enc/_site/salesforce/actualidad/index.html && test -f ../_enc/_site/adobe/index.html && test -f ../_enc/_site/adobe/actualidad/index.html
 
       - name: Redirigir las direcciones antiguas (sesiones, releases, actualidad) a /braze/
         # Páginas sin contenido, solo redirigen; se añaden sin cifrar para que los enlaces antiguos sigan funcionando

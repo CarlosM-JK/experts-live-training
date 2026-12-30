@@ -6,10 +6,10 @@
 (function(){
   "use strict";
   const TX = {
-    es:{ locale:"es-ES", t:"Voces del sector", d:"Lo que publican los expertos que seguimos, con enlace al original.", why:"Por qué nos importa", read:s=>`Leer en ${s} ↗`, more:n=>`Ver ${n} más`, less:"Ver menos" },
-    en:{ locale:"en-GB", t:"Voices from the field", d:"What the experts we follow are publishing, with a link to the original.", why:"Why it matters", read:s=>`Read on ${s} ↗`, more:n=>`Show ${n} more`, less:"Show fewer" },
-    fr:{ locale:"fr-FR", t:"Les voix du secteur", d:"Ce que publient les experts que nous suivons, avec un lien vers l’original.", why:"Pourquoi c’est important", read:s=>`Lire sur ${s} ↗`, more:n=>`Voir ${n} de plus`, less:"Voir moins" },
-    it:{ locale:"it-IT", t:"Voci del settore", d:"Cosa pubblicano gli esperti che seguiamo, con link all’originale.", why:"Perché ci interessa", read:s=>`Leggi su ${s} ↗`, more:n=>n===1?"Mostra un altro":`Mostra altri ${n}`, less:"Mostra meno" }
+    es:{ locale:"es-ES", t:"Voces del sector", why:"Por qué nos importa", read:s=>`Leer en ${s} ↗`, more:n=>`Ver ${n} más`, less:"Ver menos" },
+    en:{ locale:"en-GB", t:"Voices from the field", why:"Why it matters", read:s=>`Read on ${s} ↗`, more:n=>`Show ${n} more`, less:"Show fewer" },
+    fr:{ locale:"fr-FR", t:"Les voix du secteur", why:"Pourquoi c’est important", read:s=>`Lire sur ${s} ↗`, more:n=>`Voir ${n} de plus`, less:"Voir moins" },
+    it:{ locale:"it-IT", t:"Voci del settore", why:"Perché ci interessa", read:s=>`Leggi su ${s} ↗`, more:n=>n===1?"Mostra un altro":`Mostra altri ${n}`, less:"Mostra meno" }
   };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const initials = n => String(n || "").split(/\s+/).map(x => x[0] || "").slice(0,2).join("").toUpperCase();
@@ -30,7 +30,7 @@
     box.hidden = !items.length;
     if(!items.length){ box.innerHTML = ""; return; }
     box.innerHTML = `<div class="wrap">
-      <div class="voces-head"><h2 id="vocesT">${T.t}</h2><p>${T.d}</p></div>
+      <div class="voces-head"><h2 id="vocesT">${T.t}</h2></div>
       <div class="vgrid">${rows(items.slice(0, visible), lang)}</div>
       ${rest.length ? `<div class="fold${open?" open":""}" id="vFold"><div class="fold-in"><div class="vgrid">${rows(rest, lang)}</div></div></div>
       <button type="button" class="vmore" aria-expanded="${open}" aria-controls="vFold"><span>${open?T.less:T.more(rest.length)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="${open?UP:DOWN}"/></svg></button>` : ""}

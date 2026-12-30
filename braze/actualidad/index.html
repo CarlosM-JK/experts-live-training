@@ -12,52 +12,7 @@
 <link rel="stylesheet" href="../../assets/css/hub.css">
 <link rel="stylesheet" href="../../assets/css/motion.css">
 <link rel="stylesheet" href="../../assets/css/voces.css">
-<style>
-/* Actualidad Braze: noticias seleccionadas cada día + panel fijo de seguimiento Braze + Salesforce.
-   Datos de data/actualidad.json. */
-.body{padding-top:var(--s7);padding-bottom:var(--s9);display:flex;flex-wrap:wrap;gap:var(--s7);align-items:flex-start}
-.feedw{flex:999 1 640px;min-width:0}
-.filters{display:flex;gap:var(--s2);flex-wrap:wrap;padding-bottom:var(--s5);border-bottom:2px solid var(--navy)}
-.filters button{display:inline-flex;align-items:center;gap:var(--s2);min-height:34px;padding:0 var(--s4);border:1px solid var(--rule-2);border-radius:var(--pill);background:var(--paper);color:var(--text);font:600 var(--fs-xs)/1 var(--font);cursor:pointer}
-.filters button:hover{border-color:var(--navy)}
-.filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
-.filters button span{opacity:.65;font-variant-numeric:tabular-nums}
-.feed{display:flex;flex-direction:column}
-.news{position:relative;display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
-.news .node{display:none}
-.news .pic{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--navy) center/cover no-repeat}
-.news .txt{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
-.news .meta{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--text-3)}
-.news .cat{font-weight:700;color:var(--signal)}
-.news h2{font-size:var(--fs-xl);line-height:1.15;font-weight:800;font-stretch:var(--wide);letter-spacing:-.015em}
-.news p{font-size:var(--fs-m);line-height:1.55;color:var(--text-2);max-width:68ch}
-.news p b{color:var(--navy)}
-.news .go{font-size:var(--fs-s);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;align-self:flex-start}
-.pill.anunciado{background:var(--navy);color:var(--paper)}
-.pill.rumoreado{background:var(--paper);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-.pill.disponible{background:var(--signal);color:var(--paper)}
-.pill.analisis{background:var(--mist);color:var(--navy)}
-.side{flex:1 1 340px;max-width:400px;position:sticky;top:var(--s5);border-top:2px solid var(--navy);padding-top:var(--s5);display:flex;flex-direction:column;gap:var(--s5)}
-.side .over{font-size:var(--fs-xs);font-weight:700;color:var(--signal)}
-.side h2{margin-top:var(--s1);font-size:var(--fs-xl);font-stretch:var(--wide);letter-spacing:-.015em}
-.side .phase{margin-top:var(--s2);font-size:var(--fs-s);color:var(--text-2)}
-.miles{display:flex;flex-direction:column;background:var(--mist);padding:var(--s5) var(--s5) var(--s2)}
-.mile{position:relative;padding:0 0 var(--s4) 28px}
-.mile::before{content:"";position:absolute;left:6px;top:20px;bottom:0;width:2px;background:var(--rail)}
-.mile:last-child::before{display:none}
-.mile i{position:absolute;left:0;top:4px;width:14px;height:16px;background:var(--rail)}
-.mile.done i{background:var(--navy)}.mile.next i{background:var(--signal)}
-.mile b{display:block;font-size:var(--fs-s);color:var(--text)}
-.mile.todo b{color:var(--text-3);font-weight:600}
-.mile span{display:block;margin-top:2px;font-size:12px;color:var(--text-3)}
-.sfi{padding:var(--s4) 0;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:var(--s2)}
-.sfi .meta{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;font-size:12px;color:var(--text-3)}
-.sfi a{font-size:var(--fs-s);font-weight:700;line-height:1.35;color:var(--navy)}
-.sfi a:hover{color:var(--signal)}
-.sfi p{font-size:var(--fs-xs);color:var(--text-2)}
-@media (max-width:900px){.side{position:static;max-width:none}}
-@media (max-width:640px){.news{grid-template-columns:1fr}.news .pic{aspect-ratio:16/9}}
-</style>
+<link rel="stylesheet" href="../../assets/css/radar.css">
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip"></a>
@@ -87,15 +42,11 @@
   </div>
 </section>
 
+<section class="dates" id="dates" hidden></section>
+<section class="picks" id="picks" hidden></section>
+<section class="track" id="compra" hidden></section>
 <section class="voces" id="voces" aria-labelledby="vocesT" hidden></section>
-
-<div class="wrap body">
-  <div class="feedw">
-    <div class="filters" data-ind="pill" id="filters" role="group" data-t-aria="filtersLabel"></div>
-    <div class="feed" id="feed"></div>
-  </div>
-  <aside class="side" id="side"></aside>
-</div>
+<div class="wrap" id="noneBox" style="padding-top:var(--s7);padding-bottom:var(--s8)" hidden><p class="empty" id="none" data-t="noData"></p></div>
 </main>
 
 <footer class="hub-foot">
@@ -107,109 +58,14 @@
 
 <script src="../../assets/js/motion.js"></script>
 <script src="../../assets/js/voces.js"></script>
+<script src="../../assets/js/radar.js"></script>
+<script src="../../assets/js/actualidad.js"></script>
 <script>
-let DATA = /*__ACTUALIDAD__*/null;
-
-const I18N = {
- es:{ locale:"es-ES", home:"Inicio", skip:"Ir al contenido", nav1:"Formación", nav2:"Producto", nav3:"Actualidad", filtersLabel:"Filtrar por categoría",
-  title:"Actualidad Braze", lead:"Lo más relevante alrededor de Braze, seleccionado y explicado cada día por Braze Experts Iberia. A la derecha, el seguimiento de la compra por Salesforce.",
-  all:"Todas", why:"Por qué nos importa", read:s=>`Leer en ${s} ↗`, track:"Seguimiento", sfTitle:"Braze + Salesforce",
-  cats:{producto:"Producto",mercado:"Mercado",eventos:"Eventos",corporativo:"Corporativo",casos:"Casos de cliente",salesforce:"Braze + Salesforce"},
-  st:{anunciado:"Anunciado",rumoreado:"Rumoreado",disponible:"Disponible",analisis:"Análisis"},
-  noData:"Todavía no hay noticias. Llegarán con la próxima selección.",
-  src:d=>`Selección diaria de Braze Experts Iberia · Actualizado el ${d}` },
- en:{ locale:"en-GB", home:"Home", skip:"Skip to content", nav1:"Training", nav2:"Product", nav3:"News", filtersLabel:"Filter by category",
-  title:"Braze news", lead:"The most relevant news around Braze, selected and explained every day by Braze Experts Iberia. On the right, tracking of the Salesforce acquisition.",
-  all:"All", why:"Why it matters", read:s=>`Read on ${s} ↗`, track:"Tracking", sfTitle:"Braze + Salesforce",
-  cats:{producto:"Product",mercado:"Market",eventos:"Events",corporativo:"Corporate",casos:"Customer stories",salesforce:"Braze + Salesforce"},
-  st:{anunciado:"Announced",rumoreado:"Rumoured",disponible:"Available",analisis:"Analysis"},
-  noData:"No news yet. It will arrive with the next selection.",
-  src:d=>`Daily selection by Braze Experts Iberia · Updated on ${d}` },
- fr:{ locale:"fr-FR", home:"Accueil", skip:"Aller au contenu", nav1:"Formation", nav2:"Produit", nav3:"Actualités", filtersLabel:"Filtrer par catégorie",
-  title:"Actualités Braze", lead:"L'essentiel de l'actualité autour de Braze, sélectionné et expliqué chaque jour par Braze Experts Iberia. À droite, le suivi du rachat par Salesforce.",
-  all:"Toutes", why:"Pourquoi c'est important", read:s=>`Lire sur ${s} ↗`, track:"Suivi", sfTitle:"Braze + Salesforce",
-  cats:{producto:"Produit",mercado:"Marché",eventos:"Événements",corporativo:"Entreprise",casos:"Cas clients",salesforce:"Braze + Salesforce"},
-  st:{anunciado:"Annoncé",rumoreado:"Rumeur",disponible:"Disponible",analisis:"Analyse"},
-  noData:"Pas encore d'actualités. Elles arriveront avec la prochaine sélection.",
-  src:d=>`Sélection quotidienne de Braze Experts Iberia · Mis à jour le ${d}` },
- it:{ locale:"it-IT", home:"Home", skip:"Vai al contenuto", nav1:"Formazione", nav2:"Prodotto", nav3:"Attualità", filtersLabel:"Filtra per categoria",
-  title:"Attualità Braze", lead:"Le notizie più rilevanti su Braze, selezionate e spiegate ogni giorno da Braze Experts Iberia. A destra, il monitoraggio dell'acquisizione da parte di Salesforce.",
-  all:"Tutte", why:"Perché ci interessa", read:s=>`Leggi su ${s} ↗`, track:"Monitoraggio", sfTitle:"Braze + Salesforce",
-  cats:{producto:"Prodotto",mercado:"Mercato",eventos:"Eventi",corporativo:"Azienda",casos:"Casi cliente",salesforce:"Braze + Salesforce"},
-  st:{anunciado:"Annunciato",rumoreado:"Indiscrezione",disponible:"Disponibile",analisis:"Analisi"},
-  noData:"Ancora nessuna notizia. Arriverà con la prossima selezione.",
-  src:d=>`Selezione quotidiana di Braze Experts Iberia · Aggiornato il ${d}` }
-};
-let LANG="es";
-try { const s=localStorage.getItem("blt-lang"); if(I18N[s]) LANG=s; else { const n=(navigator.language||"").slice(0,2); if(I18N[n]) LANG=n; } } catch(e) {}
-const T=()=>I18N[LANG];
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const tr=o=>(o||{})[LANG]||(o||{}).es||"";
-const fmt=iso=>new Date(iso+"T12:00:00Z").toLocaleDateString(T().locale,{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-const ORDER=["producto","casos","mercado","eventos","corporativo","salesforce"];
-let cat="all";
-
-function items(){
-  if(!DATA) return [];
-  const news=(DATA.noticias||[]).map(n=>Object.assign({kind:"news"},n));
-  const sf=((DATA.salesforce||{}).items||[]).map(n=>Object.assign({kind:"sf",cat:"salesforce"},n));
-  return news.concat(sf).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-}
-/* Ilustración de reserva (estilo I2) para noticias sin imagen oficial: siempre la misma para cada noticia */
-const ILUS_CATS=["producto","casos","mercado","eventos","corporativo","salesforce"];
-function ilus(it, base){
-  const cat=ILUS_CATS.includes(it.cat)?it.cat:"mercado";
-  let h=0; for(const ch of String(it.url||tr(it.title)||"")) h=(h*31+ch.charCodeAt(0))>>>0;
-  return `${base}assets/ilustraciones/${cat}-${h%3+1}.svg`;
-}
-function pic(it,k){
-  const src=it.image||ilus(it,"../../");
-  return `<div class="pic" style="background-image:url('${esc(src)}')${it.image?"":";background-position:66% center"}" ${it.image?`role="img" aria-label="${esc(tr(it.title))}"`:'aria-hidden="true"'}></div>`;
-}
-function renderFilters(){
-  const all=items(), counts={}; all.forEach(i=>counts[i.cat]=(counts[i.cat]||0)+1);
-  const cats=ORDER.filter(c=>counts[c]);
-  const el=document.getElementById("filters");
-  el.innerHTML=[["all",all.length]].concat(cats.map(c=>[c,counts[c]])).map(([c,n])=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c==="all"?T().all:T().cats[c]}<span>${n}</span></button>`).join("");
-  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    if(cat===b.dataset.c) return;
-    cat=b.dataset.c; el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-    Motion.flip(document.getElementById("feed"),".news",renderFeed);
-  });
-}
-function renderFeed(){
-  const el=document.getElementById("feed"), list=items().filter(i=>cat==="all"||i.cat===cat);
-  if(!list.length){ el.innerHTML=`<div class="empty">${T().noData}</div>`; return; }
-  el.innerHTML=list.map((it,k)=>`<article class="news" data-k="${esc(it.url||tr(it.title))}">
-      <span class="node hex" aria-hidden="true"></span>${pic(it,k)}
-      <div class="txt">
-        <div class="meta">${it.kind==="sf"?`<span class="pill ${esc(it.status)}">${esc(T().st[it.status]||it.status)}</span>`:`<span class="cat">${esc(T().cats[it.cat]||it.cat)}</span>`}<span>${fmt(it.date)}</span><span>${esc(it.source||"")}</span></div>
-        <h2>${esc(tr(it.title))}</h2>
-        <p>${it.kind==="sf"?esc(tr(it.text)):`<b>${T().why}.</b> ${esc(tr(it.why))}`}</p>
-        ${it.url?`<a class="go" href="${esc(it.url)}" target="_blank" rel="noopener">${T().read(esc(it.source||"la fuente"))}</a>`:""}
-      </div></article>`).join("");
-}
-/* Solo los expertos en Braze; los de Salesforce salen en /salesforce/actualidad/. Sin ninguno, el apartado no se muestra */
-function renderVoices(){ Voces.section(document.getElementById("voces"),DATA&&DATA.voces,"braze",LANG,2); }
-function renderSide(){
-  const sf=(DATA&&DATA.salesforce)||{}, el=document.getElementById("side");
-  if(!DATA||(!(sf.hitos||[]).length&&!(sf.items||[]).length)){ el.hidden=true; return; }
-  el.hidden=false;
-  el.innerHTML=`<div><p class="over">${T().track}</p><h2>${T().sfTitle}</h2>${sf.fase?`<p class="phase">${esc(tr(sf.fase))}</p>`:""}</div>
-    <div class="miles">${(sf.hitos||[]).map(h=>`<div class="mile ${esc(h.state||"todo")}"><i class="hex" aria-hidden="true"></i><b>${esc(tr(h.title))}</b><span>${esc(tr(h.note))}</span></div>`).join("")}</div>
-    <div>${(sf.items||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(it=>`<div class="sfi"><div class="meta"><span class="pill ${esc(it.status)}">${esc(T().st[it.status]||it.status)}</span><span>${fmt(it.date)}</span></div>${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(tr(it.title))} ↗</a>`:`<b>${esc(tr(it.title))}</b>`}<p>${esc(tr(it.text))}</p></div>`).join("")}</div>`;
-}
-function renderAll(){
-  document.documentElement.lang=LANG;
-  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=T()[el.dataset.t]);
-  document.querySelectorAll("[data-t-aria]").forEach(el=>el.setAttribute("aria-label",T()[el.dataset.tAria]));
-  document.querySelectorAll(".hub-langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
-  document.getElementById("src").textContent=DATA&&DATA.updated?T().src(fmt(DATA.updated)):"";
-  renderVoices(); renderFilters(); renderFeed(); renderSide();
-}
-document.querySelectorAll(".hub-langs button").forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;try{localStorage.setItem("blt-lang",LANG);}catch(e){}renderAll();});
-renderAll();
-if(!DATA) fetch("../../data/actualidad.json").then(r=>r.json()).then(j=>{DATA=j;renderAll();}).catch(()=>{});
+Actualidad.start({
+  tool:"braze", name:"Braze", fuente:"../../data/actualidad.json", compra:true,
+  lead:{"es": "Qué cambia en Braze, cuándo y qué supone para nuestros proyectos y clientes.", "en": "What is changing in Braze, when, and what it means for our projects and clients.", "fr": "Ce qui change dans Braze, quand, et ce que cela implique pour nos projets et nos clients.", "it": "Cosa cambia in Braze, quando, e cosa comporta per i nostri progetti e clienti."},
+  datos: /*__ACTUALIDAD__*/null
+});
 </script>
 </body>
 </html>

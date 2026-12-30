@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Busca la imagen oficial (og:image) de cada noticia de Actualidad (Braze y Salesforce).
+"""Busca la imagen oficial (og:image) de cada noticia de Actualidad (Braze, Salesforce y Adobe).
 
-Solo consulta fuentes oficiales (braze.com y salesforce.com) para no usar fotos de
+Solo consulta fuentes oficiales (braze.com, salesforce.com y las webs de noticias de Adobe) para no usar fotos de
 medios con derechos. Si una noticia ya tiene imagen, o su fuente no es oficial, no la
 toca: la web mostrará una ilustración de marca. Nunca rompe nada: si algo falla, sigue.
 """
@@ -10,8 +10,8 @@ from pathlib import Path
 from urllib.parse import urlparse, urljoin
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-FILES = (DATA / "actualidad.json", DATA / "actualidad_salesforce.json")
-OFFICIAL = ("braze.com", "salesforce.com")
+FILES = (DATA / "actualidad.json", DATA / "actualidad_salesforce.json", DATA / "actualidad_adobe.json")
+OFFICIAL = ("braze.com", "salesforce.com", "news.adobe.com", "business.adobe.com")
 OG = [re.compile(p, re.I | re.S) for p in (
     r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)',
     r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
