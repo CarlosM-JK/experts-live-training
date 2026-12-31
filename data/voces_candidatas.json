@@ -2,6 +2,15 @@
  "_ayuda": "Lo escribe el robot (scripts/fetch_voces.py). No editar.",
  "candidatas": [
   {
+   "date": "2026-12-31",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-working-with-extended-semantic-models-d0a9793c0d86",
+   "title": "SFMC Tips #473 : Tableau Next: Working with Extended Semantic Models",
+   "extracto": "In Tableau Next, you can create an Extended Semantic Model from an existing semantic model. An Extended Semantic Model inherits definitions such as data objects, relationships, calculated fields, and metrics from the original semantic model (Base Semantic Model), while allowing you to add your own definitions or override existing ones. For example, by creating a company-wide semantic model and allowing each department to extend it, you can address department-specific analytical requirements while maintaining consistent data definitions across the organization . The key characteristics of Exten"
+  },
+  {
    "date": "2026-12-30",
    "autor": "Nobuyuki Watanabe",
    "tool": "salesforce",
@@ -81,15 +90,6 @@
    "url": "https://medium.com/@marketingcloudtips/salesforce-certified-aiforce-foundations-my-exam-experience-and-study-guide-48f394150caf",
    "title": "SFMC Tips #464 : Salesforce Certified AIforce Foundations: My Exam Experience and Study Guide",
    "extracto": "On December 21, 2026, Salesforce introduced a new certification called Salesforce Certified AIforce Foundations . I recently passed this exam, so I would like to share my exam experience. AIforce is a platform and a set of capabilities that enable people and AI agents to leverage Salesforce data, business logic, workflows, and actions from the tools and applications they use every day. Traditionally, users typically had to open Lightning Experience, the standard Salesforce UI, to perform their daily tasks using Salesforce capabilities. With AIforce, however, users can access Salesforce capabil"
-  },
-  {
-   "date": "2026-12-22",
-   "autor": "Nobuyuki Watanabe",
-   "tool": "salesforce",
-   "source": "Medium",
-   "url": "https://medium.com/@marketingcloudtips/marketing-cloud-next-send-exclusions-using-the-global-exclusion-list-d42e4845b1e1",
-   "title": "SFMC Tips #463 : Marketing Cloud Next: Send Exclusions Using the Global Exclusion List",
-   "extracto": "In the Spring ’27 release of Marketing Cloud Next Growth & Advanced Editions , a new feature called Global Exclusion List was introduced to manage message send exclusions across an entire organization. By using the Global Exclusion List, you can register specific email addresses, phone numbers, and other contact points to control the sending of marketing messages across your organization without having to configure exclusion conditions for individual campaigns or flows. For example, the following use cases can be considered: Preventing emails from being sent to competitors’ email addresses Pre"
   }
  ]
 }

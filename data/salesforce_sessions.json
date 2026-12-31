@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-29T14:36:45+01:00",
+ "updated": "2026-12-31T14:12:13+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 31,
+ "count": 32,
  "events": [
   {
    "title": "Put Agentforce to Work Faster with Job-Ready Agents",
@@ -371,6 +371,20 @@
    "products": [
     "Agentforce",
     "Data 360"
+   ],
+   "industries": []
+  },
+  {
+   "title": "Adapting Email Strategies in the AI Era",
+   "description": "AI inboxes now summarize and rank email before anyone reads it. Learn how to write for AI and human readers, turn broadcasts into agent conversations, and deliver real-time relevance in 2027.",
+   "start": "2027-01-26T18:00:00+01:00",
+   "end": "2027-01-26T19:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/adapting-email-strategies-in-the-ai-era/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Marketing Cloud"
    ],
    "industries": []
   },
