@@ -1,6 +1,6 @@
 {
  "_ayuda": "Actualidad Braze. Lo prepara Claude cada día. fechas = «Fechas que marcar»: date (y until si es un periodo), tipo = accion (obliga a hacer algo) | hito | evento | release, title, do (qué hacer), source, url; mes = true si la fuente solo da el mes; las pasadas dejan de mostrarse solas. noticias: destacada = true solo en una (la que se muestra en grande). noticias: cat = producto | casos | mercado | eventos | corporativo. salesforce.items: status = anunciado | rumoreado | disponible | analisis. hitos: state = done | next | todo. Deja image vacío: el robot busca la imagen oficial de la fuente (solo braze.com y salesforce.com). source: nombre corto y neutro de la fuente (Braze Blog, Business Wire, Salesforce, CIO.com…). voces = «Voces del sector»: date, autor, tool (salesforce | braze | adobe), source, url, title y why; se eligen de data/voces_candidatas.json.",
- "updated": "2026-12-30",
+ "updated": "2027-01-01",
  "fechas": [
   {
    "date": "2027-01-12",
@@ -378,10 +378,10 @@
      "it": "Approvazioni regolamentari"
     },
     "note": {
-     "es": "HSR (EE. UU.) presentada el 12 nov 2026, retirada y vuelta a presentar ~16 dic (nuevo plazo de 30 días) · ACCC (Australia): fase 1 abierta el 22 dic, fin previsto 22 feb 2027 · resto pendiente",
-     "en": "US HSR filed 12 Nov 2026, withdrawn and refiled ~16 Dec (new 30-day period) · ACCC (Australia): Phase 1 opened 22 Dec, scheduled to end 22 Feb 2027 · others pending",
-     "fr": "HSR (É.-U.) déposée le 12 nov. 2026, retirée et redéposée vers le 16 déc. (nouveau délai de 30 jours) · ACCC (Australie) : phase 1 ouverte le 22 déc., fin prévue le 22 févr. 2027 · autres en attente",
-     "it": "HSR (USA) depositata il 12 nov 2026, ritirata e ripresentata ~16 dic (nuovo periodo di 30 giorni) · ACCC (Australia): fase 1 aperta il 22 dic, fine prevista 22 feb 2027 · altre in attesa"
+     "es": "HSR (EE. UU.) presentada el 12 nov 2026, retirada y vuelta a presentar ~16 dic (nuevo plazo de 30 días) · ACCC (Australia): fase 1 abierta el 22 dic, fin previsto 22 feb 2027 · SIC (Colombia): solicitud del 21 dic, trámite abierto · resto pendiente",
+     "en": "US HSR filed 12 Nov 2026, withdrawn and refiled ~16 Dec (new 30-day period) · ACCC (Australia): Phase 1 opened 22 Dec, scheduled to end 22 Feb 2027 · SIC (Colombia): filed 21 Dec, review opened · others pending",
+     "fr": "HSR (É.-U.) déposée le 12 nov. 2026, retirée et redéposée vers le 16 déc. (nouveau délai de 30 jours) · ACCC (Australie) : phase 1 ouverte le 22 déc., fin prévue le 22 févr. 2027 · SIC (Colombie) : demande du 21 déc., procédure ouverte · autres en attente",
+     "it": "HSR (USA) depositata il 12 nov 2026, ritirata e ripresentata ~16 dic (nuovo periodo di 30 giorni) · ACCC (Australia): fase 1 aperta il 22 dic, fine prevista 22 feb 2027 · SIC (Colombia): richiesta del 21 dic, procedura avviata · altre in attesa"
     }
    },
    {
@@ -402,6 +402,25 @@
    }
   ],
   "items": [
+   {
+    "date": "2026-12-31",
+    "status": "anunciado",
+    "source": "La República",
+    "url": "https://www.larepublica.co/empresas/salesforce-busca-el-aval-de-la-sic-para-quedarse-con-100-de-las-acciones-de-braze-4557062",
+    "image": "",
+    "title": {
+     "es": "Colombia (SIC) abre la revisión de la compra de Braze",
+     "en": "Colombia's competition authority (SIC) opens its review of the Braze deal",
+     "fr": "La Colombie (SIC) ouvre l'examen du rachat de Braze",
+     "it": "La Colombia (SIC) avvia l'esame dell'acquisizione di Braze"
+    },
+    "text": {
+     "es": "Solicitud de autorización presentada el 21/12 y completada el 24/12. La SIC abre el trámite y terceros pueden presentar observaciones. Otra autorización pendiente antes del cierre.",
+     "en": "Clearance request filed on 21 Dec and completed on 24 Dec. The SIC has opened the procedure and third parties may submit comments. One more clearance pending before closing.",
+     "fr": "Demande d'autorisation déposée le 21/12 et complétée le 24/12. La SIC ouvre la procédure et des tiers peuvent présenter leurs observations. Une autorisation de plus en attente avant la clôture.",
+     "it": "Richiesta di autorizzazione presentata il 21/12 e completata il 24/12. La SIC avvia la procedura e terzi possono presentare osservazioni. Un'altra autorizzazione in sospeso prima della chiusura."
+    }
+   },
    {
     "date": "2026-12-22",
     "status": "anunciado",
@@ -533,25 +552,6 @@
      "en": "Product integration will not start until the deal closes.",
      "fr": "L'intégration des produits ne commencera qu'après la clôture.",
      "it": "L'integrazione dei prodotti non inizierà prima della chiusura."
-    }
-   },
-   {
-    "date": "2026-10-21",
-    "status": "analisis",
-    "source": "Constellation Research",
-    "url": "https://www.constellationr.com/insights/news/salesforce-buys-braze-566-billion",
-    "image": "",
-    "title": {
-     "es": "Los analistas sitúan a Braze dentro de Marketing Cloud, CRM y Data 360",
-     "en": "Analysts place Braze within Marketing Cloud, CRM and Data 360",
-     "fr": "Les analystes placent Braze dans Marketing Cloud, CRM et Data 360",
-     "it": "Gli analisti collocano Braze in Marketing Cloud, CRM e Data 360"
-    },
-    "text": {
-     "es": "Interpretación de analistas, no confirmada por las compañías.",
-     "en": "Analyst interpretation, not confirmed by the companies.",
-     "fr": "Interprétation d'analystes, non confirmée par les entreprises.",
-     "it": "Interpretazione degli analisti, non confermata dalle aziende."
     }
    }
   ]
