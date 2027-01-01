@@ -2,6 +2,24 @@
  "_ayuda": "Lo escribe el robot (scripts/fetch_voces.py). No editar.",
  "candidatas": [
   {
+   "date": "2027-01-01",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-performing-table-calculations-with-quick-table-calculation-429439da4224",
+   "title": "SFMC Tips #475 : Tableau Next: Performing Table Calculations with Quick Table Calculation",
+   "extracto": "In Tableau Next, you can use Quick Table Calculation directly within a visualization. While aggregation functions such as SUM and AVG aggregate data, table calculations allow you to perform additional calculations on the aggregated results within a visualization. Quick Table Calculation allows you to easily display running totals, month-over-month changes, percentages of total, and rankings without writing individual calculation formulas. In this article, we will use email open counts as an example to introduce the following six types of table calculations: Running Total Difference Percent Dif"
+  },
+  {
+   "date": "2027-01-01",
+   "autor": "Nobuyuki Watanabe",
+   "tool": "salesforce",
+   "source": "Medium",
+   "url": "https://medium.com/@marketingcloudtips/tableau-next-defining-and-aggregating-metrics-with-calculated-fields-dcad7d223536",
+   "title": "SFMC Tips #474 : Tableau Next: Defining and Aggregating Metrics with Calculated Fields",
+   "extracto": "In Tableau Next semantic models, Calculated Fields allow you to combine existing fields and define custom calculation logic. When using calculated fields, it is important to consider not only the formulas themselves but also the granularity at which calculations are performed and how the results are aggregated. In Tableau Next, it is important to distinguish between the following two types of calculations: Row-Level Calculation: Performs calculations on individual records. Aggregate Calculation: Performs calculations using aggregated values. For example, when calculating the number of email op"
+  },
+  {
    "date": "2026-12-31",
    "autor": "Nobuyuki Watanabe",
    "tool": "salesforce",
@@ -72,24 +90,6 @@
    "url": "https://medium.com/@marketingcloudtips/understanding-how-publication-lists-work-0b048cd9d638",
    "title": "SFMC Tips #466 : Understanding How Publication Lists Work",
    "extracto": "In Marketing Cloud Engagement, Publication Lists can be used alongside All Subscribers to manage email unsubscribes. For example, suppose a company sends the following three types of emails: Newsletters Campaign information Event information If only All Subscribers is used, when a subscriber unsubscribes from a campaign email, they will generally stop receiving all commercial emails from that company. However, by using Publication Lists, subscribers can unsubscribe from campaign information while continuing to receive newsletters and event information. In this article, I will explain how Publi"
-  },
-  {
-   "date": "2026-12-23",
-   "autor": "Nobuyuki Watanabe",
-   "tool": "salesforce",
-   "source": "Medium",
-   "url": "https://medium.com/@marketingcloudtips/salesforce-certified-aiforce-foundations-practice-exams-40-questions-2-sets-782d31345b45",
-   "title": "SFMC Tips #465 : Salesforce Certified AIforce Foundations: Practice Exams (40 Questions × 2 Sets)",
-   "extracto": "These are completely original practice exams that I created myself. I created the questions to cover the entire exam scope, based on the official exam guide, Trailhead, product help, and developer documentation published by Salesforce. Use these exams to prepare for unfamiliar or unexpected questions without panicking, and as a final assessment of your knowledge just before the actual exam. This time, I have prepared two sets of 40 practice questions (80 questions in total) , each with three answer choices, just like the actual exam. The question distribution for each set is based on the weigh"
-  },
-  {
-   "date": "2026-12-23",
-   "autor": "Nobuyuki Watanabe",
-   "tool": "salesforce",
-   "source": "Medium",
-   "url": "https://medium.com/@marketingcloudtips/salesforce-certified-aiforce-foundations-my-exam-experience-and-study-guide-48f394150caf",
-   "title": "SFMC Tips #464 : Salesforce Certified AIforce Foundations: My Exam Experience and Study Guide",
-   "extracto": "On December 21, 2026, Salesforce introduced a new certification called Salesforce Certified AIforce Foundations . I recently passed this exam, so I would like to share my exam experience. AIforce is a platform and a set of capabilities that enable people and AI agents to leverage Salesforce data, business logic, workflows, and actions from the tools and applications they use every day. Traditionally, users typically had to open Lightning Experience, the standard Salesforce UI, to perform their daily tasks using Salesforce capabilities. With AIforce, however, users can access Salesforce capabil"
   }
  ]
 }

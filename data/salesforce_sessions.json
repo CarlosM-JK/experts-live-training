@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-31T14:12:13+01:00",
+ "updated": "2027-01-01T14:43:51+01:00",
  "source": "https://www.salesforce.com/events/webinars/",
  "timezone": "Europe/Madrid",
- "count": 32,
+ "count": 33,
  "events": [
   {
    "title": "Put Agentforce to Work Faster with Job-Ready Agents",
@@ -387,6 +387,22 @@
     "Marketing Cloud"
    ],
    "industries": []
+  },
+  {
+   "title": "6 Predictions for Utilities in 2027",
+   "description": "How should utility leaders prepare for 2027? Salesforce experts count down six data-backed predictions, from AI agents to outages to large-load customers. Leave with insights to pressure-test your own 2027 plan.",
+   "start": "2027-01-26T20:00:00+01:00",
+   "end": "2027-01-26T21:00:00+01:00",
+   "duration": 60,
+   "url": "https://www.salesforce.com/events/webinars/utilities-predictions-2027/",
+   "lang": "en",
+   "edition": "global",
+   "products": [
+    "Field Service Cloud"
+   ],
+   "industries": [
+    "Energy and Utilities"
+   ]
   },
   {
    "title": "Missionforce Community of Practice: Making Service Simple at Scale",
